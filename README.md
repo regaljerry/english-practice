@@ -9,7 +9,9 @@
 
 `words.json` 保留每个章节的原始编号和顺序：第一单元 1785 个单词及 347 个词组；第二单元 272 条；第三单元 128 条；第四单元六个学期依次为 39、60、66、81、85、77 条，共 2940 条。不同单元中的同名词条保留为不同条目；答题熟悉度沿用原应用，按词头共享。
 
-**音标、词性和释义需要校对。** 虽然编号已逐项核对，词库内容仍是从 PDF 文字层自动提取的候选数据，部分音标没有完整识别，许多音标包含识别替代字符 `?`，其他字符也可能错误；有些词组原书未标注音标或词性。词头、释义和多义项同样可能有误，不能仅凭编号齐全认定内容准确。四个选项取自其他词条，近义词和多义词可能造成歧义。请结合词条显示的 PDF 页码校对。附录及另一份扫描版新增 130 词表未纳入。
+**音标来源：**音标采用 [ipa-dict 美式数据](https://github.com/open-dict-data/ipa-dict)，由 CMU Pronouncing Dictionary 衍生。按词头精确匹配，未匹配的词条留空，不再使用 PDF 识别出的音标；词组不会通过拼接单词音标猜测。词典中的多种读音全部保留，可能对应不同词性、词义或时态，请按具体用法选择。词典也可能包含错误或不常见发音。数据和许可声明见 `THIRD_PARTY_NOTICES.txt`。
+
+**词头、词性和释义仍需校对。** 虽然编号已逐项核对，这些内容仍是从 PDF 文字层自动提取的候选数据。四个选项取自其他词条，近义词和多义词可能造成歧义。请结合词条显示的 PDF 页码校对。附录及另一份扫描版新增 130 词表未纳入。
 
 ## 本地预览
 
@@ -41,6 +43,14 @@ python -m venv .venv
 .\.venv\Scripts\python.exe .\tools\extract.py
 ```
 
-工具读取 `English` 目录下以 `1` 开头的 PDF，生成 `words.json` 和本地忽略的 `extraction-skipped.json`。它不会识别图片型 PDF，也不会自动验证音标或释义；重新运行会覆盖已人工修改的 `words.json`。
+工具读取 `English` 目录下以 `1` 开头的 PDF，生成 `words.json` 和本地忽略的 `extraction-skipped.json`，并从 `data/pronunciations.json` 恢复匹配到的词典音标。它不会识别图片型 PDF，也不会自动验证释义；重新运行会覆盖已人工修改的 `words.json`。
+
+需要重新匹配音标时，可先将 [en_US.txt](https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/data/en_US.txt) 下载到本地，然后运行：
+
+```powershell
+.\.venv\Scripts\python.exe .\tools\import_pronunciations.py 本地词典文件路径
+```
+
+词典数据仅在本地匹配，不上传词表。此次使用的数据 SHA-256 为 `2AF6F154A5C363275F052D1F85ACEDEF38ED185CA9745AA4314BE77F6B70DE67`。重新匹配会覆盖现有音标和 `data/pronunciations.json`，不改动词头、释义或其他字段。
 
 运行测试：`node --test .\tests\quiz.test.js` 和 `.\.venv\Scripts\python.exe -m unittest discover -s .\tests -p test_extract.py`。

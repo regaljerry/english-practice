@@ -100,6 +100,7 @@ def parse_entry(content, following, phrase=False):
 
 def extract():
     doc = pymupdf.open(SOURCE)
+    pronunciations = json.loads((ROOT / "data" / "pronunciations.json").read_text(encoding="utf-8"))
     words = []
     skipped = []
     unit = None
@@ -130,13 +131,19 @@ def extract():
                 skipped.append({"unit": unit, "section": section, "grade": grade, "number": number, "page": page_index + 1, "line": raw})
                 continue
             key = grade if unit == "unit4" else section
+            entry_id = f"{unit}-{key}-{number}"
+            pronunciation = pronunciations.get(entry_id)
+            if pronunciation and pronunciation["word"] != parsed["word"]:
+                raise ValueError(f"Pronunciation word mismatch for {entry_id}")
+            parsed["pronunciation"] = pronunciation["pronunciation"] if pronunciation else ""
             words.append({
-                "id": f"{unit}-{key}-{number}",
+                "id": entry_id,
                 "unit": unit,
                 "section": section,
                 "grade": grade if unit == "unit4" else None,
                 "number": number,
                 **parsed,
+                "pronunciationSource": "CMUdict" if pronunciation else None,
                 "source": f"手册第 {page_index + 1} 页",
             })
     ids = [item["id"] for item in words]

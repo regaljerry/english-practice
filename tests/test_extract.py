@@ -1,7 +1,10 @@
 import importlib.util
 import json
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = importlib.util.spec_from_file_location("extract", ROOT / "tools" / "extract.py")
@@ -37,6 +40,20 @@ class ExtractionTests(unittest.TestCase):
         phrase = extract.parse_entry("be located (in/on/at)位于", ["Where will it be located?"], phrase=True)
         self.assertEqual(phrase["word"], "be located (in/on/at)")
         self.assertEqual(phrase["meaning"], "位于")
+
+    def test_reextraction_keeps_dictionary_pronunciations(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            (target / "data").mkdir()
+            shutil.copyfile(ROOT / "data" / "pronunciations.json", target / "data" / "pronunciations.json")
+            with mock.patch.object(extract, "ROOT", target):
+                extract.extract()
+            regenerated = json.loads((target / "words.json").read_text(encoding="utf-8"))
+            current = json.loads((ROOT / "words.json").read_text(encoding="utf-8"))
+            self.assertEqual(
+                {w["id"]: w["pronunciation"] for w in regenerated},
+                {w["id"]: w["pronunciation"] for w in current},
+            )
 
 
 if __name__ == "__main__":

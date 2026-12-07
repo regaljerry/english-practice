@@ -4,6 +4,8 @@
   const shell = document.querySelector(".shell");
   const KEY = "english-practice-v1";
   let words = [];
+  let wordsById = new Map();
+  let wordsByName = new Map();
   let state = { progress: {}, session: null, cursors: {}, settings: { mode: "random", scope: "all" } };
   let storageAvailable = true;
   const grades = { "6a": "六年级上", "6b": "六年级下", "7a": "七年级上", "7b": "七年级下", "8a": "八年级上", "8b": "八年级下" };
@@ -44,7 +46,7 @@
         <div><strong>100</strong><span>每组题数</span></div>
         <div><strong>${mastered}</strong><span>已连续答对 3 次</span></div>
       </section>
-      <div class="notice">词条、音标和释义来自 PDF 自动识别，音标中出现“?”表示识别有误，其他内容也可能有误，请以原书为准。扫描版新增词表和附录未纳入。</div>
+      <div class="notice">美式音标来自 CMU 发音词典；多读音需结合词义选择，未匹配的词条不显示音标。词条、词性和释义来自 PDF 自动识别，可能有误。扫描版新增词表和附录未纳入。</div>
       <section class="tips"><span>✦</span><div><b>适合每天的练习</b><p>随机模式优先练习生词；顺序模式记住所选词库的位置，练到末尾后从头继续。记录仅保存在当前设备。</p></div></section>`;
     const modeSelect = document.getElementById("mode");
     const scopeSelect = document.getElementById("scope");
@@ -93,6 +95,8 @@
     if (session.index >= session.questions.length) return result();
     shell.classList.add("quiz-active");
     const question = session.questions[session.index];
+    const updated = wordsById.get(question.id) || wordsByName.get(question.word.toLowerCase());
+    const pronunciation = updated ? updated.pronunciation : "";
     const answered = session.selected !== null;
     const correct = session.selected === question.meaning;
     app.innerHTML = `
@@ -101,7 +105,7 @@
       <section class="question">
         <div class="eyebrow">CHOOSE THE MEANING</div>
         <h1>${escapeHtml(question.word)}</h1>
-        ${question.pronunciation || question.partOfSpeech ? `<div class="word-info">${question.pronunciation ? `音标识别：${escapeHtml(question.pronunciation)}（待核对）` : ""}${question.pronunciation && question.partOfSpeech ? " · " : ""}${question.partOfSpeech ? escapeHtml(question.partOfSpeech) : ""}</div>` : ""}
+        <div class="word-info">${pronunciation ? `美式音标：${escapeHtml(pronunciation)}${pronunciation.includes(",") ? "（多读音，按词义选择）" : ""}` : "美式音标：暂无"}${question.partOfSpeech ? " · " + escapeHtml(question.partOfSpeech) : ""}</div>
         ${question.source ? `<div class="word-source">${escapeHtml(question.source)}</div>` : ""}
         <p>请选择这个词对应的中文意思</p>
         <div class="choices">${question.options.map((option, i) => {
@@ -160,6 +164,8 @@
       if (!response.ok) throw new Error(`词库加载失败（${response.status}）`);
       words = await response.json();
       if (!Array.isArray(words) || words.length < 100) throw new Error("词库格式错误或词条不足。");
+      wordsById = new Map(words.map(word => [word.id, word]));
+      wordsByName = new Map(words.map(word => [word.word.toLowerCase(), word]));
       if (state.session && state.session.index >= 100) result(); else home();
     } catch (error) {
       app.innerHTML = `<div class="notice error">${escapeHtml(error.message)} 请检查网络并重新打开页面。</div>`;
