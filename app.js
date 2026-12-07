@@ -1,0 +1,166 @@
+(function () {
+  "use strict";
+  const app = document.getElementById("app");
+  const KEY = "english-practice-v1";
+  let words = [];
+  let state = { progress: {}, session: null, cursors: {}, settings: { mode: "random", scope: "all" } };
+  let storageAvailable = true;
+  const grades = { "6a": "六年级上", "6b": "六年级下", "7a": "七年级上", "7b": "七年级下", "8a": "八年级上", "8b": "八年级下" };
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (error) {
+      storageAvailable = false;
+      document.getElementById("storage-warning")?.remove();
+      app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
+      console.error("保存学习进度失败", error);
+    }
+  }
+  function home() {
+    const mastered = Object.values(state.progress).filter(item => item.streak >= 3).length;
+    const [unit, grade] = state.settings.scope.split(":");
+    app.innerHTML = `
+      <section class="hero">
+        <div class="eyebrow"><span class="dot"></span> 每天练习 · 慢慢积累</div>
+        <h1>把单词，<br><em>变成你的底气。</em></h1>
+        <p>每次 100 题，选择适合自己的词库和练习方式。</p>
+        <div class="settings">
+          <label>练习方式<select id="mode"><option value="random">随机模式</option><option value="sequence">顺序模式</option></select></label>
+          <label>选择词库<select id="scope"><option value="all">全部词库</option><option value="unit1">第一单元 · 统一考试词库</option><option value="unit2">第二单元 · 标准三级词汇</option><option value="unit3">第三单元 · 基本要求词库</option><option value="unit4">第四单元 · 教材词库</option></select></label>
+          <label id="grade-label" ${unit === "unit4" ? "" : "hidden"}>教材分册<select id="grade"><option value="">全部学期</option>${Object.entries(grades).map(([key, name]) => `<option value="${key}">${name}</option>`).join("")}</select></label>
+          <div class="settings-note" id="pool-count"></div>
+        </div>
+        ${state.session ? '<div class="settings-note">继续练习会保留当前题组；更换模式或词库请点击“重新开始一组”。</div>' : ""}
+        <button class="primary" id="start">${state.session ? "继续上次练习" : "开始练习"} <span>→</span></button>
+        ${state.session ? '<button class="text-button" id="restart">重新开始一组</button>' : ""}
+      </section>
+      <section class="stats">
+        <div><strong>${words.length}</strong><span>当前词条</span></div>
+        <div><strong>100</strong><span>每组题数</span></div>
+        <div><strong>${mastered}</strong><span>已连续答对 3 次</span></div>
+      </section>
+      <div class="notice">词条、音标和释义来自 PDF 自动识别，音标中出现“?”表示识别有误，其他内容也可能有误，请以原书为准。扫描版新增词表和附录未纳入。</div>
+      <section class="tips"><span>✦</span><div><b>适合每天的练习</b><p>随机模式优先练习生词；顺序模式记住所选词库的位置，练到末尾后从头继续。记录仅保存在当前设备。</p></div></section>`;
+    const modeSelect = document.getElementById("mode");
+    const scopeSelect = document.getElementById("scope");
+    const gradeSelect = document.getElementById("grade");
+    modeSelect.value = state.settings.mode;
+    scopeSelect.value = unit;
+    gradeSelect.value = grade || "";
+    function updateSettings() {
+      document.getElementById("grade-label").hidden = scopeSelect.value !== "unit4";
+      const selectedGrade = scopeSelect.value === "unit4" ? gradeSelect.value : "";
+      state.settings = { mode: modeSelect.value, scope: scopeSelect.value + (selectedGrade ? ":" + selectedGrade : "") };
+      const count = Quiz.filter(words, state.settings.scope).length;
+      document.getElementById("pool-count").textContent = `所选词库 ${count} 条${count < 100 ? "，每组将循环出题至 100 题" : ""}。`;
+      save();
+    }
+    modeSelect.onchange = updateSettings;
+    scopeSelect.onchange = updateSettings;
+    gradeSelect.onchange = updateSettings;
+    document.getElementById("pool-count").textContent = `所选词库 ${Quiz.filter(words, state.settings.scope).length} 条${Quiz.filter(words, state.settings.scope).length < 100 ? "，每组将循环出题至 100 题" : ""}。`;
+    if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
+    document.getElementById("start").onclick = () => state.session ? renderQuestion() : start();
+    const restart = document.getElementById("restart");
+    if (restart) restart.onclick = () => {
+      if (confirm("重新开始会放弃当前这组题目，已保存的学习记录会保留。继续吗？")) start();
+    };
+  }
+  function start() {
+    try {
+      const { mode, scope } = state.settings;
+      const pool = Quiz.filter(words, scope);
+      const cursor = (state.cursors[scope] || 0) % pool.length;
+      const selected = mode === "sequence" ? Quiz.sequence(pool, cursor, 100) : Quiz.select(pool, state.progress, 100);
+      state.session = {
+        mode, scope, sequenceStart: cursor, poolSize: pool.length,
+        questions: selected.map(item => ({ ...item, options: Quiz.options(item, words) })),
+        index: 0, correct: 0, selected: null, wrong: []
+      };
+      save();
+      renderQuestion();
+    } catch (error) {
+      app.insertAdjacentHTML("afterbegin", `<div class="notice error">${escapeHtml(error.message)}</div>`);
+    }
+  }
+  function renderQuestion() {
+    const session = state.session;
+    if (session.index >= session.questions.length) return result();
+    const question = session.questions[session.index];
+    const answered = session.selected !== null;
+    const correct = session.selected === question.meaning;
+    app.innerHTML = `
+      <div class="quiz-head"><button class="back" id="home">← 返回</button><span>${session.mode === "sequence" ? "顺序练习" : "随机练习"}</span><b>${session.index + 1} <small>/ 100</small></b></div>
+      <div class="progress"><div style="width:${session.index + (answered ? 1 : 0)}%"></div></div>
+      <section class="question">
+        <div class="eyebrow">CHOOSE THE MEANING</div>
+        <h1>${escapeHtml(question.word)}</h1>
+        ${question.pronunciation || question.partOfSpeech ? `<div class="word-info">${question.pronunciation ? `音标识别：${escapeHtml(question.pronunciation)}（待核对）` : ""}${question.pronunciation && question.partOfSpeech ? " · " : ""}${question.partOfSpeech ? escapeHtml(question.partOfSpeech) : ""}</div>` : ""}
+        ${question.source ? `<div class="word-source">${escapeHtml(question.source)}</div>` : ""}
+        <p>请选择这个词对应的中文意思</p>
+        <div class="choices">${question.options.map((option, i) => {
+          let cls = "";
+          if (answered && option === question.meaning) cls = "correct";
+          else if (answered && option === session.selected) cls = "incorrect";
+          return `<button class="choice ${cls}" data-index="${i}" ${answered ? "disabled" : ""}><span class="letter">${"ABCD"[i]}</span><span>${escapeHtml(option)}</span><span class="choice-mark">${cls === "correct" ? "✓" : cls === "incorrect" ? "×" : ""}</span></button>`;
+        }).join("")}</div>
+        ${answered ? `<div class="feedback ${correct ? "good" : "bad"}"><b>${correct ? "回答正确！" : "再记一次"}</b><span>${correct ? "做得好，继续保持。" : "正确答案：" + escapeHtml(question.meaning)}</span></div><button class="primary next" id="next">${session.index === 99 ? "查看成绩" : "下一题"} <span>→</span></button>` : ""}
+      </section>`;
+    document.getElementById("home").onclick = home;
+    app.querySelectorAll(".choice:not(:disabled)").forEach(button => button.onclick = () => {
+      if (session.selected !== null) return;
+      session.selected = question.options[Number(button.dataset.index)];
+      const isCorrect = session.selected === question.meaning;
+      if (isCorrect) session.correct++;
+      else session.wrong.push({ word: question.word, meaning: question.meaning });
+      Quiz.record(state.progress, question.word, isCorrect);
+      if (session.mode === "sequence") state.cursors[session.scope] = (session.sequenceStart + session.index + 1) % session.poolSize;
+      save();
+      renderQuestion();
+    });
+    const next = document.getElementById("next");
+    if (next) next.onclick = () => { session.index++; session.selected = null; save(); renderQuestion(); };
+    if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
+  }
+  function result() {
+    const session = state.session;
+    app.innerHTML = `<section class="result"><div class="eyebrow">PRACTICE COMPLETE</div><h1>这一组，完成了！</h1><p>每一次练习，都算数。</p><div class="score">${session.correct}<span> / 100 分</span></div><p>答对 ${session.correct} 题 · 答错 ${session.wrong.length} 题</p><button class="primary" id="again">再练一组 <span>→</span></button><button class="text-button" id="done">返回首页</button></section>
+      ${session.wrong.length ? `<section class="review"><h2>再看看这些词 <small>${session.wrong.length}</small></h2>${session.wrong.map(item => `<div><b>${escapeHtml(item.word)}</b><span>${escapeHtml(item.meaning)}</span></div>`).join("")}</section>` : ""}`;
+    document.getElementById("again").onclick = start;
+    document.getElementById("done").onclick = () => { state.session = null; save(); home(); };
+    if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
+  }
+  async function init() {
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (!parsed || typeof parsed.progress !== "object" || !("session" in parsed)) throw new Error("保存的数据格式不正确");
+        state = {
+          ...parsed,
+          cursors: parsed.cursors || {},
+          settings: parsed.settings || { mode: "random", scope: "all" }
+        };
+      }
+    } catch (error) {
+      storageAvailable = false;
+      console.error("读取学习进度失败", error);
+      app.innerHTML = '<div class="notice error">无法读取学习记录。为避免覆盖原有数据，请检查浏览器存储后重试。</div>';
+      return;
+    }
+    try {
+      const response = await fetch("./words.json");
+      if (!response.ok) throw new Error(`词库加载失败（${response.status}）`);
+      words = await response.json();
+      if (!Array.isArray(words) || words.length < 100) throw new Error("词库格式错误或词条不足。");
+      if (state.session && state.session.index >= 100) result(); else home();
+    } catch (error) {
+      app.innerHTML = `<div class="notice error">${escapeHtml(error.message)} 请检查网络并重新打开页面。</div>`;
+    }
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(error => console.error("离线缓存注册失败", error));
+  init();
+})();
