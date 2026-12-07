@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   const app = document.getElementById("app");
+  const shell = document.querySelector(".shell");
   const KEY = "english-practice-v1";
   let words = [];
   let state = { progress: {}, session: null, cursors: {}, settings: { mode: "random", scope: "all" } };
@@ -20,6 +21,7 @@
     }
   }
   function home() {
+    shell.classList.remove("quiz-active");
     const mastered = Object.values(state.progress).filter(item => item.streak >= 3).length;
     const [unit, grade] = state.settings.scope.split(":");
     app.innerHTML = `
@@ -89,6 +91,7 @@
   function renderQuestion() {
     const session = state.session;
     if (session.index >= session.questions.length) return result();
+    shell.classList.add("quiz-active");
     const question = session.questions[session.index];
     const answered = session.selected !== null;
     const correct = session.selected === question.meaning;
@@ -126,6 +129,7 @@
     if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
   }
   function result() {
+    shell.classList.remove("quiz-active");
     const session = state.session;
     app.innerHTML = `<section class="result"><div class="eyebrow">PRACTICE COMPLETE</div><h1>这一组，完成了！</h1><p>每一次练习，都算数。</p><div class="score">${session.correct}<span> / 100 分</span></div><p>答对 ${session.correct} 题 · 答错 ${session.wrong.length} 题</p><button class="primary" id="again">再练一组 <span>→</span></button><button class="text-button" id="done">返回首页</button></section>
       ${session.wrong.length ? `<section class="review"><h2>再看看这些词 <small>${session.wrong.length}</small></h2>${session.wrong.map(item => `<div><b>${escapeHtml(item.word)}</b><span>${escapeHtml(item.meaning)}</span></div>`).join("")}</section>` : ""}`;
