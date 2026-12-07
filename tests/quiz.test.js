@@ -47,6 +47,42 @@ test("record resets streak on mistakes and tracks consecutive correct answers", 
   assert.equal(progress.test.streak, 0);
 });
 
+test("wrong answers are recorded by question ID and can be re-added", () => {
+  const mistakes = {};
+  const first = { id: "unit1-1", word: "read", meaning: "读", options: ["a", "b"] };
+  const other = { id: "unit2-1", word: "read", meaning: "阅读" };
+  quiz.recordMistake(mistakes, first);
+  quiz.recordMistake(mistakes, other);
+  assert.equal(mistakes[first.id].question.options, undefined);
+  delete mistakes[first.id];
+  assert.ok(mistakes[other.id]);
+  quiz.recordMistake(mistakes, first);
+  assert.ok(mistakes[first.id]);
+});
+
+test("mistake selection follows source order and skips removed entries", () => {
+  const words = [{ id: "a", word: "a" }, { id: "b", word: "b" }, { id: "c", word: "c" }];
+  const mistakes = {};
+  quiz.recordMistake(mistakes, { ...words[2], meaning: "三" });
+  quiz.recordMistake(mistakes, { ...words[0], meaning: "一" });
+  assert.deepEqual(quiz.filter(words, "mistakes", mistakes).map(item => item.id), ["a", "c"]);
+  delete mistakes.a;
+  assert.equal(quiz.nextMistakeId(["a", "b", "c"], "a", mistakes), "c");
+  assert.equal(quiz.nextMistakeId(["a", "b", "c"], "c", mistakes), "c");
+  delete mistakes.c;
+  assert.equal(quiz.nextMistakeId(["a", "b", "c"], "c", mistakes), null);
+});
+
+test("questions saved by older versions can be added and removed", () => {
+  const mistakes = {};
+  const question = { word: "test", meaning: "测试", source: "手册第 1 页" };
+  quiz.recordMistake(mistakes, question);
+  const [id] = Object.keys(mistakes);
+  assert.ok(id.startsWith("legacy:"));
+  delete mistakes[id];
+  assert.equal(Object.keys(mistakes).length, 0);
+});
+
 test("options contain four distinct meanings including the answer", () => {
   const words = ["一", "二", "三", "四", "四", "五"].map((meaning, i) => ({ word: `w${i}`, meaning }));
   const options = quiz.options(words[0], words, () => 0.5);

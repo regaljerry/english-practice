@@ -6,7 +6,7 @@
   let words = [];
   let wordsById = new Map();
   let wordsByName = new Map();
-  let state = { progress: {}, session: null, cursors: {}, settings: { mode: "random", scope: "all" } };
+  let state = { progress: {}, mistakes: {}, session: null, cursors: {}, settings: { mode: "random", scope: "all" } };
   let storageAvailable = true;
   const grades = { "6a": "六年级上", "6b": "六年级下", "7a": "七年级上", "7b": "七年级下", "8a": "八年级上", "8b": "八年级下" };
 
@@ -33,7 +33,7 @@
         <p>每次 100 题，选择适合自己的词库和练习方式。</p>
         <div class="settings">
           <label>练习方式<select id="mode"><option value="random">随机模式</option><option value="sequence">顺序模式</option></select></label>
-          <label>选择词库<select id="scope"><option value="all">全部词库</option><option value="unit1">第一单元 · 统一考试词库</option><option value="unit2">第二单元 · 标准三级词汇</option><option value="unit3">第三单元 · 基本要求词库</option><option value="unit4">第四单元 · 教材词库</option></select></label>
+          <label>选择词库<select id="scope"><option value="all">全部词库</option><option value="unit1">第一单元 · 统一考试词库</option><option value="unit2">第二单元 · 标准三级词汇</option><option value="unit3">第三单元 · 基本要求词库</option><option value="unit4">第四单元 · 教材词库</option><option value="mistakes">错题集（${Object.keys(state.mistakes).length}）</option></select></label>
           <label id="grade-label" ${unit === "unit4" ? "" : "hidden"}>教材分册<select id="grade"><option value="">全部学期</option>${Object.entries(grades).map(([key, name]) => `<option value="${key}">${name}</option>`).join("")}</select></label>
           <div class="settings-note" id="pool-count"></div>
         </div>
@@ -47,7 +47,7 @@
         <div><strong>${mastered}</strong><span>已连续答对 3 次</span></div>
       </section>
       <div class="notice">美式音标来自 CMU 发音词典；多读音需结合词义选择，未匹配的词条不显示音标。词条、词性和释义来自 PDF 自动识别，可能有误。扫描版新增词表和附录未纳入。</div>
-      <section class="tips"><span>✦</span><div><b>适合每天的练习</b><p>随机模式优先练习生词；顺序模式记住所选词库的位置，练到末尾后从头继续。记录仅保存在当前设备。</p></div></section>`;
+      <section class="tips"><span>✦</span><div><b>适合每天的练习</b><p>答错自动加入错题集，可在错题练习中手动移出。顺序模式记住所选词库的位置，记录仅保存在当前设备。</p></div></section>`;
     const modeSelect = document.getElementById("mode");
     const scopeSelect = document.getElementById("scope");
     const gradeSelect = document.getElementById("grade");
@@ -58,14 +58,19 @@
       document.getElementById("grade-label").hidden = scopeSelect.value !== "unit4";
       const selectedGrade = scopeSelect.value === "unit4" ? gradeSelect.value : "";
       state.settings = { mode: modeSelect.value, scope: scopeSelect.value + (selectedGrade ? ":" + selectedGrade : "") };
-      const count = Quiz.filter(words, state.settings.scope).length;
-      document.getElementById("pool-count").textContent = `所选词库 ${count} 条${count < 100 ? "，每组将循环出题至 100 题" : ""}。`;
+      updatePoolCount();
       save();
+    }
+    function updatePoolCount() {
+      const count = Quiz.filter(words, state.settings.scope, state.mistakes).length;
+      document.getElementById("pool-count").textContent = state.settings.scope === "mistakes" && count === 0
+        ? "错题集为空，答错后会自动加入。"
+        : `所选词库 ${count} 条${count < 100 ? "，每组将循环出题至 100 题" : ""}。`;
     }
     modeSelect.onchange = updateSettings;
     scopeSelect.onchange = updateSettings;
     gradeSelect.onchange = updateSettings;
-    document.getElementById("pool-count").textContent = `所选词库 ${Quiz.filter(words, state.settings.scope).length} 条${Quiz.filter(words, state.settings.scope).length < 100 ? "，每组将循环出题至 100 题" : ""}。`;
+    updatePoolCount();
     if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
     document.getElementById("start").onclick = () => state.session ? renderQuestion() : start();
     const restart = document.getElementById("restart");
@@ -76,11 +81,14 @@
   function start() {
     try {
       const { mode, scope } = state.settings;
-      const pool = Quiz.filter(words, scope);
-      const cursor = (state.cursors[scope] || 0) % pool.length;
+      const pool = Quiz.filter(words, scope, state.mistakes);
+      if (!pool.length) throw new Error(scope === "mistakes" ? "错题集为空，请先练习其他词库。" : "所选词库没有词条。");
+      const mistakeCursor = scope === "mistakes" ? pool.findIndex(item => item.id === state.cursors[scope]) : -1;
+      const cursor = scope === "mistakes" ? Math.max(0, mistakeCursor) : (state.cursors[scope] || 0) % pool.length;
       const selected = mode === "sequence" ? Quiz.sequence(pool, cursor, 100) : Quiz.select(pool, state.progress, 100);
       state.session = {
         mode, scope, sequenceStart: cursor, poolSize: pool.length,
+        mistakeOrder: mode === "sequence" && scope === "mistakes" ? pool.map(item => item.id) : null,
         questions: selected.map(item => ({ ...item, options: Quiz.options(item, words) })),
         index: 0, correct: 0, selected: null, wrong: []
       };
@@ -100,7 +108,7 @@
     const answered = session.selected !== null;
     const correct = session.selected === question.meaning;
     app.innerHTML = `
-      <div class="quiz-head"><button class="back" id="home">← 返回</button><span>${session.mode === "sequence" ? "顺序练习" : "随机练习"}</span><b>${session.index + 1} <small>/ 100</small></b></div>
+      <div class="quiz-head"><button class="back" id="home">← 返回</button><span>${session.mode === "sequence" ? "顺序练习" : "随机练习"}</span>${session.scope === "mistakes" ? `<button class="remove-mistake" id="remove-mistake" ${state.mistakes[question.id] ? "" : "disabled"}>${state.mistakes[question.id] ? "移出错题集" : "已移出"}</button>` : ""}<b>${session.index + 1} <small>/ 100</small></b></div>
       <div class="progress"><div style="width:${session.index + (answered ? 1 : 0)}%"></div></div>
       <section class="question">
         <div class="eyebrow">CHOOSE THE MEANING</div>
@@ -117,6 +125,18 @@
         ${answered ? `<div class="feedback ${correct ? "good" : "bad"}"><b>${correct ? "回答正确！" : "再记一次"}</b><span>${correct ? "做得好，继续保持。" : "正确答案：" + escapeHtml(question.meaning)}</span></div><button class="primary next" id="next">${session.index === 99 ? "查看成绩" : "下一题"} <span>→</span></button>` : ""}
       </section>`;
     document.getElementById("home").onclick = home;
+    function updateMistakeCursor() {
+      if (session.mode === "sequence" && session.scope === "mistakes") {
+        state.cursors.mistakes = Quiz.nextMistakeId(session.mistakeOrder, question.id, state.mistakes);
+      }
+    }
+    const removeMistake = document.getElementById("remove-mistake");
+    if (removeMistake) removeMistake.onclick = () => {
+      delete state.mistakes[question.id];
+      updateMistakeCursor();
+      save();
+      renderQuestion();
+    };
     app.querySelectorAll(".choice:not(:disabled)").forEach(button => button.onclick = () => {
       if (session.selected !== null) return;
       session.selected = question.options[Number(button.dataset.index)];
@@ -124,7 +144,20 @@
       if (isCorrect) session.correct++;
       else session.wrong.push({ word: question.word, meaning: question.meaning });
       Quiz.record(state.progress, question.word, isCorrect);
-      if (session.mode === "sequence") state.cursors[session.scope] = (session.sequenceStart + session.index + 1) % session.poolSize;
+      if (!isCorrect) {
+        let recordedQuestion = question;
+        if (!question.id) {
+          const candidates = words.filter(word => word.word === question.word && word.meaning === question.meaning);
+          const sourceMatches = candidates.filter(word => word.source === question.source);
+          const matching = sourceMatches.length === 1 ? sourceMatches[0] : candidates.length === 1 ? candidates[0] : null;
+          if (matching) recordedQuestion = { ...question, id: matching.id };
+        }
+        Quiz.recordMistake(state.mistakes, recordedQuestion);
+      }
+      if (session.mode === "sequence") {
+        if (session.scope === "mistakes") updateMistakeCursor();
+        else state.cursors[session.scope] = (session.sequenceStart + session.index + 1) % session.poolSize;
+      }
       save();
       renderQuestion();
     });
@@ -147,8 +180,10 @@
       if (saved) {
         const parsed = JSON.parse(saved);
         if (!parsed || typeof parsed.progress !== "object" || !("session" in parsed)) throw new Error("保存的数据格式不正确");
+        if ("mistakes" in parsed && (!parsed.mistakes || typeof parsed.mistakes !== "object" || Array.isArray(parsed.mistakes))) throw new Error("错题集格式不正确");
         state = {
           ...parsed,
+          mistakes: parsed.mistakes || {},
           cursors: parsed.cursors || {},
           settings: parsed.settings || { mode: "random", scope: "all" }
         };

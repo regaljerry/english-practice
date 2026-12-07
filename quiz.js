@@ -30,8 +30,13 @@
     if (!words.length) throw new Error("所选词库没有词条。");
     return Array.from({ length: count }, (_, index) => words[(start + index) % words.length]);
   }
-  function filter(words, scope) {
+  function filter(words, scope, mistakes = {}) {
     if (scope === "all") return words;
+    if (scope === "mistakes") {
+      const order = new Map(words.map((word, index) => [word.id, index]));
+      return Object.values(mistakes).map(item => item.question).sort((a, b) =>
+        (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
+    }
     const [unit, grade] = scope.split(":");
     return words.filter(word => word.unit === unit && (!grade || word.grade === grade));
   }
@@ -54,7 +59,22 @@
     const previous = progress[key] || { streak: 0 };
     progress[key] = { streak: correct ? previous.streak + 1 : 0 };
   }
-  const api = { shuffle, weight, select, sequence, filter, options, record };
+  function recordMistake(mistakes, question) {
+    const id = question.id || `legacy:${JSON.stringify([question.word, question.meaning, question.source || ""])}`;
+    const saved = { ...question, id };
+    delete saved.options;
+    mistakes[id] = { question: saved };
+  }
+  function nextMistakeId(order, currentId, mistakes) {
+    const current = order.indexOf(currentId);
+    if (current < 0) throw new Error("错题顺序记录无效。");
+    for (let step = 1; step <= order.length; step++) {
+      const id = order[(current + step) % order.length];
+      if (mistakes[id]) return id;
+    }
+    return null;
+  }
+  const api = { shuffle, weight, select, sequence, filter, options, record, recordMistake, nextMistakeId };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Quiz = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

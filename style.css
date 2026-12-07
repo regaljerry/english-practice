@@ -41,6 +41,8 @@ footer{text-align:center;border-top:1px solid #e1e6dc;padding:25px 0;color:#a5b1
 .quiz-head{display:flex;align-items:center;justify-content:space-between;padding:27px 0 18px;font-size:13px;color:#8b9b90}
 .quiz-head b{color:#315c49}.quiz-head small{color:#a7b3aa}
 .back{padding:8px 0}
+.remove-mistake{border:1px solid #dfe8df;border-radius:8px;background:#fff;color:#577d62;padding:8px;font-size:12px;min-height:44px}
+.remove-mistake:disabled{color:#9aa99d;cursor:default}
 .progress{height:5px;background:#e6ebe3;border-radius:5px;overflow:hidden}
 .progress div{height:100%;background:#82a77f;transition:width .2s}
 .question{padding:62px 0 50px}
