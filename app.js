@@ -37,7 +37,7 @@
           <label id="grade-label" ${unit === "unit4" ? "" : "hidden"}>教材分册<select id="grade"><option value="">全部学期</option>${Object.entries(grades).map(([key, name]) => `<option value="${key}">${name}</option>`).join("")}</select></label>
           <div class="settings-note" id="pool-count"></div>
         </div>
-        ${state.session ? '<div class="settings-note">继续练习会保留当前题组；更换模式或词库请点击“重新开始一组”。</div>' : ""}
+        ${state.session ? '<div class="settings-note" id="session-note"></div>' : ""}
         <button class="primary" id="start">${state.session ? "继续上次练习" : "开始练习"} <span>→</span></button>
         ${state.session ? '<button class="text-button" id="restart">重新开始一组</button>' : ""}
       </section>
@@ -51,14 +51,30 @@
     const modeSelect = document.getElementById("mode");
     const scopeSelect = document.getElementById("scope");
     const gradeSelect = document.getElementById("grade");
+    const startButton = document.getElementById("start");
+    const restart = document.getElementById("restart");
+    const sessionNote = document.getElementById("session-note");
     modeSelect.value = state.settings.mode;
     scopeSelect.value = unit;
     gradeSelect.value = grade || "";
+    function matchesSession() {
+      return state.session && state.settings.mode === (state.session.mode || "random")
+        && state.settings.scope === (state.session.scope || "all");
+    }
+    function updateSessionControls() {
+      const resume = matchesSession();
+      startButton.innerHTML = `${state.session ? (resume ? "继续上次练习" : "开始新练习") : "开始练习"} <span>→</span>`;
+      if (sessionNote) sessionNote.textContent = resume
+        ? "继续练习会保留当前题组；也可以重新开始一组。"
+        : "开始新练习会放弃上一组未完成的题目，已保存的学习记录会保留。";
+      if (restart) restart.hidden = !resume;
+    }
     function updateSettings() {
       document.getElementById("grade-label").hidden = scopeSelect.value !== "unit4";
       const selectedGrade = scopeSelect.value === "unit4" ? gradeSelect.value : "";
       state.settings = { mode: modeSelect.value, scope: scopeSelect.value + (selectedGrade ? ":" + selectedGrade : "") };
       updatePoolCount();
+      updateSessionControls();
       save();
     }
     function updatePoolCount() {
@@ -71,9 +87,13 @@
     scopeSelect.onchange = updateSettings;
     gradeSelect.onchange = updateSettings;
     updatePoolCount();
+    updateSessionControls();
     if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
-    document.getElementById("start").onclick = () => state.session ? renderQuestion() : start();
-    const restart = document.getElementById("restart");
+    startButton.onclick = () => {
+      if (!state.session) start();
+      else if (matchesSession()) renderQuestion();
+      else if (confirm("开始新练习会放弃当前这组题目，已保存的学习记录会保留。继续吗？")) start();
+    };
     if (restart) restart.onclick = () => {
       if (confirm("重新开始会放弃当前这组题目，已保存的学习记录会保留。继续吗？")) start();
     };

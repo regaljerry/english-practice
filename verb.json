@@ -1,0 +1,1836 @@
+{
+  "source": "1.2027年上海市初中英语考纲词汇用法手册.pdf",
+  "sourcePages": [
+    390,
+    391,
+    392,
+    393,
+    394
+  ],
+  "starNote": "原表中标星的形式未出现在《英语课程标准》（2022年版）的不规则动词表中。",
+  "pronunciationSource": "ipa-dict en_US（基于 CMUdict）",
+  "pronunciationNote": "音标来自美式词典而非 PDF；同一拼写的多种读音均保留，需结合词义和时态选择，未匹配的形式留空。",
+  "verbs": [
+    {
+      "type": "ABC",
+      "base": "awake",
+      "past": [
+        "awoke"
+      ],
+      "pastParticiple": [
+        "awoken"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "awake": "/əˈweɪk/",
+        "awoke": "/əˈwoʊk/",
+        "awoken": ""
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "be",
+      "present": [
+        "am",
+        "is",
+        "are"
+      ],
+      "past": [
+        "was",
+        "were"
+      ],
+      "pastParticiple": [
+        "been"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "be": "/ˈbi/, /bi/",
+        "am": "/ˈæm/, /ˈeɪˈɛm/",
+        "is": "/ˈɪz/, /ɪz/",
+        "are": "/ˈɑɹ/, /ɝ/",
+        "was": "/ˈwɑz/, /wəz/",
+        "were": "/ˈwɝ/",
+        "been": "/ˈbɪn/, /bən/, /bɪn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "bear",
+      "past": [
+        "bore"
+      ],
+      "pastParticiple": [
+        "born",
+        "borne"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "bear": "/ˈbɛɹ/",
+        "bore": "/ˈbɔɹ/",
+        "born": "/ˈbɔɹn/",
+        "borne": "/ˈbɔɹn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "begin",
+      "past": [
+        "began"
+      ],
+      "pastParticiple": [
+        "begun"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "begin": "/bɪˈɡɪn/",
+        "began": "/biˈɡæn/, /bɪˈɡæn/",
+        "begun": "/ˈbeɪɡən/, /bɪˈɡən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "bite",
+      "past": [
+        "bit"
+      ],
+      "pastParticiple": [
+        "bitten"
+      ],
+      "starredForms": [
+        "bite",
+        "bit",
+        "bitten"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "bite": "/ˈbaɪt/",
+        "bit": "/ˈbɪt/",
+        "bitten": "/ˈbɪtən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "blow",
+      "past": [
+        "blew"
+      ],
+      "pastParticiple": [
+        "blown"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "blow": "/ˈbɫoʊ/",
+        "blew": "/ˈbɫu/",
+        "blown": "/ˈbɫoʊn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "break",
+      "past": [
+        "broke"
+      ],
+      "pastParticiple": [
+        "broken"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "break": "/ˈbɹeɪk/",
+        "broke": "/ˈbɹoʊk/",
+        "broken": "/ˈbɹoʊkən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "choose",
+      "past": [
+        "chose"
+      ],
+      "pastParticiple": [
+        "chosen"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "choose": "/ˈtʃuz/",
+        "chose": "/ˈtʃoʊz/",
+        "chosen": "/ˈtʃoʊzən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "do",
+      "past": [
+        "did"
+      ],
+      "pastParticiple": [
+        "done"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "do": "/ˈdu/",
+        "did": "/ˈdɪd/, /dɪd/",
+        "done": "/ˈdən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "draw",
+      "past": [
+        "drew"
+      ],
+      "pastParticiple": [
+        "drawn"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "draw": "/ˈdɹɔ/",
+        "drew": "/ˈdɹu/",
+        "drawn": "/ˈdɹɔn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "drink",
+      "past": [
+        "drank"
+      ],
+      "pastParticiple": [
+        "drunk"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "drink": "/ˈdɹɪŋk/",
+        "drank": "/ˈdɹæŋk/",
+        "drunk": "/ˈdɹəŋk/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "drive",
+      "past": [
+        "drove"
+      ],
+      "pastParticiple": [
+        "driven"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "drive": "/ˈdɹaɪv/",
+        "drove": "/ˈdɹoʊv/",
+        "driven": "/ˈdɹɪvən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "eat",
+      "past": [
+        "ate"
+      ],
+      "pastParticiple": [
+        "eaten"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "eat": "/ˈit/",
+        "ate": "/ˈeɪt/",
+        "eaten": "/ˈitən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "fall",
+      "past": [
+        "fell"
+      ],
+      "pastParticiple": [
+        "fallen"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "fall": "/ˈfɑɫ/, /ˈfɔɫ/",
+        "fell": "/ˈfɛɫ/",
+        "fallen": "/ˈfɑɫən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "fly",
+      "past": [
+        "flew"
+      ],
+      "pastParticiple": [
+        "flown"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "fly": "/ˈfɫaɪ/",
+        "flew": "/ˈfɫu/",
+        "flown": "/ˈfɫoʊn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "forget",
+      "past": [
+        "forgot"
+      ],
+      "pastParticiple": [
+        "forgotten"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "forget": "/fɝˈɡɛt/, /fɔɹˈɡɛt/",
+        "forgot": "/fɝˈɡɑt/, /fɔɹˈɡɑt/",
+        "forgotten": "/fɝˈɡɑtən/, /fɔɹˈɡɑtən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "freeze",
+      "past": [
+        "froze"
+      ],
+      "pastParticiple": [
+        "frozen"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "freeze": "/ˈfɹiz/",
+        "froze": "/ˈfɹoʊz/",
+        "frozen": "/ˈfɹoʊzən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "give",
+      "past": [
+        "gave"
+      ],
+      "pastParticiple": [
+        "given"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "give": "/ˈɡɪv/",
+        "gave": "/ˈɡeɪv/",
+        "given": "/ˈɡɪvən/, /ˈɡɪvɪn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "go",
+      "past": [
+        "went"
+      ],
+      "pastParticiple": [
+        "gone"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "go": "/ˈɡoʊ/",
+        "went": "/ˈwɛnt/",
+        "gone": "/ˈɡɔn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "grow",
+      "past": [
+        "grew"
+      ],
+      "pastParticiple": [
+        "grown"
+      ],
+      "page": 390,
+      "pronunciations": {
+        "grow": "/ˈɡɹoʊ/",
+        "grew": "/ˈɡɹu/",
+        "grown": "/ˈɡɹoʊn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "hide",
+      "past": [
+        "hid"
+      ],
+      "pastParticiple": [
+        "hidden"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "hide": "/ˈhaɪd/",
+        "hid": "/ˈhɪd/",
+        "hidden": "/ˈhɪdən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "know",
+      "past": [
+        "knew"
+      ],
+      "pastParticiple": [
+        "known"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "know": "/ˈnoʊ/",
+        "knew": "/ˈnju/, /ˈnu/",
+        "known": "/ˈnoʊn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "lie",
+      "meaning": "躺",
+      "past": [
+        "lay"
+      ],
+      "pastParticiple": [
+        "lain"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "lie": "/ˈɫaɪ/",
+        "lay": "/ˈɫeɪ/",
+        "lain": "/ˈɫeɪn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "mistake",
+      "past": [
+        "mistook"
+      ],
+      "pastParticiple": [
+        "mistaken"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "mistake": "/mɪˈsteɪk/",
+        "mistook": "/mɪˈstʊk/",
+        "mistaken": "/mɪˈsteɪkən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "ride",
+      "past": [
+        "rode"
+      ],
+      "pastParticiple": [
+        "ridden"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "ride": "/ˈɹaɪd/",
+        "rode": "/ˈɹoʊd/",
+        "ridden": "/ˈɹɪdən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "ring",
+      "past": [
+        "rang"
+      ],
+      "pastParticiple": [
+        "rung"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "ring": "/ˈɹɪŋ/",
+        "rang": "/ˈɹæŋ/",
+        "rung": "/ˈɹəŋ/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "rise",
+      "past": [
+        "rose"
+      ],
+      "pastParticiple": [
+        "risen"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "rise": "/ˈɹaɪz/",
+        "rose": "/ˈɹoʊz/",
+        "risen": "/ˈɹɪzən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "see",
+      "past": [
+        "saw"
+      ],
+      "pastParticiple": [
+        "seen"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "see": "/ˈsi/",
+        "saw": "/ˈsɔ/",
+        "seen": "/ˈsin/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "shake",
+      "past": [
+        "shook"
+      ],
+      "pastParticiple": [
+        "shaken"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "shake": "/ˈʃeɪk/",
+        "shook": "/ˈʃʊk/",
+        "shaken": "/ˈʃeɪkən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "show",
+      "past": [
+        "showed"
+      ],
+      "pastParticiple": [
+        "shown"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "show": "/ˈʃoʊ/",
+        "showed": "/ˈʃoʊd/",
+        "shown": "/ˈʃoʊn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "sing",
+      "past": [
+        "sang"
+      ],
+      "pastParticiple": [
+        "sung"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "sing": "/ˈsɪŋ/",
+        "sang": "/ˈsæŋ/",
+        "sung": "/ˈsəŋ/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "sink",
+      "past": [
+        "sank"
+      ],
+      "pastParticiple": [
+        "sunk"
+      ],
+      "starredForms": [
+        "sink",
+        "sank",
+        "sunk"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "sink": "/ˈsɪŋk/",
+        "sank": "/ˈsæŋk/",
+        "sunk": "/ˈsəŋk/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "speak",
+      "past": [
+        "spoke"
+      ],
+      "pastParticiple": [
+        "spoken"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "speak": "/ˈspik/",
+        "spoke": "/ˈspoʊk/",
+        "spoken": "/ˈspoʊkən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "spring",
+      "past": [
+        "sprang"
+      ],
+      "pastParticiple": [
+        "sprung"
+      ],
+      "starredForms": [
+        "spring",
+        "sprang",
+        "sprung"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "spring": "/ˈspɹɪŋ/, /spɝˈɪŋ/",
+        "sprang": "/ˈspɹæŋ/",
+        "sprung": "/ˈspɹəŋ/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "steal",
+      "past": [
+        "stole"
+      ],
+      "pastParticiple": [
+        "stolen"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "steal": "/ˈstiɫ/",
+        "stole": "/ˈstoʊɫ/",
+        "stolen": "/ˈstoʊɫən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "swim",
+      "past": [
+        "swam"
+      ],
+      "pastParticiple": [
+        "swum"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "swim": "/ˈswɪm/",
+        "swam": "/ˈswæm/",
+        "swum": "/ˈswəm/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "take",
+      "past": [
+        "took"
+      ],
+      "pastParticiple": [
+        "taken"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "take": "/ˈteɪk/",
+        "took": "/ˈtʊk/",
+        "taken": "/ˈteɪkən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "throw",
+      "past": [
+        "threw"
+      ],
+      "pastParticiple": [
+        "thrown"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "throw": "/ˈθɹoʊ/",
+        "threw": "/ˈθɹu/",
+        "thrown": "/ˈθɹoʊn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "wake",
+      "past": [
+        "woke"
+      ],
+      "pastParticiple": [
+        "woken"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "wake": "/ˈweɪk/",
+        "woke": "/ˈwoʊk/",
+        "woken": "/ˈwoʊkən/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "wear",
+      "past": [
+        "wore"
+      ],
+      "pastParticiple": [
+        "worn"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "wear": "/ˈwɛɹ/",
+        "wore": "/ˈwɔɹ/",
+        "worn": "/ˈwɔɹn/"
+      }
+    },
+    {
+      "type": "ABC",
+      "base": "write",
+      "past": [
+        "wrote"
+      ],
+      "pastParticiple": [
+        "written"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "write": "/ˈɹaɪt/",
+        "wrote": "/ˈɹoʊt/",
+        "written": "/ˈɹɪtən/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "bleed",
+      "past": [
+        "bled"
+      ],
+      "pastParticiple": [
+        "bled"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "bleed": "/ˈbɫid/",
+        "bled": "/ˈbɫɛd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "bring",
+      "past": [
+        "brought"
+      ],
+      "pastParticiple": [
+        "brought"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "bring": "/ˈbɹɪŋ/",
+        "brought": "/ˈbɹɔt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "build",
+      "past": [
+        "built"
+      ],
+      "pastParticiple": [
+        "built"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "build": "/ˈbɪɫd/",
+        "built": "/ˈbɪɫt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "burn",
+      "past": [
+        "burnt",
+        "burned"
+      ],
+      "pastParticiple": [
+        "burnt",
+        "burned"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "burn": "/ˈbɝn/",
+        "burnt": "/ˈbɝnt/",
+        "burned": "/ˈbɝnd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "buy",
+      "past": [
+        "bought"
+      ],
+      "pastParticiple": [
+        "bought"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "buy": "/ˈbaɪ/",
+        "bought": "/ˈbɑt/, /ˈbɔt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "catch",
+      "past": [
+        "caught"
+      ],
+      "pastParticiple": [
+        "caught"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "catch": "/ˈkætʃ/",
+        "caught": "/ˈkɑt/, /ˈkɔt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "deal",
+      "past": [
+        "dealt"
+      ],
+      "pastParticiple": [
+        "dealt"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "deal": "/ˈdiɫ/",
+        "dealt": "/ˈdɛɫt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "dig",
+      "past": [
+        "dug"
+      ],
+      "pastParticiple": [
+        "dug"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "dig": "/ˈdɪɡ/",
+        "dug": "/ˈdəɡ/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "dream",
+      "past": [
+        "dreamt",
+        "dreamed"
+      ],
+      "pastParticiple": [
+        "dreamt",
+        "dreamed"
+      ],
+      "page": 391,
+      "pronunciations": {
+        "dream": "/ˈdɹim/",
+        "dreamt": "/ˈdɹɛmt/",
+        "dreamed": "/ˈdɹimd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "feed",
+      "past": [
+        "fed"
+      ],
+      "pastParticiple": [
+        "fed"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "feed": "/ˈfid/",
+        "fed": "/ˈfɛd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "feel",
+      "past": [
+        "felt"
+      ],
+      "pastParticiple": [
+        "felt"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "feel": "/ˈfiɫ/",
+        "felt": "/ˈfɛɫt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "fight",
+      "past": [
+        "fought"
+      ],
+      "pastParticiple": [
+        "fought"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "fight": "/ˈfaɪt/",
+        "fought": "/ˈfɔt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "find",
+      "past": [
+        "found"
+      ],
+      "pastParticiple": [
+        "found"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "find": "/ˈfaɪnd/",
+        "found": "/ˈfaʊnd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "get",
+      "past": [
+        "got"
+      ],
+      "pastParticiple": [
+        "got",
+        "gotten"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "get": "/ˈɡɛt/, /ˈɡɪt/",
+        "got": "/ˈɡɑt/",
+        "gotten": "/ˈɡɑtən/, /ˈɡɔtən/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "hang",
+      "past": [
+        "hung",
+        "hanged"
+      ],
+      "pastParticiple": [
+        "hung",
+        "hanged"
+      ],
+      "formNotes": {
+        "hung": "悬挂",
+        "hanged": "绞死"
+      },
+      "starredForms": [
+        "hanged"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "hang": "/ˈhæŋ/",
+        "hung": "/ˈhəŋ/",
+        "hanged": "/ˈhæŋd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "have",
+      "past": [
+        "had"
+      ],
+      "pastParticiple": [
+        "had"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "have": "/ˈhæv/",
+        "had": "/ˈhæd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "hear",
+      "past": [
+        "heard"
+      ],
+      "pastParticiple": [
+        "heard"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "hear": "/ˈhiɹ/",
+        "heard": "/ˈhɝd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "hold",
+      "past": [
+        "held"
+      ],
+      "pastParticiple": [
+        "held"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "hold": "/ˈhoʊɫd/",
+        "held": "/ˈhɛɫd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "keep",
+      "past": [
+        "kept"
+      ],
+      "pastParticiple": [
+        "kept"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "keep": "/ˈkip/",
+        "kept": "/ˈkæpt/, /ˈkɛpt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "lay",
+      "past": [
+        "laid"
+      ],
+      "pastParticiple": [
+        "laid"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "lay": "/ˈɫeɪ/",
+        "laid": "/ˈɫeɪd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "lead",
+      "past": [
+        "led"
+      ],
+      "pastParticiple": [
+        "led"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "lead": "/ˈɫɛd/, /ˈɫid/",
+        "led": "/ˈɫɛd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "lean",
+      "past": [
+        "leant",
+        "leaned"
+      ],
+      "pastParticiple": [
+        "leant",
+        "leaned"
+      ],
+      "starredForms": [
+        "lean",
+        "leant",
+        "leaned"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "lean": "/ˈɫin/",
+        "leant": "/ˈɫiənt/",
+        "leaned": "/ˈɫind/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "learn",
+      "past": [
+        "learnt",
+        "learned"
+      ],
+      "pastParticiple": [
+        "learnt",
+        "learned"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "learn": "/ˈɫɝn/",
+        "learnt": "/ˈɫɝnt/",
+        "learned": "/ˈɫɝnd/, /ˈɫɝnɪd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "leave",
+      "past": [
+        "left"
+      ],
+      "pastParticiple": [
+        "left"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "leave": "/ˈɫiv/",
+        "left": "/ˈɫɛft/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "lend",
+      "past": [
+        "lent"
+      ],
+      "pastParticiple": [
+        "lent"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "lend": "/ˈɫɛnd/",
+        "lent": "/ˈɫɛnt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "light",
+      "past": [
+        "lit",
+        "lighted"
+      ],
+      "pastParticiple": [
+        "lit",
+        "lighted"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "light": "/ˈɫaɪt/",
+        "lit": "/ˈɫɪt/",
+        "lighted": "/ˈɫaɪtəd/, /ˈɫaɪtɪd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "lose",
+      "past": [
+        "lost"
+      ],
+      "pastParticiple": [
+        "lost"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "lose": "/ˈɫuz/",
+        "lost": "/ˈɫɔst/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "make",
+      "past": [
+        "made"
+      ],
+      "pastParticiple": [
+        "made"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "make": "/ˈmeɪk/",
+        "made": "/ˈmeɪd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "mean",
+      "past": [
+        "meant"
+      ],
+      "pastParticiple": [
+        "meant"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "mean": "/ˈmin/",
+        "meant": "/ˈmɛnt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "meet",
+      "past": [
+        "met"
+      ],
+      "pastParticiple": [
+        "met"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "meet": "/ˈmit/",
+        "met": "/ˈmɛt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "pay",
+      "past": [
+        "paid"
+      ],
+      "pastParticiple": [
+        "paid"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "pay": "/ˈpeɪ/",
+        "paid": "/ˈpeɪd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "read",
+      "past": [
+        "read"
+      ],
+      "pastParticiple": [
+        "read"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "read": "/ˈɹɛd/, /ˈɹid/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "say",
+      "past": [
+        "said"
+      ],
+      "pastParticiple": [
+        "said"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "say": "/ˈseɪ/",
+        "said": "/ˈsɛd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "sell",
+      "past": [
+        "sold"
+      ],
+      "pastParticiple": [
+        "sold"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "sell": "/ˈsɛɫ/",
+        "sold": "/ˈsoʊɫd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "send",
+      "past": [
+        "sent"
+      ],
+      "pastParticiple": [
+        "sent"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "send": "/ˈsɛnd/",
+        "sent": "/ˈsɛnt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "shine",
+      "past": [
+        "shone"
+      ],
+      "pastParticiple": [
+        "shone"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "shine": "/ˈʃaɪn/",
+        "shone": "/ˈʃoʊn/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "shoot",
+      "past": [
+        "shot"
+      ],
+      "pastParticiple": [
+        "shot"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "shoot": "/ˈʃut/",
+        "shot": "/ˈʃɑt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "sit",
+      "past": [
+        "sat"
+      ],
+      "pastParticiple": [
+        "sat"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "sit": "/ˈsɪt/",
+        "sat": "/ˈsæt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "sleep",
+      "past": [
+        "slept"
+      ],
+      "pastParticiple": [
+        "slept"
+      ],
+      "page": 392,
+      "pronunciations": {
+        "sleep": "/ˈsɫip/",
+        "slept": "/ˈsɫɛpt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "smell",
+      "past": [
+        "smelt",
+        "smelled"
+      ],
+      "pastParticiple": [
+        "smelt",
+        "smelled"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "smell": "/ˈsmɛɫ/",
+        "smelt": "/ˈsmɛɫt/",
+        "smelled": "/ˈsmɛɫd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "speed",
+      "past": [
+        "sped",
+        "speeded"
+      ],
+      "pastParticiple": [
+        "sped",
+        "speeded"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "speed": "/ˈspid/",
+        "sped": "/ˈspɛd/",
+        "speeded": "/ˈspidɪd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "spell",
+      "past": [
+        "spelt",
+        "spelled"
+      ],
+      "pastParticiple": [
+        "spelt",
+        "spelled"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "spell": "/ˈspɛɫ/",
+        "spelt": "",
+        "spelled": "/ˈspɛɫd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "spend",
+      "past": [
+        "spent"
+      ],
+      "pastParticiple": [
+        "spent"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "spend": "/ˈspɛnd/",
+        "spent": "/ˈspɛnt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "spill",
+      "past": [
+        "spilt",
+        "spilled"
+      ],
+      "pastParticiple": [
+        "spilt",
+        "spilled"
+      ],
+      "starredForms": [
+        "spill",
+        "spilt",
+        "spilled"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "spill": "/ˈspɪɫ/",
+        "spilt": "/ˈspɪɫt/",
+        "spilled": "/ˈspɪɫd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "stand",
+      "past": [
+        "stood"
+      ],
+      "pastParticiple": [
+        "stood"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "stand": "/ˈstænd/",
+        "stood": "/ˈstʊd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "stick",
+      "past": [
+        "stuck"
+      ],
+      "pastParticiple": [
+        "stuck"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "stick": "/ˈstɪk/",
+        "stuck": "/ˈstək/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "strike",
+      "past": [
+        "struck"
+      ],
+      "pastParticiple": [
+        "stricken",
+        "struck"
+      ],
+      "starredForms": [
+        "strike",
+        "struck",
+        "stricken"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "strike": "/ˈstɹaɪk/",
+        "struck": "/ˈstɹək/",
+        "stricken": "/ˈstɹɪkən/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "sweep",
+      "past": [
+        "swept"
+      ],
+      "pastParticiple": [
+        "swept"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "sweep": "/ˈswip/",
+        "swept": "/ˈswɛpt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "teach",
+      "past": [
+        "taught"
+      ],
+      "pastParticiple": [
+        "taught"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "teach": "/ˈtitʃ/",
+        "taught": "/ˈtɔt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "tell",
+      "past": [
+        "told"
+      ],
+      "pastParticiple": [
+        "told"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "tell": "/ˈtɛɫ/",
+        "told": "/ˈtoʊɫd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "think",
+      "past": [
+        "thought"
+      ],
+      "pastParticiple": [
+        "thought"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "think": "/ˈθɪŋk/",
+        "thought": "/ˈθɔt/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "understand",
+      "past": [
+        "understood"
+      ],
+      "pastParticiple": [
+        "understood"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "understand": "/ˌəndɝˈstænd/",
+        "understood": "/ˌəndɝˈstʊd/"
+      }
+    },
+    {
+      "type": "ABB",
+      "base": "win",
+      "past": [
+        "won"
+      ],
+      "pastParticiple": [
+        "won"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "win": "/ˈwɪn/",
+        "won": "/ˈwɑn/, /ˈwən/"
+      }
+    },
+    {
+      "type": "ABA",
+      "base": "become",
+      "past": [
+        "became"
+      ],
+      "pastParticiple": [
+        "become"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "become": "/bɪˈkəm/",
+        "became": "/biˈkeɪm/, /bɪˈkeɪm/"
+      }
+    },
+    {
+      "type": "ABA",
+      "base": "come",
+      "past": [
+        "came"
+      ],
+      "pastParticiple": [
+        "come"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "come": "/ˈkəm/",
+        "came": "/ˈkeɪm/"
+      }
+    },
+    {
+      "type": "ABA",
+      "base": "run",
+      "past": [
+        "ran"
+      ],
+      "pastParticiple": [
+        "run"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "run": "/ˈɹən/",
+        "ran": "/ˈɹæn/"
+      }
+    },
+    {
+      "type": "AAB",
+      "base": "beat",
+      "past": [
+        "beat"
+      ],
+      "pastParticiple": [
+        "beaten"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "beat": "/ˈbit/",
+        "beaten": "/ˈbitən/"
+      }
+    },
+    {
+      "type": "AAA",
+      "base": "cast",
+      "past": [
+        "cast"
+      ],
+      "pastParticiple": [
+        "cast"
+      ],
+      "starredForms": [
+        "cast"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "cast": "/ˈkæst/"
+      }
+    },
+    {
+      "type": "AAA",
+      "base": "cost",
+      "past": [
+        "cost"
+      ],
+      "pastParticiple": [
+        "cost"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "cost": "/ˈkɑst/, /ˈkɔst/"
+      }
+    },
+    {
+      "type": "AAA",
+      "base": "cut",
+      "past": [
+        "cut"
+      ],
+      "pastParticiple": [
+        "cut"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "cut": "/ˈkət/"
+      }
+    },
+    {
+      "type": "AAA",
+      "base": "fit",
+      "past": [
+        "fit",
+        "fitted"
+      ],
+      "pastParticiple": [
+        "fit",
+        "fitted"
+      ],
+      "starredForms": [
+        "fit"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "fit": "/ˈfɪt/",
+        "fitted": "/ˈfɪtəd/, /ˈfɪtɪd/"
+      }
+    },
+    {
+      "type": "AAA",
+      "base": "hit",
+      "past": [
+        "hit"
+      ],
+      "pastParticiple": [
+        "hit"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "hit": "/ˈhɪt/"
+      }
+    },
+    {
+      "type": "AAA",
+      "base": "hurt",
+      "past": [
+        "hurt"
+      ],
+      "pastParticiple": [
+        "hurt"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "hurt": "/ˈhɝt/"
+      }
+    },
+    {
+      "type": "AAA",
+      "base": "let",
+      "past": [
+        "let"
+      ],
+      "pastParticiple": [
+        "let"
+      ],
+      "page": 393,
+      "pronunciations": {
+        "let": "/ˈɫɛt/"
+      }
+    },
+    {
+      "type": "AAA",
+      "base": "put",
+      "past": [
+        "put"
+      ],
+      "pastParticiple": [
+        "put"
+      ],
+      "page": 394,
+      "pronunciations": {
+        "put": "/ˈpʊt/"
+      }
+    },
+    {
+      "type": "AAA",
+      "base": "set",
+      "past": [
+        "set"
+      ],
+      "pastParticiple": [
+        "set"
+      ],
+      "page": 394,
+      "pronunciations": {
+        "set": "/ˈsɛt/"
+      }
+    },
+    {
+      "type": "AAA",
+      "base": "shut",
+      "past": [
+        "shut"
+      ],
+      "pastParticiple": [
+        "shut"
+      ],
+      "page": 394,
+      "pronunciations": {
+        "shut": "/ˈʃət/"
+      }
+    },
+    {
+      "type": "AAA",
+      "base": "spread",
+      "past": [
+        "spread"
+      ],
+      "pastParticiple": [
+        "spread"
+      ],
+      "page": 394,
+      "pronunciations": {
+        "spread": "/ˈspɹɛd/"
+      }
+    },
+    {
+      "type": "情态动词",
+      "base": "can",
+      "past": [
+        "could"
+      ],
+      "pastParticiple": [],
+      "page": 394,
+      "pronunciations": {
+        "can": "/ˈkæn/, /kən/",
+        "could": "/ˈkʊd/"
+      }
+    },
+    {
+      "type": "情态动词",
+      "base": "may",
+      "past": [
+        "might"
+      ],
+      "pastParticiple": [],
+      "page": 394,
+      "pronunciations": {
+        "may": "/ˈmeɪ/",
+        "might": "/ˈmaɪt/"
+      }
+    },
+    {
+      "type": "情态动词",
+      "base": "must",
+      "past": [
+        "must"
+      ],
+      "pastParticiple": [],
+      "page": 394,
+      "pronunciations": {
+        "must": "/ˈməst/"
+      }
+    },
+    {
+      "type": "助动词",
+      "base": "shall",
+      "past": [
+        "should"
+      ],
+      "pastParticiple": [],
+      "page": 394,
+      "pronunciations": {
+        "shall": "/ˈʃæɫ/",
+        "should": "/ˈʃʊd/"
+      }
+    },
+    {
+      "type": "助动词",
+      "base": "will",
+      "past": [
+        "would"
+      ],
+      "pastParticiple": [],
+      "page": 394,
+      "pronunciations": {
+        "will": "/ˈwɪɫ/, /wəɫ/",
+        "would": "/ˈwʊd/"
+      }
+    }
+  ]
+}

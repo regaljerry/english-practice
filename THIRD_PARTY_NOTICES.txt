@@ -1,4 +1,4 @@
-American IPA pronunciations in data/pronunciations.json and words.json are
+American IPA pronunciations in data/pronunciations.json, words.json and verb.json are
 derived from the en_US data in https://github.com/open-dict-data/ipa-dict.
 The en_US data is based on cmudict-ipa by Lingliang Zhang, the Carnegie Mellon
 Pronouncing Dictionary, and syllabification work by Kyle Gorman. These
