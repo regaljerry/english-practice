@@ -115,6 +115,116 @@ test("unchanged sequence selection resumes the saved session", async () => {
   assert.equal(app.saved().session.questions[0].id, "id0");
 });
 
+test("switching sequence filters and reloading preserves each unfinished group", async () => {
+  const app = await openHome();
+  app.confirm(true);
+  app.element("mode").value = "sequence";
+  app.element("scope").value = "unit1";
+  app.element("scope").onchange();
+  app.element("letter").value = "A";
+  app.element("letter").onchange();
+  app.element("start").onclick();
+  const first = app.saved().session.questions[0];
+  app.element("app").choices[first.options.indexOf(first.meaning)].onclick();
+  app.element("next").onclick();
+  app.element("home").onclick();
+  app.element("letter").value = "B";
+  app.element("letter").onchange();
+  app.element("start").onclick();
+  app.element("app").choices[0].onclick();
+  app.element("home").onclick();
+  const reopened = await openHome({ initialSaved: app.saved() });
+  reopened.element("letter").value = "A";
+  reopened.element("letter").onchange();
+  assert.match(reopened.element("start").innerHTML, /继续上次练习/);
+  reopened.element("start").onclick();
+  const resumed = reopened.saved().session;
+  assert.equal(resumed.index, 1);
+  assert.equal(resumed.correct, 1);
+  assert.equal(resumed.questions[0].id, first.id);
+  assert.equal(resumed.questions[1].id, "id3");
+  reopened.element("home").onclick();
+  reopened.element("letter").value = "B";
+  reopened.element("letter").onchange();
+  assert.match(reopened.element("start").innerHTML, /继续上次练习/);
+  reopened.element("start").onclick();
+  assert.equal(reopened.saved().session.letter, "B");
+  assert.notEqual(reopened.saved().session.selected, null);
+});
+
+test("legacy cursor without a saved group continues from its recorded position", async () => {
+  const saved = (await openHome()).saved();
+  saved.cursors["unit1:letter:A"] = 4;
+  saved.settings = { mode: "sequence", scope: "unit1", letter: "A" };
+  const app = await openHome({ initialSaved: saved });
+  assert.match(app.element("start").innerHTML, /继续上次练习/);
+  assert.match(app.element("session-note").textContent, /已保存的顺序位置开始新题组/);
+  app.confirm(true);
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions[0].id, "id9");
+});
+
+test("restarting one sequence group preserves other unfinished groups", async () => {
+  const app = await openHome();
+  app.confirm(true);
+  app.element("mode").value = "sequence";
+  app.element("scope").value = "unit1";
+  app.element("scope").onchange();
+  app.element("letter").value = "A";
+  app.element("letter").onchange();
+  app.element("start").onclick();
+  app.element("app").choices[0].onclick();
+  app.element("home").onclick();
+  app.element("letter").value = "B";
+  app.element("letter").onchange();
+  app.element("start").onclick();
+  const questionB = app.saved().session.questions[0];
+  app.element("app").choices[0].onclick();
+  app.element("home").onclick();
+  app.element("letter").value = "A";
+  app.element("letter").onchange();
+  app.element("restart").onclick();
+  assert.equal(app.saved().session.questions[0].id, "id1");
+  assert.equal(app.saved().cursors["unit1:letter:A"], 0);
+  assert.equal(app.saved().cursors["unit1:letter:B"], 1);
+  app.element("home").onclick();
+  app.element("letter").value = "B";
+  app.element("letter").onchange();
+  assert.match(app.element("start").innerHTML, /继续上次练习/);
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions[0].id, questionB.id);
+  assert.notEqual(app.saved().session.selected, null);
+});
+
+test("a partially answered sequence verb resumes after another mode and reload", async () => {
+  const app = await openHome();
+  app.confirm(true);
+  app.element("mode").value = "sequence";
+  app.element("scope").value = "verbs";
+  app.element("scope").onchange();
+  app.element("start").onclick();
+  const verb = app.saved().session.questions[0];
+  app.element("app").choices[verb.pastOptions.indexOf(Quiz.verbForm(verb.past))].onclick();
+  app.element("next").onclick();
+  app.element("home").onclick();
+  app.element("mode").value = "random";
+  app.element("scope").value = "unit1";
+  app.element("scope").onchange();
+  app.element("start").onclick();
+  const reopened = await openHome({ initialSaved: app.saved() });
+  reopened.confirm(true);
+  reopened.element("mode").value = "sequence";
+  reopened.element("scope").value = "verbs";
+  reopened.element("scope").onchange();
+  assert.match(reopened.element("start").innerHTML, /继续上次练习/);
+  reopened.element("start").onclick();
+  const resumed = reopened.saved().session;
+  assert.equal(resumed.verbStage, "pastParticiple");
+  assert.equal(resumed.verbPastCorrect, true);
+  assert.equal(resumed.score, 0.5);
+  assert.equal(resumed.questions[0].id, verb.id);
+});
+
 test("an older unfinished 100-question mistake session remains resumable", async () => {
   const original = await openHome();
   const saved = original.saved();
@@ -202,7 +312,8 @@ test("restarting resets only the selected sequence combination and persists the 
   reopened.element("letter").value = "A";
   reopened.element("letter").onchange();
   reopened.element("start").onclick();
-  assert.equal(reopened.saved().session.questions[0].id, "id3");
+  reopened.element("next").onclick();
+  assert.equal(reopened.saved().session.questions[reopened.saved().session.index].id, "id3");
 });
 
 test("restarting sequence mistakes with no current session resets to the first saved mistake", async () => {
@@ -299,24 +410,28 @@ test("sequence positions survive other filters, grades, random groups, and reloa
   reopened.element("letter").value = "A";
   reopened.element("letter").onchange();
   reopened.element("start").onclick();
-  assert.equal(reopened.saved().session.questions[0].id, "id3");
+  reopened.element("next").onclick();
+  assert.equal(reopened.saved().session.questions[reopened.saved().session.index].id, "id3");
   reopened.element("home").onclick();
   reopened.element("letter").value = "B";
   reopened.element("letter").onchange();
   reopened.element("start").onclick();
-  assert.equal(reopened.saved().session.questions[0].id, "id2");
+  reopened.element("next").onclick();
+  assert.equal(reopened.saved().session.questions[reopened.saved().session.index].id, "id2");
   reopened.element("home").onclick();
   reopened.element("scope").value = "unit4";
   reopened.element("scope").onchange();
   reopened.element("grade").value = "6a";
   reopened.element("grade").onchange();
   reopened.element("start").onclick();
-  assert.equal(reopened.saved().session.questions[0].id, "6a-1");
+  reopened.element("next").onclick();
+  assert.equal(reopened.saved().session.questions[reopened.saved().session.index].id, "6a-1");
   reopened.element("home").onclick();
   reopened.element("grade").value = "6b";
   reopened.element("grade").onchange();
   reopened.element("start").onclick();
-  assert.equal(reopened.saved().session.questions[0].id, "6b-1");
+  reopened.element("next").onclick();
+  assert.equal(reopened.saved().session.questions[reopened.saved().session.index].id, "6b-1");
 });
 
 test("removing the next sequential mistake in random mode preserves the successor", async () => {
@@ -394,7 +509,8 @@ test("sequence cursors are independent per initial and old all-word cursor is pr
   app.element("letter").value = "A";
   app.element("letter").onchange();
   app.element("start").onclick();
-  assert.equal(app.saved().session.questions[0].id, "id3");
+  app.element("next").onclick();
+  assert.equal(app.saved().session.questions[app.saved().session.index].id, "id3");
   assert.equal(app.saved().cursors.all, 17);
 });
 

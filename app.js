@@ -10,7 +10,7 @@
   let phraseLoadError = "";
   let wordsById = new Map();
   let wordsByName = new Map();
-  let state = { progress: {}, mistakes: {}, session: null, cursors: {}, settings: { mode: "random", scope: "all", letter: "" } };
+  let state = { progress: {}, mistakes: {}, session: null, sequenceSessions: {}, cursors: {}, settings: { mode: "random", scope: "all", letter: "" } };
   let storageAvailable = true;
   const grades = { "6a": "六年级上", "6b": "六年级下", "7a": "七年级上", "7b": "七年级下", "8a": "八年级上", "8b": "八年级下" };
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -25,7 +25,15 @@
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
   }
+  function rememberSession() {
+    const session = state.session;
+    if (!session || session.mode !== "sequence") return;
+    const key = cursorKey(session.scope || "all", session.letter || "");
+    if (session.index < session.questions.length) state.sequenceSessions[key] = session;
+    else delete state.sequenceSessions[key];
+  }
   function save() {
+    rememberSession();
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch (error) {
       storageAvailable = false;
@@ -50,7 +58,7 @@
           <label id="letter-label" ${supportsLetters(unit) ? "" : "hidden"}>首字母筛选<select id="letter"><option value="">全部</option>${[...letters].map(letter => `<option value="${letter}">字母 ${letter} 开头</option>`).join("")}</select></label>
           <div class="settings-note" id="pool-count"></div>
         </div>
-        ${state.session ? '<div class="settings-note" id="session-note"></div>' : ""}
+        ${state.session || Object.keys(state.sequenceSessions).length || Object.keys(state.cursors).length ? '<div class="settings-note" id="session-note"></div>' : ""}
         <button class="primary" id="start">${state.session ? "继续上次练习" : "开始练习"} <span>→</span></button>
         <button class="text-button" id="restart" hidden>重新开始练习</button>
       </section>
@@ -72,17 +80,23 @@
     scopeSelect.value = unit;
     gradeSelect.value = grade || "";
     letterSelect.value = supportsLetters(unit) ? (state.settings.letter || "") : "";
-    function matchesSession() {
-      return state.session && state.settings.mode === "sequence" && state.settings.mode === (state.session.mode || "random")
-        && state.settings.scope === (state.session.scope || "all")
-        && (state.settings.letter || "") === (state.session.letter || "");
+    function selectedSession() {
+      return state.settings.mode === "sequence"
+        ? state.sequenceSessions[cursorKey(state.settings.scope, state.settings.letter || "")] : null;
+    }
+    function hasSequencePosition() {
+      return state.settings.mode === "sequence"
+        && Object.prototype.hasOwnProperty.call(state.cursors, cursorKey(state.settings.scope, state.settings.letter || ""));
     }
     function updateSessionControls() {
-      const resume = matchesSession();
-      startButton.innerHTML = `${state.session ? (resume ? "继续上次练习" : "开始新练习") : "开始练习"} <span>→</span>`;
+      const resume = selectedSession();
+      startButton.innerHTML = `${resume || hasSequencePosition() ? "继续上次练习" : state.session ? "开始新练习" : "开始练习"} <span>→</span>`;
       if (sessionNote) sessionNote.textContent = resume
-        ? "继续练习会保留当前题组；重新开始会从该组合的第一个词条出题。"
-        : "开始新练习会放弃上一组未完成的题目，已保存的学习记录会保留。";
+        ? "继续练习会恢复该组合的题组；重新开始会从第一个词条出题。"
+        : hasSequencePosition() ? "将从已保存的顺序位置开始新题组。"
+        : state.session && state.session.mode !== "sequence"
+          ? "开始新练习会放弃上一组随机题目；顺序题组和学习记录会保留。"
+          : "其他组合的未完成顺序题组和学习记录会保留。";
       restart.hidden = state.settings.mode !== "sequence";
     }
     function updateSettings() {
@@ -99,11 +113,11 @@
       const loadError = state.settings.scope === "verbs" ? verbLoadError : state.settings.scope === "phrases" ? phraseLoadError : "";
       if (loadError) {
         document.getElementById("pool-count").textContent = loadError;
-        document.getElementById("session-size").textContent = matchesSession() ? state.session.questions.length : "—";
+        document.getElementById("session-size").textContent = selectedSession() ? selectedSession().questions.length : "—";
         return;
       }
       const count = questionPool(state.settings.scope, state.settings.letter).length;
-      document.getElementById("session-size").textContent = matchesSession() ? state.session.questions.length
+      document.getElementById("session-size").textContent = selectedSession() ? selectedSession().questions.length
         : count === 0 ? 0 : state.settings.scope === "mistakes" ? count : 100;
       document.getElementById("pool-count").textContent = count === 0
         ? (state.settings.scope === "mistakes" ? "错题集为空，答错后会自动加入。" : "所选条件没有词条，请选择其他首字母或词库。")
@@ -120,13 +134,18 @@
     if (phraseLoadError) app.insertAdjacentHTML("afterbegin", `<div class="notice error">${escapeHtml(phraseLoadError)}</div>`);
     if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
     startButton.onclick = () => {
-      if (!state.session) start();
-      else if (matchesSession()) renderQuestion();
-      else if (confirm("开始新练习会放弃当前这组题目，已保存的学习记录会保留。继续吗？")) start();
+      const resume = selectedSession();
+      if (state.session && state.session.mode !== "sequence"
+        && !confirm("开始练习会放弃当前随机题组，已保存的顺序题组和学习记录会保留。继续吗？")) return;
+      if (resume) {
+        state.session = resume;
+        save();
+        renderQuestion();
+      } else start();
     };
     restart.onclick = () => {
-      const unfinished = state.session ? "并放弃当前未完成的题组，" : "";
-      if (confirm(`重新开始会将当前词库和筛选组合的位置重置到开头，${unfinished}其他组合的进度、熟悉度和错题不受影响。继续吗？`)) start(true);
+      const random = state.session && state.session.mode !== "sequence" ? "当前随机题组也会放弃。" : "";
+      if (confirm(`重新开始会将当前词库和筛选组合的位置重置到开头，并放弃该组合未完成的题组。${random}其他组合的进度、熟悉度和错题不受影响。继续吗？`)) start(true);
     };
   }
   function questionPool(scope, letter) {
@@ -325,12 +344,15 @@
         const parsed = JSON.parse(saved);
         if (!parsed || typeof parsed.progress !== "object" || !("session" in parsed)) throw new Error("保存的数据格式不正确");
         if ("mistakes" in parsed && (!parsed.mistakes || typeof parsed.mistakes !== "object" || Array.isArray(parsed.mistakes))) throw new Error("错题集格式不正确");
+        if ("sequenceSessions" in parsed && (!parsed.sequenceSessions || typeof parsed.sequenceSessions !== "object" || Array.isArray(parsed.sequenceSessions))) throw new Error("顺序题组格式不正确");
         state = {
           ...parsed,
           mistakes: parsed.mistakes || {},
+          sequenceSessions: parsed.sequenceSessions || {},
           cursors: parsed.cursors || {},
           settings: parsed.settings || { mode: "random", scope: "all" }
         };
+        rememberSession();
       }
     } catch (error) {
       storageAvailable = false;
