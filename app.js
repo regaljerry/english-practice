@@ -171,6 +171,14 @@
       app.innerHTML = `<div class="notice error">${escapeHtml(error.message)} 请检查网络并重新打开页面。</div>`;
     }
   }
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(error => console.error("离线缓存注册失败", error));
+  if ("serviceWorker" in navigator) {
+    let hasController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (hasController) document.getElementById("update-notice").hidden = false;
+      hasController = true;
+    });
+    document.getElementById("reload-app").onclick = () => location.reload();
+    navigator.serviceWorker.register("./sw.js").catch(error => console.error("离线缓存注册失败", error));
+  }
   init();
 })();

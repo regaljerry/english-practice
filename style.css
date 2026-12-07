@@ -31,6 +31,9 @@ p{line-height:1.8;color:#7d8c82}
 .stats span{display:block;color:#8b9b90;font-size:12px;margin-top:8px}
 .notice{font-size:12px;line-height:1.7;background:#f1f3e7;color:#78836c;border-radius:12px;padding:12px 15px;margin-top:18px}
 .notice.error{background:#fff0ec;color:#a54436}
+.update-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;background:#e8f3e8;color:#315c49;font-size:12px}
+.update-notice[hidden]{display:none}
+.update-notice button{flex:none;padding:7px 12px;border:0;border-radius:8px;background:#315c49;color:#fff}
 .tips{display:flex;gap:15px;padding:25px 3px;color:#577d62}
 .tips>span{font-size:20px}
 .tips b{font-size:14px}.tips p{font-size:12px;margin:6px 0}
