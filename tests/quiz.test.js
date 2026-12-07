@@ -140,3 +140,13 @@ test("verb progress and mistakes are distinct from vocabulary questions", () => 
   assert.equal(mistakes[verb.id].question.pastOptions, undefined);
   assert.equal(mistakes[verb.id].question.participleOptions, undefined);
 });
+
+test("phrase weighting uses its own recorded progress", () => {
+  const phrase = { kind: "phrase", word: "look up" };
+  const other = { kind: "phrase", word: "look out" };
+  const progress = { "look up": { streak: 3 } };
+  quiz.record(progress, quiz.progressKey(phrase), true);
+  assert.equal(progress["phrase:look up"].streak, 1);
+  assert.equal(quiz.select([phrase, other], progress, 1, () => 0.5)[0], other);
+  assert.equal(progress["look up"].streak, 3);
+});

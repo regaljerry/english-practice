@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const Quiz = require("../quiz.js");
 
-async function openHome({ emptyMistakes = false, mistakeCount = null, initialSaved = null, verbCursor = 0, verbUnavailable = false } = {}) {
+async function openHome({ emptyMistakes = false, mistakeCount = null, initialSaved = null, verbCursor = 0, verbUnavailable = false, phraseUnavailable = false } = {}) {
   const words = Array.from({ length: 101 }, (_, i) => ({
     id: `id${i}`, word: `${i % 2 ? "Apple" : "banana"}${i}`, meaning: `意思${i}`, unit: "unit1"
   }));
@@ -40,9 +40,9 @@ async function openHome({ emptyMistakes = false, mistakeCount = null, initialSav
   const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
   vm.runInNewContext(app, {
     document, localStorage, navigator: {}, Quiz, console: { error: (...args) => errors.push(args) },
-    fetch: async url => url === "./verb.json" && verbUnavailable
+    fetch: async url => (url === "./verb.json" && verbUnavailable) || (url === "./phrase.json" && phraseUnavailable)
       ? { ok: false, status: 404 }
-      : { ok: true, json: async () => url === "./verb.json" ? require("../verb.json") : words },
+      : { ok: true, json: async () => url === "./verb.json" ? require("../verb.json") : url === "./phrase.json" ? require("../phrase.json") : words },
     confirm() { confirmations++; return confirmResult; }
   });
   await new Promise(resolve => setImmediate(resolve));
@@ -360,6 +360,85 @@ test("unavailable verb data is reported without disabling vocabulary practice", 
   app.confirm(true);
   app.element("start").onclick();
   assert.equal(app.saved().session.scope, "all");
+  app.element("scope").value = "unit1";
+  app.element("scope").onchange();
+  app.element("start").onclick();
+  assert.equal(app.saved().session.scope, "unit1");
+});
+
+for (const mode of ["random", "sequence"]) {
+  test(`${mode} phrase practice uses the independent phrase pool`, async () => {
+    const app = await openHome();
+    app.element("mode").value = mode;
+    app.element("scope").value = "phrases";
+    app.element("scope").onchange();
+    assert.match(app.element("pool-count").textContent, /344 条/);
+    assert.equal(app.element("letter-label").hidden, true);
+    app.confirm(true);
+    app.element("start").onclick();
+    const questions = app.saved().session.questions;
+    assert.equal(questions.length, 100);
+    assert.equal(new Set(questions.map(question => question.id)).size, 100);
+    assert.ok(questions.every(question => question.kind === "phrase" && question.options.length === 4 && question.options.includes(question.meaning)));
+    if (mode === "sequence") assert.equal(questions[0].id, "phrase-1");
+    const first = questions[0];
+    app.element("app").choices[first.options.indexOf(first.meaning)].onclick();
+    assert.equal(app.saved().progress[`phrase:${first.word.toLowerCase()}`].streak, 1);
+    assert.equal(app.saved().progress[first.word.toLowerCase()], undefined);
+  });
+}
+
+test("phrase mistakes can be practiced together with words and verbs and removed", async () => {
+  const app = await openHome();
+  app.element("mode").value = "sequence";
+  app.element("scope").value = "phrases";
+  app.element("scope").onchange();
+  app.confirm(true);
+  app.element("start").onclick();
+  const phrase = app.saved().session.questions[0];
+  app.element("app").choices[phrase.options.findIndex(option => option !== phrase.meaning)].onclick();
+  assert.ok(app.saved().mistakes[phrase.id]);
+  const saved = app.saved();
+  const verb = require("../verb.json").verbs[0];
+  saved.mistakes[`verb:${verb.base}`] = { question: { ...verb, kind: "verb", id: `verb:${verb.base}`, word: verb.base } };
+  const reopened = await openHome({ initialSaved: saved });
+  reopened.element("scope").value = "mistakes";
+  reopened.element("scope").onchange();
+  reopened.confirm(true);
+  reopened.element("start").onclick();
+  const mixed = reopened.saved().session.questions;
+  assert.deepEqual(Array.from(mixed, item => item.kind || "word"), ["word", "verb", "phrase"]);
+  assert.equal(mixed[2].id, phrase.id);
+  assert.equal(mixed[2].options.length, 4);
+  reopened.element("app").choices[mixed[0].options.indexOf(mixed[0].meaning)].onclick();
+  reopened.element("next").onclick();
+  reopened.element("app").choices[mixed[1].pastOptions.indexOf(Quiz.verbForm(mixed[1].past))].onclick();
+  reopened.element("next").onclick();
+  reopened.element("app").choices[mixed[1].participleOptions.indexOf(Quiz.verbForm(mixed[1].pastParticiple))].onclick();
+  reopened.element("next").onclick();
+  assert.match(reopened.element("app").innerHTML, /请选择这个词组对应的中文意思/);
+  reopened.element("remove-mistake").onclick();
+  assert.equal(reopened.saved().mistakes[phrase.id], undefined);
+  assert.ok(reopened.saved().mistakes.id8);
+});
+
+test("unavailable phrase data blocks phrase and mixed-mistake starts without disabling words", async () => {
+  const initial = (await openHome()).saved();
+  const phrase = require("../phrase.json")[0];
+  initial.mistakes[phrase.id] = { question: phrase };
+  const app = await openHome({ initialSaved: initial, phraseUnavailable: true });
+  assert.match(app.element("app").innerHTML, /词组库加载失败/);
+  app.element("scope").value = "phrases";
+  app.element("scope").onchange();
+  assert.match(app.element("pool-count").textContent, /词组库加载失败/);
+  app.confirm(true);
+  app.element("start").onclick();
+  assert.equal(app.saved().session.scope, "all");
+  app.element("scope").value = "mistakes";
+  app.element("scope").onchange();
+  app.element("start").onclick();
+  assert.equal(app.saved().session.scope, "all");
+  assert.ok(app.saved().mistakes[phrase.id]);
   app.element("scope").value = "unit1";
   app.element("scope").onchange();
   app.element("start").onclick();

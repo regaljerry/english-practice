@@ -5,7 +5,9 @@
   const KEY = "english-practice-v1";
   let words = [];
   let verbs = [];
+  let phrases = [];
   let verbLoadError = "";
+  let phraseLoadError = "";
   let wordsById = new Map();
   let wordsByName = new Map();
   let state = { progress: {}, mistakes: {}, session: null, cursors: {}, settings: { mode: "random", scope: "all", letter: "" } };
@@ -43,7 +45,7 @@
         <p>普通词库每组 100 题，错题集按实际数量出题。</p>
         <div class="settings">
           <label>练习方式<select id="mode"><option value="random">随机模式</option><option value="sequence">顺序模式</option></select></label>
-          <label>选择词库<select id="scope"><option value="all">全部词库</option><option value="unit1">第一单元 · 统一考试词库</option><option value="unit2">第二单元 · 标准三级词汇</option><option value="unit3">第三单元 · 基本要求词库</option><option value="unit4">第四单元 · 教材词库</option><option value="verbs">不规则动词表</option><option value="mistakes">错题集（${Object.keys(state.mistakes).length}）</option></select></label>
+          <label>选择词库<select id="scope"><option value="all">全部词库</option><option value="unit1">第一单元 · 统一考试词库</option><option value="unit2">第二单元 · 标准三级词汇</option><option value="unit3">第三单元 · 基本要求词库</option><option value="unit4">第四单元 · 教材词库</option><option value="verbs">不规则动词表</option><option value="phrases">词组</option><option value="mistakes">错题集（${Object.keys(state.mistakes).length}）</option></select></label>
           <label id="grade-label" ${unit === "unit4" ? "" : "hidden"}>教材分册<select id="grade"><option value="">全部学期</option>${Object.entries(grades).map(([key, name]) => `<option value="${key}">${name}</option>`).join("")}</select></label>
           <label id="letter-label" ${supportsLetters(unit) ? "" : "hidden"}>首字母筛选<select id="letter"><option value="">全部</option>${[...letters].map(letter => `<option value="${letter}">字母 ${letter} 开头</option>`).join("")}</select></label>
           <div class="settings-note" id="pool-count"></div>
@@ -94,8 +96,9 @@
       save();
     }
     function updatePoolCount() {
-      if (state.settings.scope === "verbs" && verbLoadError) {
-        document.getElementById("pool-count").textContent = verbLoadError;
+      const loadError = state.settings.scope === "verbs" ? verbLoadError : state.settings.scope === "phrases" ? phraseLoadError : "";
+      if (loadError) {
+        document.getElementById("pool-count").textContent = loadError;
         document.getElementById("session-size").textContent = matchesSession() ? state.session.questions.length : "—";
         return;
       }
@@ -114,6 +117,7 @@
     updatePoolCount();
     updateSessionControls();
     if (verbLoadError) app.insertAdjacentHTML("afterbegin", `<div class="notice error">${escapeHtml(verbLoadError)}</div>`);
+    if (phraseLoadError) app.insertAdjacentHTML("afterbegin", `<div class="notice error">${escapeHtml(phraseLoadError)}</div>`);
     if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
     startButton.onclick = () => {
       if (!state.session) start();
@@ -126,7 +130,8 @@
   }
   function questionPool(scope, letter) {
     if (scope === "verbs") return verbs;
-    return Quiz.filter(scope === "mistakes" ? [...words, ...verbs] : words, scope, state.mistakes, letter);
+    if (scope === "phrases") return phrases;
+    return Quiz.filter(scope === "mistakes" ? [...words, ...verbs, ...phrases] : words, scope, state.mistakes, letter);
   }
   function updateCursor(session, question) {
     if (session.mode !== "sequence") return;
@@ -143,6 +148,9 @@
       if (verbLoadError && (scope === "verbs" || (scope === "mistakes" && Object.values(state.mistakes).some(item => item.question.kind === "verb")))) {
         throw new Error(verbLoadError);
       }
+      if (phraseLoadError && (scope === "phrases" || (scope === "mistakes" && Object.values(state.mistakes).some(item => item.question.kind === "phrase")))) {
+        throw new Error(phraseLoadError);
+      }
       const pool = questionPool(scope, letter);
       if (!pool.length) throw new Error(scope === "mistakes" ? "错题集为空，请先练习其他词库。" : "所选词库没有词条。");
       const mistakeCursor = scope === "mistakes" ? pool.findIndex(item => item.id === state.cursors[scope]) : -1;
@@ -154,7 +162,7 @@
         mistakeOrder: mode === "sequence" && scope === "mistakes" ? pool.map(item => item.id) : null,
         questions: selected.map(item => item.kind === "verb"
           ? { ...item, pastOptions: Quiz.verbOptions(item, verbs, "past"), participleOptions: Quiz.verbOptions(item, verbs, "pastParticiple") }
-          : { ...item, options: Quiz.options(item, words) }),
+          : { ...item, options: Quiz.options(item, item.kind === "phrase" ? phrases : words) }),
         index: 0, correct: 0, score: 0, selected: null, wrong: []
       };
       save();
@@ -169,7 +177,7 @@
     shell.classList.add("quiz-active");
     const question = session.questions[session.index];
     if (question.kind === "verb") return renderVerbQuestion(session, question);
-    const updated = wordsById.get(question.id) || wordsByName.get(question.word.toLowerCase());
+    const updated = question.kind === "phrase" ? null : wordsById.get(question.id) || wordsByName.get(question.word.toLowerCase());
     const pronunciation = updated ? updated.pronunciation : "";
     const answered = session.selected !== null;
     const correct = session.selected === question.meaning;
@@ -181,7 +189,7 @@
         <h1>${escapeHtml(question.word)}</h1>
         <div class="word-info">${pronunciation ? `美式音标：${escapeHtml(pronunciation)}${pronunciation.includes(",") ? "（多读音，按词义选择）" : ""}` : "美式音标：暂无"}${question.partOfSpeech ? " · " + escapeHtml(question.partOfSpeech) : ""}</div>
         ${question.source ? `<div class="word-source">${escapeHtml(question.source)}</div>` : ""}
-        <p>请选择这个词对应的中文意思</p>
+        <p>请选择这个${question.kind === "phrase" ? "词组" : "词"}对应的中文意思</p>
         <div class="choices">${question.options.map((option, i) => {
           let cls = "";
           if (answered && option === question.meaning) cls = "correct";
@@ -205,7 +213,7 @@
       if (typeof session.score !== "number") session.score = session.correct;
       if (isCorrect) { session.correct++; session.score++; }
       else session.wrong.push({ word: question.word, meaning: question.meaning });
-      Quiz.record(state.progress, question.word, isCorrect);
+      Quiz.record(state.progress, Quiz.progressKey(question), isCorrect);
       if (!isCorrect) {
         let recordedQuestion = question;
         if (!question.id) {
@@ -350,6 +358,22 @@
       } catch (error) {
         verbLoadError = `不规则动词表加载失败：${error.message}。请检查网络并重新打开页面。`;
         console.error("不规则动词表加载失败", error);
+      }
+      try {
+        const phraseResponse = await fetch("./phrase.json");
+        if (!phraseResponse.ok) throw new Error(`HTTP ${phraseResponse.status}`);
+        const phraseData = await phraseResponse.json();
+        if (!Array.isArray(phraseData) || !phraseData.length || phraseData.some(phrase =>
+          !phrase || phrase.kind !== "phrase" || typeof phrase.id !== "string" || !phrase.id.startsWith("phrase-")
+          || typeof phrase.word !== "string" || !phrase.word.trim()
+          || typeof phrase.meaning !== "string" || !phrase.meaning.trim())) {
+          throw new Error("数据格式错误");
+        }
+        if (new Set(phraseData.map(phrase => phrase.id)).size !== phraseData.length) throw new Error("存在重复词条");
+        phrases = phraseData;
+      } catch (error) {
+        phraseLoadError = `词组库加载失败：${error.message}。请检查网络并重新打开页面。`;
+        console.error("词组库加载失败", error);
       }
       wordsById = new Map(words.map(word => [word.id, word]));
       wordsByName = new Map(words.map(word => [word.word.toLowerCase(), word]));

@@ -1,0 +1,2761 @@
+[
+  {
+    "id": "phrase-1",
+    "kind": "phrase",
+    "number": 1,
+    "word": "a bit(of)",
+    "meaning": "有一点儿",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-2",
+    "kind": "phrase",
+    "number": 2,
+    "word": "above all",
+    "meaning": "首先;尤其是;最重要的是",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-3",
+    "kind": "phrase",
+    "number": 3,
+    "word": "a couple of",
+    "meaning": "两个;几个",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-4",
+    "kind": "phrase",
+    "number": 4,
+    "word": "a kind of",
+    "meaning": "一种;一类",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-5",
+    "kind": "phrase",
+    "number": 5,
+    "word": "a lot of(lots of)",
+    "meaning": "许多",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-6",
+    "kind": "phrase",
+    "number": 6,
+    "word": "a pair of",
+    "meaning": "一双;一副",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-7",
+    "kind": "phrase",
+    "number": 7,
+    "word": "a piece of",
+    "meaning": "一(块,张,片,件)",
+    "source": "词组整理第 1 页",
+    "originalText": "a piece of — (块,张,片,件)"
+  },
+  {
+    "id": "phrase-8",
+    "kind": "phrase",
+    "number": 8,
+    "word": "according to",
+    "meaning": "按照; 根据",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-9",
+    "kind": "phrase",
+    "number": 9,
+    "word": "add… to",
+    "meaning": "加上, 增添",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-10",
+    "kind": "phrase",
+    "number": 10,
+    "word": "after all",
+    "meaning": "究竟; 毕竟",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-11",
+    "kind": "phrase",
+    "number": 11,
+    "word": "agree with sb.",
+    "meaning": "同意某人的意见",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-12",
+    "kind": "phrase",
+    "number": 12,
+    "word": "all over",
+    "meaning": "到处",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-13",
+    "kind": "phrase",
+    "number": 13,
+    "word": "all right",
+    "meaning": "行了; 好吧; (病)好了",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-14",
+    "kind": "phrase",
+    "number": 14,
+    "word": "all the way",
+    "meaning": "一路上",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-15",
+    "kind": "phrase",
+    "number": 15,
+    "word": "amusement park",
+    "meaning": "游乐园;娱乐公园",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-16",
+    "kind": "phrase",
+    "number": 16,
+    "word": "and so on",
+    "meaning": "等等",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-17",
+    "kind": "phrase",
+    "number": 17,
+    "word": "apologize to sb. for sth.",
+    "meaning": "为某事向某人道歉",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-18",
+    "kind": "phrase",
+    "number": 18,
+    "word": "arrive at/ in a place",
+    "meaning": "到达某地",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-19",
+    "kind": "phrase",
+    "number": 19,
+    "word": "as… as",
+    "meaning": "像……一样;如同",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-20",
+    "kind": "phrase",
+    "number": 20,
+    "word": "as long as",
+    "meaning": "只要",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-21",
+    "kind": "phrase",
+    "number": 21,
+    "word": "as soon as",
+    "meaning": "一……就",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-22",
+    "kind": "phrase",
+    "number": 22,
+    "word": "as well",
+    "meaning": "也; 又",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-23",
+    "kind": "phrase",
+    "number": 23,
+    "word": "ask for",
+    "meaning": "请求; 寻求",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-24",
+    "kind": "phrase",
+    "number": 24,
+    "word": "at breakfast/ lunch/ supper",
+    "meaning": "早/午/晚餐时",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-25",
+    "kind": "phrase",
+    "number": 25,
+    "word": "at first/ last",
+    "meaning": "起先; 开始的时候/最后; 终于",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-26",
+    "kind": "phrase",
+    "number": 26,
+    "word": "at home",
+    "meaning": "在家(里)",
+    "source": "词组整理第 1 页"
+  },
+  {
+    "id": "phrase-27",
+    "kind": "phrase",
+    "number": 27,
+    "word": "at least/ most",
+    "meaning": "至少/至多",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-28",
+    "kind": "phrase",
+    "number": 28,
+    "word": "at once",
+    "meaning": "立刻; 马上",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-29",
+    "kind": "phrase",
+    "number": 29,
+    "word": "at present",
+    "meaning": "现在, 目前",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-30",
+    "kind": "phrase",
+    "number": 30,
+    "word": "at the end of",
+    "meaning": "在……结束的时候",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-31",
+    "kind": "phrase",
+    "number": 31,
+    "word": "at the same time",
+    "meaning": "同时",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-32",
+    "kind": "phrase",
+    "number": 32,
+    "word": "at/ on weekends",
+    "meaning": "在周末",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-33",
+    "kind": "phrase",
+    "number": 33,
+    "word": "at work",
+    "meaning": "在工作",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-34",
+    "kind": "phrase",
+    "number": 34,
+    "word": "based on",
+    "meaning": "以……为依据, 以……为基础",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-35",
+    "kind": "phrase",
+    "number": 35,
+    "word": "be able to",
+    "meaning": "能够(有能力)",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-36",
+    "kind": "phrase",
+    "number": 36,
+    "word": "be afraid of",
+    "meaning": "害怕",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-37",
+    "kind": "phrase",
+    "number": 37,
+    "word": "be angry with sb.",
+    "meaning": "生某人的气",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-38",
+    "kind": "phrase",
+    "number": 38,
+    "word": "be/ become aware of",
+    "meaning": "意识到; 觉察; 知道",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-39",
+    "kind": "phrase",
+    "number": 39,
+    "word": "be bad for",
+    "meaning": "有害于",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-40",
+    "kind": "phrase",
+    "number": 40,
+    "word": "be born",
+    "meaning": "出生于",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-41",
+    "kind": "phrase",
+    "number": 41,
+    "word": "be busy with/ doing sth.",
+    "meaning": "忙于做某事",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-42",
+    "kind": "phrase",
+    "number": 42,
+    "word": "be careful with",
+    "meaning": "小心",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-43",
+    "kind": "phrase",
+    "number": 43,
+    "word": "be connected to/ with",
+    "meaning": "与……有联系",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-44",
+    "kind": "phrase",
+    "number": 44,
+    "word": "be covered with",
+    "meaning": "被……覆盖",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-45",
+    "kind": "phrase",
+    "number": 45,
+    "word": "be different from",
+    "meaning": "与……不同",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-46",
+    "kind": "phrase",
+    "number": 46,
+    "word": "be/ get familiar to/ with",
+    "meaning": "对……熟悉; 通晓",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-47",
+    "kind": "phrase",
+    "number": 47,
+    "word": "be famous for",
+    "meaning": "以……而著名",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-48",
+    "kind": "phrase",
+    "number": 48,
+    "word": "be fond of",
+    "meaning": "爱好",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-49",
+    "kind": "phrase",
+    "number": 49,
+    "word": "be full of",
+    "meaning": "充满",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-50",
+    "kind": "phrase",
+    "number": 50,
+    "word": "be good/ poor at",
+    "meaning": "擅长于/对……比较差",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-51",
+    "kind": "phrase",
+    "number": 51,
+    "word": "be interested in",
+    "meaning": "对……感兴趣",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-52",
+    "kind": "phrase",
+    "number": 52,
+    "word": "be keen on",
+    "meaning": "喜爱",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-53",
+    "kind": "phrase",
+    "number": 53,
+    "word": "be late for",
+    "meaning": "……迟到",
+    "source": "词组整理第 2 页",
+    "originalText": "be late for……迟到"
+  },
+  {
+    "id": "phrase-54",
+    "kind": "phrase",
+    "number": 54,
+    "word": "be located(in/ on/ at)",
+    "meaning": "位于",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-55",
+    "kind": "phrase",
+    "number": 55,
+    "word": "be made of",
+    "meaning": "由……制成",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-56",
+    "kind": "phrase",
+    "number": 56,
+    "word": "be made up of",
+    "meaning": "由······组成",
+    "source": "词组整理第 2 页"
+  },
+  {
+    "id": "phrase-57",
+    "kind": "phrase",
+    "number": 57,
+    "word": "be pleased with",
+    "meaning": "对……满意",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-58",
+    "kind": "phrase",
+    "number": 58,
+    "word": "be proud of",
+    "meaning": "为……而感到自豪",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-59",
+    "kind": "phrase",
+    "number": 59,
+    "word": "be ready for",
+    "meaning": "为……作准备",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-60",
+    "kind": "phrase",
+    "number": 60,
+    "word": "be responsible for",
+    "meaning": "对······负责任",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-61",
+    "kind": "phrase",
+    "number": 61,
+    "word": "be satisfied with",
+    "meaning": "对……感到满意",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-62",
+    "kind": "phrase",
+    "number": 62,
+    "word": "be similar to",
+    "meaning": "与……类似",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-63",
+    "kind": "phrase",
+    "number": 63,
+    "word": "be strict with",
+    "meaning": "对……严格",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-64",
+    "kind": "phrase",
+    "number": 64,
+    "word": "be supposed to",
+    "meaning": "应该; 被期望",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-65",
+    "kind": "phrase",
+    "number": 65,
+    "word": "be surprised at",
+    "meaning": "对……感到惊奇",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-66",
+    "kind": "phrase",
+    "number": 66,
+    "word": "be thankful to sb.",
+    "meaning": "对某人很感激",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-67",
+    "kind": "phrase",
+    "number": 67,
+    "word": "be used to",
+    "meaning": "习惯于",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-68",
+    "kind": "phrase",
+    "number": 68,
+    "word": "because of",
+    "meaning": "由于",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-69",
+    "kind": "phrase",
+    "number": 69,
+    "word": "belong to",
+    "meaning": "属于",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-70",
+    "kind": "phrase",
+    "number": 70,
+    "word": "big deal",
+    "meaning": "大人物;了不起的事",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-71",
+    "kind": "phrase",
+    "number": 71,
+    "word": "both… and",
+    "meaning": "两者都",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-72",
+    "kind": "phrase",
+    "number": 72,
+    "word": "break down",
+    "meaning": "损坏; 衰弱下来",
+    "source": "词组整理第 3 页",
+    "originalText": "breakdown 损坏; 衰弱下来"
+  },
+  {
+    "id": "phrase-73",
+    "kind": "phrase",
+    "number": 73,
+    "word": "break into",
+    "meaning": "闯入; 破门而入",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-74",
+    "kind": "phrase",
+    "number": 74,
+    "word": "by bus/ train/ plane",
+    "meaning": "乘公共汽车/火车/飞机",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-75",
+    "kind": "phrase",
+    "number": 75,
+    "word": "by oneself",
+    "meaning": "亲自",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-76",
+    "kind": "phrase",
+    "number": 76,
+    "word": "by the way",
+    "meaning": "顺便说; 顺便问一下",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-77",
+    "kind": "phrase",
+    "number": 77,
+    "word": "calm down",
+    "meaning": "使……平静",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-78",
+    "kind": "phrase",
+    "number": 78,
+    "word": "care for",
+    "meaning": "照顾; 喜欢",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-79",
+    "kind": "phrase",
+    "number": 79,
+    "word": "catch(a) cold",
+    "meaning": "着凉; 伤风",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-80",
+    "kind": "phrase",
+    "number": 80,
+    "word": "change one's mind",
+    "meaning": "改变主意",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-81",
+    "kind": "phrase",
+    "number": 81,
+    "word": "check in",
+    "meaning": "办理登机;登记(入住等)",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-82",
+    "kind": "phrase",
+    "number": 82,
+    "word": "come from",
+    "meaning": "出生于; 来自",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-83",
+    "kind": "phrase",
+    "number": 83,
+    "word": "come on",
+    "meaning": "快; 走吧; 跟我来",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-84",
+    "kind": "phrase",
+    "number": 84,
+    "word": "come to an end",
+    "meaning": "结束",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-85",
+    "kind": "phrase",
+    "number": 85,
+    "word": "come true",
+    "meaning": "实现",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-86",
+    "kind": "phrase",
+    "number": 86,
+    "word": "communicate with",
+    "meaning": "与……交流",
+    "source": "词组整理第 3 页"
+  },
+  {
+    "id": "phrase-87",
+    "kind": "phrase",
+    "number": 87,
+    "word": "compete with",
+    "meaning": "与……竞争; 与……攀比",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-88",
+    "kind": "phrase",
+    "number": 88,
+    "word": "complain about",
+    "meaning": "投诉; 抱怨",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-89",
+    "kind": "phrase",
+    "number": 89,
+    "word": "come up with",
+    "meaning": "想出(主意或计划); 提出; 赶上",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-90",
+    "kind": "phrase",
+    "number": 90,
+    "word": "consist of",
+    "meaning": "由……组成",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-91",
+    "kind": "phrase",
+    "number": 91,
+    "word": "cut down",
+    "meaning": "砍倒; 削减",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-92",
+    "kind": "phrase",
+    "number": 92,
+    "word": "deal with",
+    "meaning": "处理",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-93",
+    "kind": "phrase",
+    "number": 93,
+    "word": "depend on",
+    "meaning": "依靠; 依赖",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-94",
+    "kind": "phrase",
+    "number": 94,
+    "word": "die of",
+    "meaning": "因……病而死",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-95",
+    "kind": "phrase",
+    "number": 95,
+    "word": "do harm to",
+    "meaning": "对……有害, 损害",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-96",
+    "kind": "phrase",
+    "number": 96,
+    "word": "do one's best",
+    "meaning": "尽最大努力",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-97",
+    "kind": "phrase",
+    "number": 97,
+    "word": "do sb. a favour",
+    "meaning": "帮某人忙",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-98",
+    "kind": "phrase",
+    "number": 98,
+    "word": "do some shopping",
+    "meaning": "买东西",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-99",
+    "kind": "phrase",
+    "number": 99,
+    "word": "dream of",
+    "meaning": "想到",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-100",
+    "kind": "phrase",
+    "number": 100,
+    "word": "dress up",
+    "meaning": "(穿着)打扮",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-101",
+    "kind": "phrase",
+    "number": 101,
+    "word": "each other",
+    "meaning": "互相",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-102",
+    "kind": "phrase",
+    "number": 102,
+    "word": "encourage sb. to do sth.",
+    "meaning": "鼓励某人做某事",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-103",
+    "kind": "phrase",
+    "number": 103,
+    "word": "enjoy oneself",
+    "meaning": "过得愉快",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-104",
+    "kind": "phrase",
+    "number": 104,
+    "word": "even if",
+    "meaning": "哪怕;虽然;即使,纵然",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-105",
+    "kind": "phrase",
+    "number": 105,
+    "word": "fall asleep",
+    "meaning": "入睡",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-106",
+    "kind": "phrase",
+    "number": 106,
+    "word": "far away(from)",
+    "meaning": "(离)……遥远",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-107",
+    "kind": "phrase",
+    "number": 107,
+    "word": "fill in",
+    "meaning": "填充; 填写",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-108",
+    "kind": "phrase",
+    "number": 108,
+    "word": "find out",
+    "meaning": "找出; 查明; 了解",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-109",
+    "kind": "phrase",
+    "number": 109,
+    "word": "for example",
+    "meaning": "例如",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-110",
+    "kind": "phrase",
+    "number": 110,
+    "word": "for free",
+    "meaning": "免费",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-111",
+    "kind": "phrase",
+    "number": 111,
+    "word": "for the first time",
+    "meaning": "第一次",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-112",
+    "kind": "phrase",
+    "number": 112,
+    "word": "for the time being",
+    "meaning": "暂时, 眼下",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-113",
+    "kind": "phrase",
+    "number": 113,
+    "word": "focus on",
+    "meaning": "聚集于",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-114",
+    "kind": "phrase",
+    "number": 114,
+    "word": "from time to time",
+    "meaning": "不时，有时",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-115",
+    "kind": "phrase",
+    "number": 115,
+    "word": "get along/ on(with)",
+    "meaning": "进展; 与……相处",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-116",
+    "kind": "phrase",
+    "number": 116,
+    "word": "get into the habit of",
+    "meaning": "养成……的习惯",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-117",
+    "kind": "phrase",
+    "number": 117,
+    "word": "get off",
+    "meaning": "下车",
+    "source": "词组整理第 4 页"
+  },
+  {
+    "id": "phrase-118",
+    "kind": "phrase",
+    "number": 118,
+    "word": "get on",
+    "meaning": "上车",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-119",
+    "kind": "phrase",
+    "number": 119,
+    "word": "get ready for",
+    "meaning": "为……作准备",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-120",
+    "kind": "phrase",
+    "number": 120,
+    "word": "get rid of",
+    "meaning": "摆脱",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-121",
+    "kind": "phrase",
+    "number": 121,
+    "word": "get tired of",
+    "meaning": "对……感到厌倦",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-122",
+    "kind": "phrase",
+    "number": 122,
+    "word": "get to",
+    "meaning": "到达",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-123",
+    "kind": "phrase",
+    "number": 123,
+    "word": "get up",
+    "meaning": "起床",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-124",
+    "kind": "phrase",
+    "number": 124,
+    "word": "give sb. a hand",
+    "meaning": "助某人一臂之力",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-125",
+    "kind": "phrase",
+    "number": 125,
+    "word": "give up",
+    "meaning": "放弃",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-126",
+    "kind": "phrase",
+    "number": 126,
+    "word": "go ahead",
+    "meaning": "先走;向前走;去吧;干吧",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-127",
+    "kind": "phrase",
+    "number": 127,
+    "word": "go for a swim",
+    "meaning": "去游泳",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-128",
+    "kind": "phrase",
+    "number": 128,
+    "word": "go home",
+    "meaning": "回家",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-129",
+    "kind": "phrase",
+    "number": 129,
+    "word": "go in for",
+    "meaning": "参加;从事于;酷爱",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-130",
+    "kind": "phrase",
+    "number": 130,
+    "word": "go on",
+    "meaning": "继续",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-131",
+    "kind": "phrase",
+    "number": 131,
+    "word": "go on a diet",
+    "meaning": "实行节食",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-132",
+    "kind": "phrase",
+    "number": 132,
+    "word": "go on a picnic",
+    "meaning": "去野餐",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-133",
+    "kind": "phrase",
+    "number": 133,
+    "word": "go on with/ doing sth.",
+    "meaning": "继续做某事",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-134",
+    "kind": "phrase",
+    "number": 134,
+    "word": "go out",
+    "meaning": "熄灭",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-135",
+    "kind": "phrase",
+    "number": 135,
+    "word": "go over",
+    "meaning": "复习; 仔细地再读一遍",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-136",
+    "kind": "phrase",
+    "number": 136,
+    "word": "go shopping",
+    "meaning": "去购物",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-137",
+    "kind": "phrase",
+    "number": 137,
+    "word": "go sightseeing",
+    "meaning": "去观光",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-138",
+    "kind": "phrase",
+    "number": 138,
+    "word": "go to (the) hospital",
+    "meaning": "去医院(看病)",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-139",
+    "kind": "phrase",
+    "number": 139,
+    "word": "go to bed",
+    "meaning": "就寝",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-140",
+    "kind": "phrase",
+    "number": 140,
+    "word": "go to college",
+    "meaning": "上大学",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-141",
+    "kind": "phrase",
+    "number": 141,
+    "word": "go to school",
+    "meaning": "上学",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-142",
+    "kind": "phrase",
+    "number": 142,
+    "word": "go to sleep",
+    "meaning": "入睡",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-143",
+    "kind": "phrase",
+    "number": 143,
+    "word": "go to the cinema/ movie(s)",
+    "meaning": "去看电影",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-144",
+    "kind": "phrase",
+    "number": 144,
+    "word": "go wrong",
+    "meaning": "出错",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-145",
+    "kind": "phrase",
+    "number": 145,
+    "word": "grow up",
+    "meaning": "成年; 长大",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-146",
+    "kind": "phrase",
+    "number": 146,
+    "word": "had better",
+    "meaning": "最好,还是;还是……好",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-147",
+    "kind": "phrase",
+    "number": 147,
+    "word": "hand in",
+    "meaning": "上交",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-148",
+    "kind": "phrase",
+    "number": 148,
+    "word": "happen to do",
+    "meaning": "碰巧做",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-149",
+    "kind": "phrase",
+    "number": 149,
+    "word": "happen to sb.",
+    "meaning": "发生到某人身上",
+    "source": "词组整理第 5 页"
+  },
+  {
+    "id": "phrase-150",
+    "kind": "phrase",
+    "number": 150,
+    "word": "have a class/ lesson",
+    "meaning": "上课",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-151",
+    "kind": "phrase",
+    "number": 151,
+    "word": "have a good time",
+    "meaning": "玩得很愉快;过得很愉快",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-152",
+    "kind": "phrase",
+    "number": 152,
+    "word": "have breakfast",
+    "meaning": "吃早餐",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-153",
+    "kind": "phrase",
+    "number": 153,
+    "word": "have no idea",
+    "meaning": "不清楚",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-154",
+    "kind": "phrase",
+    "number": 154,
+    "word": "have pity on sb.",
+    "meaning": "怜悯某人",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-155",
+    "kind": "phrase",
+    "number": 155,
+    "word": "have sports",
+    "meaning": "进行体育活动",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-156",
+    "kind": "phrase",
+    "number": 156,
+    "word": "hear from",
+    "meaning": "收到……来信",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-157",
+    "kind": "phrase",
+    "number": 157,
+    "word": "hear of",
+    "meaning": "听说",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-158",
+    "kind": "phrase",
+    "number": 158,
+    "word": "help sb. with sth.",
+    "meaning": "帮助某人做某事",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-159",
+    "kind": "phrase",
+    "number": 159,
+    "word": "here and there",
+    "meaning": "到处",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-160",
+    "kind": "phrase",
+    "number": 160,
+    "word": "hold a meeting",
+    "meaning": "举行会议",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-161",
+    "kind": "phrase",
+    "number": 161,
+    "word": "hold on",
+    "meaning": "等一等(别挂电话)",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-162",
+    "kind": "phrase",
+    "number": 162,
+    "word": "hold one's breath",
+    "meaning": "屏住呼吸",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-163",
+    "kind": "phrase",
+    "number": 163,
+    "word": "huge amounts of",
+    "meaning": "大量的",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-164",
+    "kind": "phrase",
+    "number": 164,
+    "word": "in addition",
+    "meaning": "另外",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-165",
+    "kind": "phrase",
+    "number": 165,
+    "word": "in a hurry",
+    "meaning": "匆忙",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-166",
+    "kind": "phrase",
+    "number": 166,
+    "word": "in a minute",
+    "meaning": "一会儿",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-167",
+    "kind": "phrase",
+    "number": 167,
+    "word": "in all",
+    "meaning": "总共",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-168",
+    "kind": "phrase",
+    "number": 168,
+    "word": "in brief",
+    "meaning": "简而言之",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-169",
+    "kind": "phrase",
+    "number": 169,
+    "word": "in charge of",
+    "meaning": "主管, 负责",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-170",
+    "kind": "phrase",
+    "number": 170,
+    "word": "in class",
+    "meaning": "在课上",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-171",
+    "kind": "phrase",
+    "number": 171,
+    "word": "in danger",
+    "meaning": "处于危险中",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-172",
+    "kind": "phrase",
+    "number": 172,
+    "word": "in English",
+    "meaning": "用英语",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-173",
+    "kind": "phrase",
+    "number": 173,
+    "word": "in fact",
+    "meaning": "事实上;实际上",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-174",
+    "kind": "phrase",
+    "number": 174,
+    "word": "in favour of",
+    "meaning": "赞成",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-175",
+    "kind": "phrase",
+    "number": 175,
+    "word": "in front of",
+    "meaning": "在……前面",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-176",
+    "kind": "phrase",
+    "number": 176,
+    "word": "in hospital",
+    "meaning": "住院",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-177",
+    "kind": "phrase",
+    "number": 177,
+    "word": "in one's fifties",
+    "meaning": "在某人五十多岁时",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-178",
+    "kind": "phrase",
+    "number": 178,
+    "word": "in one's opinion",
+    "meaning": "根据某人的看法",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-179",
+    "kind": "phrase",
+    "number": 179,
+    "word": "in order to",
+    "meaning": "为了",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-180",
+    "kind": "phrase",
+    "number": 180,
+    "word": "in other words",
+    "meaning": "换句话说",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-181",
+    "kind": "phrase",
+    "number": 181,
+    "word": "in return",
+    "meaning": "作为回报",
+    "source": "词组整理第 6 页"
+  },
+  {
+    "id": "phrase-182",
+    "kind": "phrase",
+    "number": 182,
+    "word": "in surprise",
+    "meaning": "惊奇地",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-183",
+    "kind": "phrase",
+    "number": 183,
+    "word": "in the end",
+    "meaning": "最后;终于",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-184",
+    "kind": "phrase",
+    "number": 184,
+    "word": "in the future",
+    "meaning": "在将来",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-185",
+    "kind": "phrase",
+    "number": 185,
+    "word": "in the middle of",
+    "meaning": "在……中间",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-186",
+    "kind": "phrase",
+    "number": 186,
+    "word": "in the past",
+    "meaning": "在过去;从前",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-187",
+    "kind": "phrase",
+    "number": 187,
+    "word": "in this way",
+    "meaning": "这样",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-188",
+    "kind": "phrase",
+    "number": 188,
+    "word": "in time",
+    "meaning": "及时",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-189",
+    "kind": "phrase",
+    "number": 189,
+    "word": "in trouble",
+    "meaning": "处于困境中",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-190",
+    "kind": "phrase",
+    "number": 190,
+    "word": "instead of",
+    "meaning": "代替; 而不是",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-191",
+    "kind": "phrase",
+    "number": 191,
+    "word": "jump to a conclusion",
+    "meaning": "贸然断定;草率决定",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-192",
+    "kind": "phrase",
+    "number": 192,
+    "word": "just now",
+    "meaning": "刚才",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-193",
+    "kind": "phrase",
+    "number": 193,
+    "word": "keep a diary",
+    "meaning": "记日记",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-194",
+    "kind": "phrase",
+    "number": 194,
+    "word": "keep doing sth.",
+    "meaning": "继续做某事",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-195",
+    "kind": "phrase",
+    "number": 195,
+    "word": "keep fit",
+    "meaning": "保持健康",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-196",
+    "kind": "phrase",
+    "number": 196,
+    "word": "keep… from",
+    "meaning": "阻止;使…………免于",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-197",
+    "kind": "phrase",
+    "number": 197,
+    "word": "keep in touch(with)",
+    "meaning": "(与……)保持联系",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-198",
+    "kind": "phrase",
+    "number": 198,
+    "word": "keep off",
+    "meaning": "阻挡; 不让……接近",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-199",
+    "kind": "phrase",
+    "number": 199,
+    "word": "keep quiet",
+    "meaning": "保持安静",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-200",
+    "kind": "phrase",
+    "number": 200,
+    "word": "keep sb. busy",
+    "meaning": "让某人忙个不停",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-201",
+    "kind": "phrase",
+    "number": 201,
+    "word": "laugh at",
+    "meaning": "嘲笑",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-202",
+    "kind": "phrase",
+    "number": 202,
+    "word": "lay the table",
+    "meaning": "(饭前)摆好餐具",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-203",
+    "kind": "phrase",
+    "number": 203,
+    "word": "learn… from",
+    "meaning": "向……学习",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-204",
+    "kind": "phrase",
+    "number": 204,
+    "word": "leave(secondary) school",
+    "meaning": "(中学)毕业",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-205",
+    "kind": "phrase",
+    "number": 205,
+    "word": "leave a message",
+    "meaning": "留个口信",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-206",
+    "kind": "phrase",
+    "number": 206,
+    "word": "leave for",
+    "meaning": "动身去",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-207",
+    "kind": "phrase",
+    "number": 207,
+    "word": "less/ more than",
+    "meaning": "少于/ 多于",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-208",
+    "kind": "phrase",
+    "number": 208,
+    "word": "listen to",
+    "meaning": "听……(讲话)",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-209",
+    "kind": "phrase",
+    "number": 209,
+    "word": "live on",
+    "meaning": "靠……为生",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-210",
+    "kind": "phrase",
+    "number": 210,
+    "word": "look after",
+    "meaning": "照料; 照顾",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-211",
+    "kind": "phrase",
+    "number": 211,
+    "word": "look at",
+    "meaning": "看; 观看",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-212",
+    "kind": "phrase",
+    "number": 212,
+    "word": "look for",
+    "meaning": "寻找",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-213",
+    "kind": "phrase",
+    "number": 213,
+    "word": "look forward to",
+    "meaning": "期待着",
+    "source": "词组整理第 7 页"
+  },
+  {
+    "id": "phrase-214",
+    "kind": "phrase",
+    "number": 214,
+    "word": "look like",
+    "meaning": "看上去像",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-215",
+    "kind": "phrase",
+    "number": 215,
+    "word": "look out",
+    "meaning": "注意;留神",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-216",
+    "kind": "phrase",
+    "number": 216,
+    "word": "look up",
+    "meaning": "查寻;抬着看",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-217",
+    "kind": "phrase",
+    "number": 217,
+    "word": "lose one's life",
+    "meaning": "丧生",
+    "source": "词组整理第 8 页",
+    "originalText": "lose one s life 丧生"
+  },
+  {
+    "id": "phrase-218",
+    "kind": "phrase",
+    "number": 218,
+    "word": "lose one's way",
+    "meaning": "迷路",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-219",
+    "kind": "phrase",
+    "number": 219,
+    "word": "lose temper",
+    "meaning": "发脾气",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-220",
+    "kind": "phrase",
+    "number": 220,
+    "word": "lose weight",
+    "meaning": "减肥",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-221",
+    "kind": "phrase",
+    "number": 221,
+    "word": "make a decision",
+    "meaning": "作出决定",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-222",
+    "kind": "phrase",
+    "number": 222,
+    "word": "make a film",
+    "meaning": "拍电影",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-223",
+    "kind": "phrase",
+    "number": 223,
+    "word": "make a fire",
+    "meaning": "生火",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-224",
+    "kind": "phrase",
+    "number": 224,
+    "word": "make a living",
+    "meaning": "谋生",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-225",
+    "kind": "phrase",
+    "number": 225,
+    "word": "make a mistake",
+    "meaning": "出差错;犯错误",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-226",
+    "kind": "phrase",
+    "number": 226,
+    "word": "make a noise",
+    "meaning": "弄出声",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-227",
+    "kind": "phrase",
+    "number": 227,
+    "word": "make friends with",
+    "meaning": "与……交朋友",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-228",
+    "kind": "phrase",
+    "number": 228,
+    "word": "make fun of",
+    "meaning": "拿……开玩笑",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-229",
+    "kind": "phrase",
+    "number": 229,
+    "word": "make money",
+    "meaning": "挣钱;赚钱",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-230",
+    "kind": "phrase",
+    "number": 230,
+    "word": "make progress",
+    "meaning": "取得进步",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-231",
+    "kind": "phrase",
+    "number": 231,
+    "word": "make sure",
+    "meaning": "尽力做到;务请;确保;查明; 确信",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-232",
+    "kind": "phrase",
+    "number": 232,
+    "word": "make the bed",
+    "meaning": "整理床铺",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-233",
+    "kind": "phrase",
+    "number": 233,
+    "word": "make up one's mind",
+    "meaning": "下决心",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-234",
+    "kind": "phrase",
+    "number": 234,
+    "word": "mobile phone",
+    "meaning": "手机",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-235",
+    "kind": "phrase",
+    "number": 235,
+    "word": "next to",
+    "meaning": "紧挨着;紧靠着",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-236",
+    "kind": "phrase",
+    "number": 236,
+    "word": "no longer/ not… any longer",
+    "meaning": "不再",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-237",
+    "kind": "phrase",
+    "number": 237,
+    "word": "not… at all",
+    "meaning": "(用来加强语气)一点也不, 根本不",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-238",
+    "kind": "phrase",
+    "number": 238,
+    "word": "now and then/ again",
+    "meaning": "时而; 偶尔",
+    "source": "词组整理第 8 页",
+    "originalText": "now aɪnd then/ again 时而; 偶尔"
+  },
+  {
+    "id": "phrase-239",
+    "kind": "phrase",
+    "number": 239,
+    "word": "of course",
+    "meaning": "当然",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-240",
+    "kind": "phrase",
+    "number": 240,
+    "word": "on average",
+    "meaning": "平均; 通常",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-241",
+    "kind": "phrase",
+    "number": 241,
+    "word": "on business",
+    "meaning": "有事, 出差",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-242",
+    "kind": "phrase",
+    "number": 242,
+    "word": "on foot",
+    "meaning": "步行;走路",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-243",
+    "kind": "phrase",
+    "number": 243,
+    "word": "on holiday",
+    "meaning": "在休假",
+    "source": "词组整理第 8 页"
+  },
+  {
+    "id": "phrase-244",
+    "kind": "phrase",
+    "number": 244,
+    "word": "on one's side",
+    "meaning": "在某人一边",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-245",
+    "kind": "phrase",
+    "number": 245,
+    "word": "on the phone",
+    "meaning": "在听电话",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-246",
+    "kind": "phrase",
+    "number": 246,
+    "word": "on the other hand",
+    "meaning": "另外一方面",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-247",
+    "kind": "phrase",
+    "number": 247,
+    "word": "on the/ one's way(to)",
+    "meaning": "在去……的路上",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-248",
+    "kind": "phrase",
+    "number": 248,
+    "word": "on time",
+    "meaning": "准时",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-250",
+    "kind": "phrase",
+    "number": 250,
+    "word": "once every four years",
+    "meaning": "每四年一次",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-251",
+    "kind": "phrase",
+    "number": 251,
+    "word": "once more",
+    "meaning": "再次",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-252",
+    "kind": "phrase",
+    "number": 252,
+    "word": "one after another",
+    "meaning": "一个接一个,连续地",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-253",
+    "kind": "phrase",
+    "number": 253,
+    "word": "out of",
+    "meaning": "从……里出来;缺乏",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-254",
+    "kind": "phrase",
+    "number": 254,
+    "word": "out of date",
+    "meaning": "过时",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-255",
+    "kind": "phrase",
+    "number": 255,
+    "word": "over and over",
+    "meaning": "再三,一次次",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-256",
+    "kind": "phrase",
+    "number": 256,
+    "word": "pay attention to",
+    "meaning": "注意",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-257",
+    "kind": "phrase",
+    "number": 257,
+    "word": "pay for",
+    "meaning": "付……钱;买",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-258",
+    "kind": "phrase",
+    "number": 258,
+    "word": "pick out",
+    "meaning": "挑选出",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-259",
+    "kind": "phrase",
+    "number": 259,
+    "word": "pick up",
+    "meaning": "拾起",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-260",
+    "kind": "phrase",
+    "number": 260,
+    "word": "play a trick on",
+    "meaning": "捉弄",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-261",
+    "kind": "phrase",
+    "number": 261,
+    "word": "play with",
+    "meaning": "玩耍,摆弄",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-262",
+    "kind": "phrase",
+    "number": 262,
+    "word": "plenty of",
+    "meaning": "大量的;充足的",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-263",
+    "kind": "phrase",
+    "number": 263,
+    "word": "point out",
+    "meaning": "指出",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-264",
+    "kind": "phrase",
+    "number": 264,
+    "word": "praise sb. for sth",
+    "meaning": "为某事表扬某人",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-265",
+    "kind": "phrase",
+    "number": 265,
+    "word": "prefer… to",
+    "meaning": "(比起…………来)更喜欢",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-266",
+    "kind": "phrase",
+    "number": 266,
+    "word": "prepare for",
+    "meaning": "准备",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-267",
+    "kind": "phrase",
+    "number": 267,
+    "word": "prevent… from",
+    "meaning": "阻止……做某事",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-268",
+    "kind": "phrase",
+    "number": 268,
+    "word": "protect… from",
+    "meaning": "保护……免受",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-269",
+    "kind": "phrase",
+    "number": 269,
+    "word": "provide… with",
+    "meaning": "向……提供",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-270",
+    "kind": "phrase",
+    "number": 270,
+    "word": "put off",
+    "meaning": "延期",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-271",
+    "kind": "phrase",
+    "number": 271,
+    "word": "put on",
+    "meaning": "穿上;戴上;上演",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-272",
+    "kind": "phrase",
+    "number": 272,
+    "word": "put out",
+    "meaning": "扑灭",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-273",
+    "kind": "phrase",
+    "number": 273,
+    "word": "put up",
+    "meaning": "举起;挂起",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-274",
+    "kind": "phrase",
+    "number": 274,
+    "word": "refer to",
+    "meaning": "参考;涉及,指的是",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-275",
+    "kind": "phrase",
+    "number": 275,
+    "word": "rely on",
+    "meaning": "依靠",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-276",
+    "kind": "phrase",
+    "number": 276,
+    "word": "run away",
+    "meaning": "逃跑",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-277",
+    "kind": "phrase",
+    "number": 277,
+    "word": "run out of",
+    "meaning": "用完,耗尽",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-278",
+    "kind": "phrase",
+    "number": 278,
+    "word": "save one's life",
+    "meaning": "挽救某人的生命",
+    "source": "词组整理第 9 页"
+  },
+  {
+    "id": "phrase-279",
+    "kind": "phrase",
+    "number": 279,
+    "word": "search for",
+    "meaning": "搜寻;搜查",
+    "source": "词组整理第 10 页",
+    "originalText": "search fòr 搜寻;搜查"
+  },
+  {
+    "id": "phrase-280",
+    "kind": "phrase",
+    "number": 280,
+    "word": "see… off",
+    "meaning": "为……送行",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-281",
+    "kind": "phrase",
+    "number": 281,
+    "word": "sell out",
+    "meaning": "售完",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-282",
+    "kind": "phrase",
+    "number": 282,
+    "word": "set out",
+    "meaning": "动身;出发;着手做",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-283",
+    "kind": "phrase",
+    "number": 283,
+    "word": "shake hands with",
+    "meaning": "与……握手",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-284",
+    "kind": "phrase",
+    "number": 284,
+    "word": "share… with",
+    "meaning": "与……分享",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-285",
+    "kind": "phrase",
+    "number": 285,
+    "word": "shopping mall",
+    "meaning": "大商场;大型购物中心",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-286",
+    "kind": "phrase",
+    "number": 286,
+    "word": "show off",
+    "meaning": "炫耀",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-287",
+    "kind": "phrase",
+    "number": 287,
+    "word": "show sb. around",
+    "meaning": "带某人参观",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-288",
+    "kind": "phrase",
+    "number": 288,
+    "word": "shut up",
+    "meaning": "住口",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-289",
+    "kind": "phrase",
+    "number": 289,
+    "word": "so far",
+    "meaning": "到目前为止",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-290",
+    "kind": "phrase",
+    "number": 290,
+    "word": "so that",
+    "meaning": "(表示目的)为了,以便",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-291",
+    "kind": "phrase",
+    "number": 291,
+    "word": "social study",
+    "meaning": "社会研究;社会学习",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-292",
+    "kind": "phrase",
+    "number": 292,
+    "word": "some day",
+    "meaning": "将来有一天",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-293",
+    "kind": "phrase",
+    "number": 293,
+    "word": "sooner or later",
+    "meaning": "迟早",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-294",
+    "kind": "phrase",
+    "number": 294,
+    "word": "stand for",
+    "meaning": "代表",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-295",
+    "kind": "phrase",
+    "number": 295,
+    "word": "stay up",
+    "meaning": "熬夜",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-296",
+    "kind": "phrase",
+    "number": 296,
+    "word": "stop… from",
+    "meaning": "阻止……做",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-297",
+    "kind": "phrase",
+    "number": 297,
+    "word": "such as",
+    "meaning": "例如",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-298",
+    "kind": "phrase",
+    "number": 298,
+    "word": "surf the Internet",
+    "meaning": "上网",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-299",
+    "kind": "phrase",
+    "number": 299,
+    "word": "take a look",
+    "meaning": "看一看",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-300",
+    "kind": "phrase",
+    "number": 300,
+    "word": "take a message for sb.",
+    "meaning": "给某人捎个口信",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-301",
+    "kind": "phrase",
+    "number": 301,
+    "word": "take an underground",
+    "meaning": "乘地铁",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-302",
+    "kind": "phrase",
+    "number": 302,
+    "word": "take action",
+    "meaning": "采取行动",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-303",
+    "kind": "phrase",
+    "number": 303,
+    "word": "take away",
+    "meaning": "拿走",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-304",
+    "kind": "phrase",
+    "number": 304,
+    "word": "take care of",
+    "meaning": "照料",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-305",
+    "kind": "phrase",
+    "number": 305,
+    "word": "take charge of",
+    "meaning": "负责,管理",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-306",
+    "kind": "phrase",
+    "number": 306,
+    "word": "take hold of",
+    "meaning": "抓住",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-307",
+    "kind": "phrase",
+    "number": 307,
+    "word": "take notes",
+    "meaning": "记笔记",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-308",
+    "kind": "phrase",
+    "number": 308,
+    "word": "take off",
+    "meaning": "脱掉(衣物等);起飞",
+    "source": "词组整理第 10 页"
+  },
+  {
+    "id": "phrase-309",
+    "kind": "phrase",
+    "number": 309,
+    "word": "take one's advice",
+    "meaning": "听从某人劝告",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-310",
+    "kind": "phrase",
+    "number": 310,
+    "word": "take out",
+    "meaning": "取出",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-311",
+    "kind": "phrase",
+    "number": 311,
+    "word": "take part in",
+    "meaning": "参加",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-312",
+    "kind": "phrase",
+    "number": 312,
+    "word": "take place",
+    "meaning": "发生;举行",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-313",
+    "kind": "phrase",
+    "number": 313,
+    "word": "take the place of",
+    "meaning": "取代",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-314",
+    "kind": "phrase",
+    "number": 314,
+    "word": "take up",
+    "meaning": "开始从事",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-315",
+    "kind": "phrase",
+    "number": 315,
+    "word": "talk about",
+    "meaning": "谈到",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-316",
+    "kind": "phrase",
+    "number": 316,
+    "word": "talk to/ with sb.",
+    "meaning": "与某人谈话",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-317",
+    "kind": "phrase",
+    "number": 317,
+    "word": "tell… from",
+    "meaning": "区别; 分辨",
+    "source": "词组整理第 11 页",
+    "originalText": "tell… from l 区别; 分辨"
+  },
+  {
+    "id": "phrase-318",
+    "kind": "phrase",
+    "number": 318,
+    "word": "tell a lie",
+    "meaning": "说谎",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-319",
+    "kind": "phrase",
+    "number": 319,
+    "word": "the same… as",
+    "meaning": "与……同样",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-320",
+    "kind": "phrase",
+    "number": 320,
+    "word": "the week after next",
+    "meaning": "下下周",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-321",
+    "kind": "phrase",
+    "number": 321,
+    "word": "think about",
+    "meaning": "考虑(做某事的可行性)",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-322",
+    "kind": "phrase",
+    "number": 322,
+    "word": "think of",
+    "meaning": "想起;想到",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-323",
+    "kind": "phrase",
+    "number": 323,
+    "word": "think over",
+    "meaning": "仔细考虑",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-324",
+    "kind": "phrase",
+    "number": 324,
+    "word": "throw away",
+    "meaning": "扔掉",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-325",
+    "kind": "phrase",
+    "number": 325,
+    "word": "to one's joy/ surprise",
+    "meaning": "使某人高兴/惊奇的是",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-326",
+    "kind": "phrase",
+    "number": 326,
+    "word": "too... to",
+    "meaning": "太……以至不能",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-327",
+    "kind": "phrase",
+    "number": 327,
+    "word": "tour guide",
+    "meaning": "导游",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-328",
+    "kind": "phrase",
+    "number": 328,
+    "word": "try on",
+    "meaning": "试穿",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-329",
+    "kind": "phrase",
+    "number": 329,
+    "word": "turn down/ up",
+    "meaning": "(把音量)调低/高",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-330",
+    "kind": "phrase",
+    "number": 330,
+    "word": "turn into",
+    "meaning": "变成",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-331",
+    "kind": "phrase",
+    "number": 331,
+    "word": "turn off",
+    "meaning": "关掉(电灯,电视,收音机等)",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-332",
+    "kind": "phrase",
+    "number": 332,
+    "word": "turn on",
+    "meaning": "开,旋开(电灯,电视,收音机等)",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-333",
+    "kind": "phrase",
+    "number": 333,
+    "word": "turn out",
+    "meaning": "结果是, 证明是",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-334",
+    "kind": "phrase",
+    "number": 334,
+    "word": "turn over",
+    "meaning": "翻(车); 翻(页); 翻身",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-335",
+    "kind": "phrase",
+    "number": 335,
+    "word": "used to",
+    "meaning": "过去常常",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-336",
+    "kind": "phrase",
+    "number": 336,
+    "word": "wait for",
+    "meaning": "等候; 等待",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-337",
+    "kind": "phrase",
+    "number": 337,
+    "word": "wake up",
+    "meaning": "醒来; 叫醒",
+    "source": "词组整理第 11 页"
+  },
+  {
+    "id": "phrase-338",
+    "kind": "phrase",
+    "number": 338,
+    "word": "what's more",
+    "meaning": "而且",
+    "source": "词组整理第 12 页"
+  },
+  {
+    "id": "phrase-339",
+    "kind": "phrase",
+    "number": 339,
+    "word": "with great care",
+    "meaning": "非常小心",
+    "source": "词组整理第 12 页"
+  },
+  {
+    "id": "phrase-340",
+    "kind": "phrase",
+    "number": 340,
+    "word": "with pleasure",
+    "meaning": "愉快地",
+    "source": "词组整理第 12 页"
+  },
+  {
+    "id": "phrase-341",
+    "kind": "phrase",
+    "number": 341,
+    "word": "with the help of",
+    "meaning": "在……的帮助下",
+    "source": "词组整理第 12 页"
+  },
+  {
+    "id": "phrase-342",
+    "kind": "phrase",
+    "number": 342,
+    "word": "work out",
+    "meaning": "做出;算出;制定出",
+    "source": "词组整理第 12 页"
+  },
+  {
+    "id": "phrase-343",
+    "kind": "phrase",
+    "number": 343,
+    "word": "worry about",
+    "meaning": "为……而担心",
+    "source": "词组整理第 12 页"
+  },
+  {
+    "id": "phrase-344",
+    "kind": "phrase",
+    "number": 344,
+    "word": "would like/ love(to)",
+    "meaning": "想要(表示喜欢, 愿意)很想; 很愿意",
+    "source": "词组整理第 12 页"
+  },
+  {
+    "id": "phrase-345",
+    "kind": "phrase",
+    "number": 345,
+    "word": "would rather",
+    "meaning": "宁愿, 宁可",
+    "source": "词组整理第 12 页"
+  }
+]

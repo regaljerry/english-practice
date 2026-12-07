@@ -15,7 +15,7 @@
     return 3;
   }
   function progressKey(question) {
-    return (question.kind === "verb" ? "verb:" : "") + question.word.toLowerCase();
+    return (question.kind === "verb" ? "verb:" : question.kind === "phrase" ? "phrase:" : "") + question.word.toLowerCase();
   }
   function select(words, progress, count, random = Math.random) {
     if (!words.length) throw new Error("所选词库没有词条。");
