@@ -4,6 +4,8 @@
   const shell = document.querySelector(".shell");
   const KEY = "english-practice-v1";
   let words = [];
+  let verbs = [];
+  let verbLoadError = "";
   let wordsById = new Map();
   let wordsByName = new Map();
   let state = { progress: {}, mistakes: {}, session: null, cursors: {}, settings: { mode: "random", scope: "all", letter: "" } };
@@ -41,7 +43,7 @@
         <p>每次 100 题，选择适合自己的词库和练习方式。</p>
         <div class="settings">
           <label>练习方式<select id="mode"><option value="random">随机模式</option><option value="sequence">顺序模式</option></select></label>
-          <label>选择词库<select id="scope"><option value="all">全部词库</option><option value="unit1">第一单元 · 统一考试词库</option><option value="unit2">第二单元 · 标准三级词汇</option><option value="unit3">第三单元 · 基本要求词库</option><option value="unit4">第四单元 · 教材词库</option><option value="mistakes">错题集（${Object.keys(state.mistakes).length}）</option></select></label>
+          <label>选择词库<select id="scope"><option value="all">全部词库</option><option value="unit1">第一单元 · 统一考试词库</option><option value="unit2">第二单元 · 标准三级词汇</option><option value="unit3">第三单元 · 基本要求词库</option><option value="unit4">第四单元 · 教材词库</option><option value="verbs">不规则动词表</option><option value="mistakes">错题集（${Object.keys(state.mistakes).length}）</option></select></label>
           <label id="grade-label" ${unit === "unit4" ? "" : "hidden"}>教材分册<select id="grade"><option value="">全部学期</option>${Object.entries(grades).map(([key, name]) => `<option value="${key}">${name}</option>`).join("")}</select></label>
           <label id="letter-label" ${supportsLetters(unit) ? "" : "hidden"}>首字母筛选<select id="letter"><option value="">全部</option>${[...letters].map(letter => `<option value="${letter}">字母 ${letter} 开头</option>`).join("")}</select></label>
           <div class="settings-note" id="pool-count"></div>
@@ -55,7 +57,7 @@
         <div><strong>100</strong><span>每组题数</span></div>
         <div><strong>${mastered}</strong><span>已连续答对 3 次</span></div>
       </section>
-      <div class="notice">美式音标来自 CMU 发音词典；多读音需结合词义选择，未匹配的词条不显示音标。词条、词性和释义来自 PDF 自动识别，可能有误。扫描版新增词表和附录未纳入。</div>
+      <div class="notice">美式音标来自 CMU 发音词典；多读音需结合词义选择，未匹配的词条不显示音标。词条、词性和释义来自 PDF 自动识别，可能有误。扫描版新增词表及其他附录未纳入。</div>
       <section class="tips"><span>✦</span><div><b>适合每天的练习</b><p>答错自动加入错题集，可在错题练习中手动移出。顺序模式记住所选词库的位置，记录仅保存在当前设备。</p></div></section>`;
     const modeSelect = document.getElementById("mode");
     const scopeSelect = document.getElementById("scope");
@@ -92,7 +94,11 @@
       save();
     }
     function updatePoolCount() {
-      const count = Quiz.filter(words, state.settings.scope, state.mistakes, state.settings.letter).length;
+      if (state.settings.scope === "verbs" && verbLoadError) {
+        document.getElementById("pool-count").textContent = verbLoadError;
+        return;
+      }
+      const count = questionPool(state.settings.scope, state.settings.letter).length;
       document.getElementById("pool-count").textContent = count === 0
         ? (state.settings.scope === "mistakes" ? "错题集为空，答错后会自动加入。" : "所选条件没有词条，请选择其他首字母或词库。")
         : `所选词库 ${count} 条${count < 100 ? "，每组将循环出题至 100 题" : ""}。`;
@@ -103,6 +109,7 @@
     letterSelect.onchange = updateSettings;
     updatePoolCount();
     updateSessionControls();
+    if (verbLoadError) app.insertAdjacentHTML("afterbegin", `<div class="notice error">${escapeHtml(verbLoadError)}</div>`);
     if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
     startButton.onclick = () => {
       if (!state.session) start();
@@ -113,11 +120,26 @@
       if (confirm("重新开始会放弃当前这组题目，已保存的学习记录会保留。继续吗？")) start();
     };
   }
+  function questionPool(scope, letter) {
+    if (scope === "verbs") return verbs;
+    return Quiz.filter(scope === "mistakes" ? [...words, ...verbs] : words, scope, state.mistakes, letter);
+  }
+  function updateCursor(session, question) {
+    if (session.mode !== "sequence") return;
+    if (session.scope === "mistakes") {
+      state.cursors.mistakes = Quiz.nextMistakeId(session.mistakeOrder, question.id, state.mistakes);
+    } else {
+      state.cursors[cursorKey(session.scope, session.letter || "")] = (session.sequenceStart + session.index + 1) % session.poolSize;
+    }
+  }
   function start() {
     try {
       const { mode, scope } = state.settings;
       const letter = supportsLetters(scope) ? (state.settings.letter || "") : "";
-      const pool = Quiz.filter(words, scope, state.mistakes, letter);
+      if (verbLoadError && (scope === "verbs" || (scope === "mistakes" && Object.values(state.mistakes).some(item => item.question.kind === "verb")))) {
+        throw new Error(verbLoadError);
+      }
+      const pool = questionPool(scope, letter);
       if (!pool.length) throw new Error(scope === "mistakes" ? "错题集为空，请先练习其他词库。" : "所选词库没有词条。");
       const mistakeCursor = scope === "mistakes" ? pool.findIndex(item => item.id === state.cursors[scope]) : -1;
       const cursor = scope === "mistakes" ? Math.max(0, mistakeCursor) : (state.cursors[cursorKey(scope, letter)] || 0) % pool.length;
@@ -125,8 +147,10 @@
       state.session = {
         mode, scope, letter, sequenceStart: cursor, poolSize: pool.length,
         mistakeOrder: mode === "sequence" && scope === "mistakes" ? pool.map(item => item.id) : null,
-        questions: selected.map(item => ({ ...item, options: Quiz.options(item, words) })),
-        index: 0, correct: 0, selected: null, wrong: []
+        questions: selected.map(item => item.kind === "verb"
+          ? { ...item, pastOptions: Quiz.verbOptions(item, verbs, "past"), participleOptions: Quiz.verbOptions(item, verbs, "pastParticiple") }
+          : { ...item, options: Quiz.options(item, words) }),
+        index: 0, correct: 0, score: 0, selected: null, wrong: []
       };
       save();
       renderQuestion();
@@ -139,6 +163,7 @@
     if (session.index >= session.questions.length) return result();
     shell.classList.add("quiz-active");
     const question = session.questions[session.index];
+    if (question.kind === "verb") return renderVerbQuestion(session, question);
     const updated = wordsById.get(question.id) || wordsByName.get(question.word.toLowerCase());
     const pronunciation = updated ? updated.pronunciation : "";
     const answered = session.selected !== null;
@@ -161,15 +186,10 @@
         ${answered ? `<div class="feedback ${correct ? "good" : "bad"}"><b>${correct ? "回答正确！" : "再记一次"}</b><span>${correct ? "做得好，继续保持。" : "正确答案：" + escapeHtml(question.meaning)}</span></div><button class="primary next" id="next">${session.index === 99 ? "查看成绩" : "下一题"} <span>→</span></button>` : ""}
       </section>`;
     document.getElementById("home").onclick = home;
-    function updateMistakeCursor() {
-      if (session.mode === "sequence" && session.scope === "mistakes") {
-        state.cursors.mistakes = Quiz.nextMistakeId(session.mistakeOrder, question.id, state.mistakes);
-      }
-    }
     const removeMistake = document.getElementById("remove-mistake");
     if (removeMistake) removeMistake.onclick = () => {
       delete state.mistakes[question.id];
-      updateMistakeCursor();
+      updateCursor(session, question);
       save();
       renderQuestion();
     };
@@ -177,7 +197,8 @@
       if (session.selected !== null) return;
       session.selected = question.options[Number(button.dataset.index)];
       const isCorrect = session.selected === question.meaning;
-      if (isCorrect) session.correct++;
+      if (typeof session.score !== "number") session.score = session.correct;
+      if (isCorrect) { session.correct++; session.score++; }
       else session.wrong.push({ word: question.word, meaning: question.meaning });
       Quiz.record(state.progress, question.word, isCorrect);
       if (!isCorrect) {
@@ -190,10 +211,7 @@
         }
         Quiz.recordMistake(state.mistakes, recordedQuestion);
       }
-      if (session.mode === "sequence") {
-        if (session.scope === "mistakes") updateMistakeCursor();
-        else state.cursors[cursorKey(session.scope, session.letter || "")] = (session.sequenceStart + session.index + 1) % session.poolSize;
-      }
+      updateCursor(session, question);
       save();
       renderQuestion();
     });
@@ -201,10 +219,82 @@
     if (next) next.onclick = () => { session.index++; session.selected = null; save(); renderQuestion(); };
     if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
   }
+  function renderVerbQuestion(session, question) {
+    const stage = session.verbStage || "past";
+    const isPast = stage === "past";
+    const forms = isPast ? question.past : question.pastParticiple;
+    const options = isPast ? question.pastOptions : question.participleOptions;
+    const answer = Quiz.verbForm(forms);
+    const answered = session.selected !== null;
+    const correct = session.selected === answer;
+    const pronunciation = question.pronunciations?.[question.word] || "";
+    const progress = session.index + (isPast ? 0 : 0.5) + (answered ? 0.5 : 0);
+    app.innerHTML = `
+      <div class="quiz-head"><button class="back" id="home">← 返回</button><span>${session.mode === "sequence" ? "顺序练习" : "随机练习"}</span>${session.scope === "mistakes" ? `<button class="remove-mistake" id="remove-mistake" ${state.mistakes[question.id] ? "" : "disabled"}>${state.mistakes[question.id] ? "移出错题集" : "已移出"}</button>` : ""}<b>${session.index + 1} <small>/ 100</small></b></div>
+      <div class="progress"><div style="width:${progress}%"></div></div>
+      <section class="question">
+        <div class="eyebrow">IRREGULAR VERBS · ${isPast ? "1 / 2" : "2 / 2"}</div>
+        <h1>${escapeHtml(question.word)}</h1>
+        <div class="word-info">${pronunciation ? `美式音标：${escapeHtml(pronunciation)}${pronunciation.includes(",") ? "（多读音，按词义选择）" : ""}` : "美式音标：暂无"}${question.meaning ? " · " + escapeHtml(question.meaning) : ""}</div>
+        ${question.page ? `<div class="word-source">手册第 ${escapeHtml(question.page)} 页</div>` : ""}
+        <p>请选择${isPast ? "过去式" : "过去分词"}（0.5 分）</p>
+        <div class="choices">${options.map((option, i) => {
+          let cls = "";
+          if (answered && option === answer) cls = "correct";
+          else if (answered && option === session.selected) cls = "incorrect";
+          return `<button class="choice ${cls}" data-index="${i}" ${answered ? "disabled" : ""}><span class="letter">${"ABCD"[i]}</span><span>${escapeHtml(option)}</span><span class="choice-mark">${cls === "correct" ? "✓" : cls === "incorrect" ? "×" : ""}</span></button>`;
+        }).join("")}</div>
+        ${answered ? `<div class="feedback ${correct ? "good" : "bad"}"><b>${correct ? "回答正确！" : "再记一次"}</b><span>${correct ? "得 0.5 分。" : "正确答案：" + escapeHtml(answer)}</span></div><button class="primary next" id="next">${isPast ? "选择过去分词" : session.index === 99 ? "查看成绩" : "下一题"} <span>→</span></button>` : ""}
+      </section>`;
+    document.getElementById("home").onclick = home;
+    const removeMistake = document.getElementById("remove-mistake");
+    if (removeMistake) removeMistake.onclick = () => {
+      delete state.mistakes[question.id];
+      updateCursor(session, question);
+      save();
+      renderQuestion();
+    };
+    app.querySelectorAll(".choice:not(:disabled)").forEach(button => button.onclick = () => {
+      if (session.selected !== null) return;
+      session.selected = options[Number(button.dataset.index)];
+      const isCorrect = session.selected === answer;
+      if (typeof session.score !== "number") session.score = session.correct;
+      if (isCorrect) session.score += 0.5;
+      else {
+        Quiz.recordMistake(state.mistakes, question);
+        Quiz.record(state.progress, Quiz.progressKey(question), false);
+      }
+      if (isPast) {
+        session.verbPastCorrect = isCorrect;
+      } else {
+        const fullyCorrect = session.verbPastCorrect && isCorrect;
+        if (fullyCorrect) session.correct++;
+        else session.wrong.push({
+          word: question.word,
+          meaning: `过去式：${Quiz.verbForm(question.past)}；过去分词：${Quiz.verbForm(question.pastParticiple)}`
+        });
+        Quiz.record(state.progress, Quiz.progressKey(question), fullyCorrect);
+        updateCursor(session, question);
+      }
+      save();
+      renderQuestion();
+    });
+    const next = document.getElementById("next");
+    if (next) next.onclick = () => {
+      if (isPast) session.verbStage = "pastParticiple";
+      else { session.index++; session.verbStage = "past"; session.verbPastCorrect = null; }
+      session.selected = null;
+      save();
+      renderQuestion();
+    };
+    if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
+  }
   function result() {
     shell.classList.remove("quiz-active");
     const session = state.session;
-    app.innerHTML = `<section class="result"><div class="eyebrow">PRACTICE COMPLETE</div><h1>这一组，完成了！</h1><p>每一次练习，都算数。</p><div class="score">${session.correct}<span> / 100 分</span></div><p>答对 ${session.correct} 题 · 答错 ${session.wrong.length} 题</p><button class="primary" id="again">再练一组 <span>→</span></button><button class="text-button" id="done">返回首页</button></section>
+    const hasVerbs = session.questions.some(question => question.kind === "verb");
+    const summary = hasVerbs ? `完全答对 ${session.correct} 题 · 有错误 ${session.wrong.length} 题` : `答对 ${session.correct} 题 · 答错 ${session.wrong.length} 题`;
+    app.innerHTML = `<section class="result"><div class="eyebrow">PRACTICE COMPLETE</div><h1>这一组，完成了！</h1><p>每一次练习，都算数。</p><div class="score">${session.score ?? session.correct}<span> / 100 分</span></div><p>${summary}</p><button class="primary" id="again">再练一组 <span>→</span></button><button class="text-button" id="done">返回首页</button></section>
       ${session.wrong.length ? `<section class="review"><h2>再看看这些词 <small>${session.wrong.length}</small></h2>${session.wrong.map(item => `<div><b>${escapeHtml(item.word)}</b><span>${escapeHtml(item.meaning)}</span></div>`).join("")}</section>` : ""}`;
     document.getElementById("again").onclick = start;
     document.getElementById("done").onclick = () => { state.session = null; save(); home(); };
@@ -235,6 +325,23 @@
       if (!response.ok) throw new Error(`词库加载失败（${response.status}）`);
       words = await response.json();
       if (!Array.isArray(words) || words.length < 100) throw new Error("词库格式错误或词条不足。");
+      try {
+        const verbResponse = await fetch("./verb.json");
+        if (!verbResponse.ok) throw new Error(`HTTP ${verbResponse.status}`);
+        const verbData = await verbResponse.json();
+        if (!verbData || !Array.isArray(verbData.verbs) || !verbData.verbs.length || verbData.verbs.some(verb =>
+          !verb || typeof verb.base !== "string" || !verb.base.trim()
+          || !Array.isArray(verb.past) || !verb.past.length || !verb.past.every(form => typeof form === "string" && form)
+          || !Array.isArray(verb.pastParticiple) || !verb.pastParticiple.every(form => typeof form === "string" && form))) {
+          throw new Error("数据格式错误");
+        }
+        const loadedVerbs = verbData.verbs.map(verb => ({ ...verb, kind: "verb", id: `verb:${verb.base}`, word: verb.base }));
+        if (new Set(loadedVerbs.map(verb => verb.id)).size !== loadedVerbs.length) throw new Error("存在重复词条");
+        verbs = loadedVerbs;
+      } catch (error) {
+        verbLoadError = `不规则动词表加载失败：${error.message}。请检查网络并重新打开页面。`;
+        console.error("不规则动词表加载失败", error);
+      }
       wordsById = new Map(words.map(word => [word.id, word]));
       wordsByName = new Map(words.map(word => [word.word.toLowerCase(), word]));
       if (state.session && state.session.index >= 100) result(); else home();

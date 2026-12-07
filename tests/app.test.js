@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const Quiz = require("../quiz.js");
 
-async function openHome({ emptyMistakes = false } = {}) {
+async function openHome({ emptyMistakes = false, initialSaved = null, verbCursor = 0, verbUnavailable = false } = {}) {
   const words = Array.from({ length: 101 }, (_, i) => ({
     id: `id${i}`, word: `${i % 2 ? "Apple" : "banana"}${i}`, meaning: `意思${i}`, unit: "unit1"
   }));
@@ -13,12 +13,13 @@ async function openHome({ emptyMistakes = false } = {}) {
     mode: "random", scope: "all", questions: [{ ...words[0], options: ["意思0", "意思1"] }],
     index: 0, correct: 0, selected: null, wrong: []
   };
-  let saved = JSON.stringify({
+  let saved = JSON.stringify(initialSaved || {
     progress: { previous: { streak: 2 } }, mistakes: emptyMistakes ? {} : { id8: { question: words[8] } },
-    session, cursors: { all: 17 }, settings: { mode: "random", scope: "all" }
+    session, cursors: { all: 17, verbs: verbCursor }, settings: { mode: "random", scope: "all" }
   });
   let confirmResult = false;
   let confirmations = 0;
+  const errors = [];
   const elements = new Map();
   function element(id) {
     if (!elements.has(id)) elements.set(id, {
@@ -36,8 +37,10 @@ async function openHome({ emptyMistakes = false } = {}) {
   const localStorage = { getItem() { return saved; }, setItem(key, value) { saved = value; } };
   const app = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
   vm.runInNewContext(app, {
-    document, localStorage, navigator: {}, Quiz, console,
-    fetch: async () => ({ ok: true, json: async () => words }),
+    document, localStorage, navigator: {}, Quiz, console: { error: (...args) => errors.push(args) },
+    fetch: async url => url === "./verb.json" && verbUnavailable
+      ? { ok: false, status: 404 }
+      : { ok: true, json: async () => url === "./verb.json" ? require("../verb.json") : words },
     confirm() { confirmations++; return confirmResult; }
   });
   await new Promise(resolve => setImmediate(resolve));
@@ -45,7 +48,8 @@ async function openHome({ emptyMistakes = false } = {}) {
     element,
     saved: () => JSON.parse(saved),
     confirm: value => { confirmResult = value; },
-    confirmations: () => confirmations
+    confirmations: () => confirmations,
+    errors
   };
 }
 
@@ -84,6 +88,17 @@ test("unchanged selection resumes the saved session", async () => {
   app.element("start").onclick();
   assert.equal(app.confirmations(), 0);
   assert.equal(app.saved().session.questions[0].id, "id0");
+});
+
+test("legacy vocabulary sessions preserve their score when resumed", async () => {
+  const original = await openHome();
+  const legacy = original.saved();
+  legacy.session.correct = 7;
+  const app = await openHome({ initialSaved: legacy });
+  app.element("start").onclick();
+  app.element("app").choices[0].onclick();
+  assert.equal(app.saved().session.correct, 8);
+  assert.equal(app.saved().session.score, 8);
 });
 
 test("an empty mistake pool does not discard an unfinished session", async () => {
@@ -160,4 +175,119 @@ test("empty initials are reported and the filter is cleared for other scopes", a
   app.element("scope").onchange();
   assert.equal(app.element("letter-label").hidden, true);
   assert.match(app.element("pool-count").textContent, /1 条/);
+});
+
+test("verb practice preserves a partial answer, scores each part and records mistakes", async () => {
+  const app = await openHome();
+  app.element("mode").value = "sequence";
+  app.element("scope").value = "verbs";
+  app.element("scope").onchange();
+  assert.match(app.element("pool-count").textContent, /114 条/);
+  assert.equal(app.element("letter-label").hidden, true);
+  app.confirm(true);
+  app.element("start").onclick();
+  let saved = app.saved();
+  let question = saved.session.questions[0];
+  assert.equal(question.word, "awake");
+  assert.equal(saved.session.questions.length, 100);
+  app.element("app").choices[question.pastOptions.indexOf(Quiz.verbForm(question.past))].onclick();
+  saved = app.saved();
+  assert.equal(saved.session.score, 0.5);
+  assert.equal(saved.session.verbPastCorrect, true);
+  assert.equal(saved.session.index, 0);
+
+  const reopened = await openHome({ initialSaved: saved });
+  reopened.element("start").onclick();
+  reopened.element("next").onclick();
+  saved = reopened.saved();
+  question = saved.session.questions[0];
+  assert.equal(saved.session.verbStage, "pastParticiple");
+  const wrong = question.participleOptions.findIndex(option => option !== Quiz.verbForm(question.pastParticiple));
+  reopened.element("app").choices[wrong].onclick();
+  saved = reopened.saved();
+  assert.equal(saved.session.score, 0.5);
+  assert.equal(saved.session.correct, 0);
+  assert.equal(saved.session.wrong.length, 1);
+  assert.equal(saved.cursors.verbs, 1);
+  assert.equal(saved.progress["verb:awake"].streak, 0);
+  assert.ok(saved.mistakes["verb:awake"]);
+  assert.ok(saved.mistakes.id8);
+
+  reopened.element("home").onclick();
+  reopened.element("scope").value = "mistakes";
+  reopened.element("scope").onchange();
+  reopened.confirm(true);
+  reopened.element("start").onclick();
+  saved = reopened.saved();
+  assert.ok(saved.session.questions.some(item => item.id === "verb:awake" && item.pastOptions.length === 4));
+  assert.ok(saved.session.questions.some(item => item.id === "id8" && item.options.length === 4));
+  const first = saved.session.questions[0];
+  assert.equal(first.id, "id8");
+  reopened.element("app").choices[first.options.indexOf(first.meaning)].onclick();
+  reopened.element("next").onclick();
+  assert.equal(reopened.saved().session.questions[1].id, "verb:awake");
+  reopened.element("remove-mistake").onclick();
+  assert.equal(reopened.saved().mistakes["verb:awake"], undefined);
+  assert.ok(reopened.saved().mistakes.id8);
+});
+
+test("unlisted participles are answerable and a fully correct verb earns one point", async () => {
+  const verbCursor = require("../verb.json").verbs.findIndex(verb => verb.base === "can");
+  const app = await openHome({ verbCursor });
+  app.element("mode").value = "sequence";
+  app.element("scope").value = "verbs";
+  app.element("scope").onchange();
+  app.confirm(true);
+  app.element("start").onclick();
+  let saved = app.saved();
+  const question = saved.session.questions[0];
+  assert.equal(question.word, "can");
+  app.element("app").choices[question.pastOptions.indexOf("could")].onclick();
+  app.element("next").onclick();
+  app.element("app").choices[question.participleOptions.indexOf("原表未列出")].onclick();
+  saved = app.saved();
+  assert.equal(saved.session.score, 1);
+  assert.equal(saved.session.correct, 1);
+  assert.equal(saved.session.wrong.length, 0);
+  assert.equal(saved.progress["verb:can"].streak, 1);
+});
+
+test("a complete 100-verb practice reports the correct half-point total", async () => {
+  const app = await openHome();
+  app.element("mode").value = "sequence";
+  app.element("scope").value = "verbs";
+  app.element("scope").onchange();
+  app.confirm(true);
+  app.element("start").onclick();
+  for (let i = 0; i < 100; i++) {
+    const question = app.saved().session.questions[i];
+    const past = Quiz.verbForm(question.past);
+    const pastIndex = i === 0 ? question.pastOptions.findIndex(option => option !== past) : question.pastOptions.indexOf(past);
+    app.element("app").choices[pastIndex].onclick();
+    if (i === 0) assert.ok(app.saved().mistakes[question.id]);
+    app.element("next").onclick();
+    app.element("app").choices[question.participleOptions.indexOf(Quiz.verbForm(question.pastParticiple))].onclick();
+    app.element("next").onclick();
+  }
+  const saved = app.saved();
+  assert.equal(saved.session.score, 99.5);
+  assert.equal(saved.session.correct, 99);
+  assert.equal(saved.session.wrong.length, 1);
+  assert.match(app.element("app").innerHTML, /99\.5/);
+});
+
+test("unavailable verb data is reported without disabling vocabulary practice", async () => {
+  const app = await openHome({ verbUnavailable: true });
+  assert.match(app.element("app").innerHTML, /不规则动词表加载失败/);
+  assert.equal(app.errors.length, 1);
+  app.element("scope").value = "verbs";
+  app.element("scope").onchange();
+  assert.match(app.element("pool-count").textContent, /不规则动词表加载失败/);
+  app.confirm(true);
+  app.element("start").onclick();
+  assert.equal(app.saved().session.scope, "all");
+  app.element("scope").value = "unit1";
+  app.element("scope").onchange();
+  app.element("start").onclick();
+  assert.equal(app.saved().session.scope, "unit1");
 });

@@ -108,3 +108,35 @@ test("options contain four distinct meanings including the answer", () => {
   assert.ok(options.includes("一"));
   assert.throws(() => quiz.options(words[0], words.slice(0, 3)), /释义不足/);
 });
+
+test("verb choices include all listed alternatives without overlapping distractors", () => {
+  const verbs = require("../verb.json").verbs.map(verb => ({ ...verb, id: `verb:${verb.base}`, word: verb.base, kind: "verb" }));
+  for (const verb of verbs) {
+    for (const field of ["past", "pastParticiple"]) {
+      const options = quiz.verbOptions(verb, verbs, field);
+      const correct = quiz.verbForm(verb[field]);
+      assert.equal(options.length, 4, `${verb.base} ${field}`);
+      assert.equal(new Set(options).size, 4);
+      assert.equal(options.filter(option => option === correct).length, 1);
+      for (const option of options.filter(item => item !== correct)) {
+        assert.ok(!option.split(" / ").some(form => verb[field].includes(form)), `${verb.base} ${field}: ${option}`);
+      }
+    }
+  }
+  const be = verbs.find(verb => verb.base === "be");
+  assert.ok(quiz.verbOptions(be, verbs, "past").includes("was / were"));
+  const can = verbs.find(verb => verb.base === "can");
+  assert.ok(quiz.verbOptions(can, verbs, "pastParticiple").includes("原表未列出"));
+});
+
+test("verb progress and mistakes are distinct from vocabulary questions", () => {
+  const verb = { id: "verb:read", kind: "verb", word: "read", pastOptions: ["read"], participleOptions: ["read"] };
+  const progress = { read: { streak: 3 } };
+  quiz.record(progress, quiz.progressKey(verb), false);
+  assert.equal(progress.read.streak, 3);
+  assert.equal(progress["verb:read"].streak, 0);
+  const mistakes = {};
+  quiz.recordMistake(mistakes, verb);
+  assert.equal(mistakes[verb.id].question.pastOptions, undefined);
+  assert.equal(mistakes[verb.id].question.participleOptions, undefined);
+});

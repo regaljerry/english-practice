@@ -14,13 +14,16 @@
     if (streak === 1) return 1;
     return 3;
   }
+  function progressKey(question) {
+    return (question.kind === "verb" ? "verb:" : "") + question.word.toLowerCase();
+  }
   function select(words, progress, count, random = Math.random) {
     if (!words.length) throw new Error("所选词库没有词条。");
     const selected = [];
     while (selected.length < count) {
       const batch = words.map(word => ({
         word,
-        rank: -Math.log(Math.max(Number.MIN_VALUE, random())) / weight(progress[word.word.toLowerCase()]?.streak || 0)
+        rank: -Math.log(Math.max(Number.MIN_VALUE, random())) / weight(progress[progressKey(word)]?.streak || 0)
       })).sort((a, b) => a.rank - b.rank).map(item => item.word);
       selected.push(...batch.slice(0, count - selected.length));
     }
@@ -56,6 +59,23 @@
     if (choices.length !== 4) throw new Error("不同释义不足，无法生成选项。");
     return shuffle(choices, random);
   }
+  function verbForm(forms) {
+    return forms.length ? forms.join(" / ") : "原表未列出";
+  }
+  function verbOptions(answer, verbs, field, random = Math.random) {
+    const correctForms = new Set(answer[field]);
+    const correct = verbForm(answer[field]);
+    const candidates = shuffle(verbs.filter(verb =>
+      verb.id !== answer.id && !verb[field].some(form => correctForms.has(form))), random);
+    const choices = [correct];
+    for (const verb of candidates) {
+      const option = verbForm(verb[field]);
+      if (!choices.includes(option)) choices.push(option);
+      if (choices.length === 4) break;
+    }
+    if (choices.length !== 4) throw new Error("动词变形选项不足，无法生成题目。");
+    return shuffle(choices, random);
+  }
   function record(progress, word, correct) {
     const key = word.toLowerCase();
     const previous = progress[key] || { streak: 0 };
@@ -65,6 +85,8 @@
     const id = question.id || `legacy:${JSON.stringify([question.word, question.meaning, question.source || ""])}`;
     const saved = { ...question, id };
     delete saved.options;
+    delete saved.pastOptions;
+    delete saved.participleOptions;
     mistakes[id] = { question: saved };
   }
   function nextMistakeId(order, currentId, mistakes) {
@@ -76,7 +98,7 @@
     }
     return null;
   }
-  const api = { shuffle, weight, select, sequence, filter, options, record, recordMistake, nextMistakeId };
+  const api = { shuffle, weight, progressKey, select, sequence, filter, options, verbForm, verbOptions, record, recordMistake, nextMistakeId };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Quiz = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
