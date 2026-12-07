@@ -13,6 +13,14 @@
 
 **词头、词性和释义仍需校对。** 虽然编号已逐项核对，这些内容仍是从 PDF 文字层自动提取的候选数据。四个选项取自其他词条，近义词和多义词可能造成歧义。请结合词条显示的 PDF 页码校对。附录及另一份扫描版新增 130 词表未纳入。
 
+## 费用与许可
+
+应用运行时不使用付费 API、订阅或第三方在线词典服务；词库随应用发布，学习记录保存在本机。音标来自可免费使用的开源词典，发布时须保留 `THIRD_PARTY_NOTICES.txt`。
+
+使用 GitHub Free 部署时需使用公开仓库及 GitHub Pages 默认域名，受 [GitHub Pages 使用限制](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)约束。自行购买域名或使用其他付费服务不属于本项目要求。
+
+本地重新提取 PDF 使用的 PyMuPDF 提供免费的 AGPL 开源许可及商业许可；采用免费版本需遵守 [AGPL 条款](https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright)。原始手册及其提取内容的公开发布权利仍需单独确认。
+
 ## 本地预览
 
 在项目目录运行：
