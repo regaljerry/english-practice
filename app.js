@@ -40,7 +40,7 @@
       <section class="hero">
         <div class="eyebrow"><span class="dot"></span> 每天练习 · 慢慢积累</div>
         <h1>把单词，<br><em>变成你的底气。</em></h1>
-        <p>每次 100 题，选择适合自己的词库和练习方式。</p>
+        <p>普通词库每组 100 题，错题集按实际数量出题。</p>
         <div class="settings">
           <label>练习方式<select id="mode"><option value="random">随机模式</option><option value="sequence">顺序模式</option></select></label>
           <label>选择词库<select id="scope"><option value="all">全部词库</option><option value="unit1">第一单元 · 统一考试词库</option><option value="unit2">第二单元 · 标准三级词汇</option><option value="unit3">第三单元 · 基本要求词库</option><option value="unit4">第四单元 · 教材词库</option><option value="verbs">不规则动词表</option><option value="mistakes">错题集（${Object.keys(state.mistakes).length}）</option></select></label>
@@ -54,7 +54,7 @@
       </section>
       <section class="stats">
         <div><strong>${words.length}</strong><span>当前词条</span></div>
-        <div><strong>100</strong><span>每组题数</span></div>
+        <div><strong id="session-size">100</strong><span>本组题数</span></div>
         <div><strong>${mastered}</strong><span>已连续答对 3 次</span></div>
       </section>
       <div class="notice">美式音标来自 CMU 发音词典；多读音需结合词义选择，未匹配的词条不显示音标。词条、词性和释义来自 PDF 自动识别，可能有误。扫描版新增词表及其他附录未纳入。</div>
@@ -96,11 +96,15 @@
     function updatePoolCount() {
       if (state.settings.scope === "verbs" && verbLoadError) {
         document.getElementById("pool-count").textContent = verbLoadError;
+        document.getElementById("session-size").textContent = matchesSession() ? state.session.questions.length : "—";
         return;
       }
       const count = questionPool(state.settings.scope, state.settings.letter).length;
+      document.getElementById("session-size").textContent = matchesSession() ? state.session.questions.length
+        : count === 0 ? 0 : state.settings.scope === "mistakes" ? count : 100;
       document.getElementById("pool-count").textContent = count === 0
         ? (state.settings.scope === "mistakes" ? "错题集为空，答错后会自动加入。" : "所选条件没有词条，请选择其他首字母或词库。")
+        : state.settings.scope === "mistakes" ? `错题集 ${count} 条，新练习每条出题一次。`
         : `所选词库 ${count} 条${count < 100 ? "，每组将循环出题至 100 题" : ""}。`;
     }
     modeSelect.onchange = updateSettings;
@@ -143,7 +147,8 @@
       if (!pool.length) throw new Error(scope === "mistakes" ? "错题集为空，请先练习其他词库。" : "所选词库没有词条。");
       const mistakeCursor = scope === "mistakes" ? pool.findIndex(item => item.id === state.cursors[scope]) : -1;
       const cursor = scope === "mistakes" ? Math.max(0, mistakeCursor) : (state.cursors[cursorKey(scope, letter)] || 0) % pool.length;
-      const selected = mode === "sequence" ? Quiz.sequence(pool, cursor, 100) : Quiz.select(pool, state.progress, 100);
+      const count = scope === "mistakes" ? pool.length : 100;
+      const selected = mode === "sequence" ? Quiz.sequence(pool, cursor, count) : Quiz.select(pool, state.progress, count);
       state.session = {
         mode, scope, letter, sequenceStart: cursor, poolSize: pool.length,
         mistakeOrder: mode === "sequence" && scope === "mistakes" ? pool.map(item => item.id) : null,
@@ -169,8 +174,8 @@
     const answered = session.selected !== null;
     const correct = session.selected === question.meaning;
     app.innerHTML = `
-      <div class="quiz-head"><button class="back" id="home">← 返回</button><span>${session.mode === "sequence" ? "顺序练习" : "随机练习"}</span>${session.scope === "mistakes" ? `<button class="remove-mistake" id="remove-mistake" ${state.mistakes[question.id] ? "" : "disabled"}>${state.mistakes[question.id] ? "移出错题集" : "已移出"}</button>` : ""}<b>${session.index + 1} <small>/ 100</small></b></div>
-      <div class="progress"><div style="width:${session.index + (answered ? 1 : 0)}%"></div></div>
+      <div class="quiz-head"><button class="back" id="home">← 返回</button><span>${session.mode === "sequence" ? "顺序练习" : "随机练习"}</span>${session.scope === "mistakes" ? `<button class="remove-mistake" id="remove-mistake" ${state.mistakes[question.id] ? "" : "disabled"}>${state.mistakes[question.id] ? "移出错题集" : "已移出"}</button>` : ""}<b>${session.index + 1} <small>/ ${session.questions.length}</small></b></div>
+      <div class="progress"><div style="width:${(session.index + (answered ? 1 : 0)) * 100 / session.questions.length}%"></div></div>
       <section class="question">
         <div class="eyebrow">CHOOSE THE MEANING</div>
         <h1>${escapeHtml(question.word)}</h1>
@@ -183,7 +188,7 @@
           else if (answered && option === session.selected) cls = "incorrect";
           return `<button class="choice ${cls}" data-index="${i}" ${answered ? "disabled" : ""}><span class="letter">${"ABCD"[i]}</span><span>${escapeHtml(option)}</span><span class="choice-mark">${cls === "correct" ? "✓" : cls === "incorrect" ? "×" : ""}</span></button>`;
         }).join("")}</div>
-        ${answered ? `<div class="feedback ${correct ? "good" : "bad"}"><b>${correct ? "回答正确！" : "再记一次"}</b><span>${correct ? "做得好，继续保持。" : "正确答案：" + escapeHtml(question.meaning)}</span></div><button class="primary next" id="next">${session.index === 99 ? "查看成绩" : "下一题"} <span>→</span></button>` : ""}
+        ${answered ? `<div class="feedback ${correct ? "good" : "bad"}"><b>${correct ? "回答正确！" : "再记一次"}</b><span>${correct ? "做得好，继续保持。" : "正确答案：" + escapeHtml(question.meaning)}</span></div><button class="primary next" id="next">${session.index === session.questions.length - 1 ? "查看成绩" : "下一题"} <span>→</span></button>` : ""}
       </section>`;
     document.getElementById("home").onclick = home;
     const removeMistake = document.getElementById("remove-mistake");
@@ -228,9 +233,9 @@
     const answered = session.selected !== null;
     const correct = session.selected === answer;
     const pronunciation = question.pronunciations?.[question.word] || "";
-    const progress = session.index + (isPast ? 0 : 0.5) + (answered ? 0.5 : 0);
+    const progress = (session.index + (isPast ? 0 : 0.5) + (answered ? 0.5 : 0)) * 100 / session.questions.length;
     app.innerHTML = `
-      <div class="quiz-head"><button class="back" id="home">← 返回</button><span>${session.mode === "sequence" ? "顺序练习" : "随机练习"}</span>${session.scope === "mistakes" ? `<button class="remove-mistake" id="remove-mistake" ${state.mistakes[question.id] ? "" : "disabled"}>${state.mistakes[question.id] ? "移出错题集" : "已移出"}</button>` : ""}<b>${session.index + 1} <small>/ 100</small></b></div>
+      <div class="quiz-head"><button class="back" id="home">← 返回</button><span>${session.mode === "sequence" ? "顺序练习" : "随机练习"}</span>${session.scope === "mistakes" ? `<button class="remove-mistake" id="remove-mistake" ${state.mistakes[question.id] ? "" : "disabled"}>${state.mistakes[question.id] ? "移出错题集" : "已移出"}</button>` : ""}<b>${session.index + 1} <small>/ ${session.questions.length}</small></b></div>
       <div class="progress"><div style="width:${progress}%"></div></div>
       <section class="question">
         <div class="eyebrow">IRREGULAR VERBS · ${isPast ? "1 / 2" : "2 / 2"}</div>
@@ -244,7 +249,7 @@
           else if (answered && option === session.selected) cls = "incorrect";
           return `<button class="choice ${cls}" data-index="${i}" ${answered ? "disabled" : ""}><span class="letter">${"ABCD"[i]}</span><span>${escapeHtml(option)}</span><span class="choice-mark">${cls === "correct" ? "✓" : cls === "incorrect" ? "×" : ""}</span></button>`;
         }).join("")}</div>
-        ${answered ? `<div class="feedback ${correct ? "good" : "bad"}"><b>${correct ? "回答正确！" : "再记一次"}</b><span>${correct ? "得 0.5 分。" : "正确答案：" + escapeHtml(answer)}</span></div><button class="primary next" id="next">${isPast ? "选择过去分词" : session.index === 99 ? "查看成绩" : "下一题"} <span>→</span></button>` : ""}
+        ${answered ? `<div class="feedback ${correct ? "good" : "bad"}"><b>${correct ? "回答正确！" : "再记一次"}</b><span>${correct ? "得 0.5 分。" : "正确答案：" + escapeHtml(answer)}</span></div><button class="primary next" id="next">${isPast ? "选择过去分词" : session.index === session.questions.length - 1 ? "查看成绩" : "下一题"} <span>→</span></button>` : ""}
       </section>`;
     document.getElementById("home").onclick = home;
     const removeMistake = document.getElementById("remove-mistake");
@@ -294,7 +299,11 @@
     const session = state.session;
     const hasVerbs = session.questions.some(question => question.kind === "verb");
     const summary = hasVerbs ? `完全答对 ${session.correct} 题 · 有错误 ${session.wrong.length} 题` : `答对 ${session.correct} 题 · 答错 ${session.wrong.length} 题`;
-    app.innerHTML = `<section class="result"><div class="eyebrow">PRACTICE COMPLETE</div><h1>这一组，完成了！</h1><p>每一次练习，都算数。</p><div class="score">${session.score ?? session.correct}<span> / 100 分</span></div><p>${summary}</p><button class="primary" id="again">再练一组 <span>→</span></button><button class="text-button" id="done">返回首页</button></section>
+    const earned = session.score ?? session.correct;
+    const total = session.questions.length;
+    const percentage = Math.round(earned * 1000 / total) / 10;
+    const rawScore = total === 100 ? "" : `<p>得 ${earned} / ${total} 题目分</p>`;
+    app.innerHTML = `<section class="result"><div class="eyebrow">PRACTICE COMPLETE</div><h1>这一组，完成了！</h1><p>每一次练习，都算数。</p><div class="score">${percentage}<span> / 100 分</span></div>${rawScore}<p>${summary}</p><button class="primary" id="again">再练一组 <span>→</span></button><button class="text-button" id="done">返回首页</button></section>
       ${session.wrong.length ? `<section class="review"><h2>再看看这些词 <small>${session.wrong.length}</small></h2>${session.wrong.map(item => `<div><b>${escapeHtml(item.word)}</b><span>${escapeHtml(item.meaning)}</span></div>`).join("")}</section>` : ""}`;
     document.getElementById("again").onclick = start;
     document.getElementById("done").onclick = () => { state.session = null; save(); home(); };
@@ -344,7 +353,7 @@
       }
       wordsById = new Map(words.map(word => [word.id, word]));
       wordsByName = new Map(words.map(word => [word.word.toLowerCase(), word]));
-      if (state.session && state.session.index >= 100) result(); else home();
+      if (state.session && state.session.index >= state.session.questions.length) result(); else home();
     } catch (error) {
       app.innerHTML = `<div class="notice error">${escapeHtml(error.message)} 请检查网络并重新打开页面。</div>`;
     }

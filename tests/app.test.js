@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const Quiz = require("../quiz.js");
 
-async function openHome({ emptyMistakes = false, initialSaved = null, verbCursor = 0, verbUnavailable = false } = {}) {
+async function openHome({ emptyMistakes = false, mistakeCount = null, initialSaved = null, verbCursor = 0, verbUnavailable = false } = {}) {
   const words = Array.from({ length: 101 }, (_, i) => ({
     id: `id${i}`, word: `${i % 2 ? "Apple" : "banana"}${i}`, meaning: `意思${i}`, unit: "unit1"
   }));
@@ -13,8 +13,10 @@ async function openHome({ emptyMistakes = false, initialSaved = null, verbCursor
     mode: "random", scope: "all", questions: [{ ...words[0], options: ["意思0", "意思1"] }],
     index: 0, correct: 0, selected: null, wrong: []
   };
+  const mistakes = emptyMistakes ? {} : mistakeCount === null ? { id8: { question: words[8] } }
+    : Object.fromEntries(words.slice(0, mistakeCount).map(word => [word.id, { question: word }]));
   let saved = JSON.stringify(initialSaved || {
-    progress: { previous: { streak: 2 } }, mistakes: emptyMistakes ? {} : { id8: { question: words[8] } },
+    progress: { previous: { streak: 2 } }, mistakes,
     session, cursors: { all: 17, verbs: verbCursor }, settings: { mode: "random", scope: "all" }
   });
   let confirmResult = false;
@@ -71,10 +73,30 @@ for (const mode of ["random", "sequence"]) {
     const saved = app.saved();
     assert.equal(saved.session.mode, mode);
     assert.equal(saved.session.scope, "mistakes");
-    assert.equal(saved.session.questions.length, 100);
+    assert.equal(saved.session.questions.length, 1);
     assert.ok(saved.session.questions.every(question => question.id === "id8"));
     assert.equal(saved.progress.previous.streak, 2);
   });
+}
+
+for (const mode of ["random", "sequence"]) {
+  for (const mistakeCount of [1, 3, 101]) {
+    test(`${mode} mistake practice contains exactly ${mistakeCount} unique questions`, async () => {
+      const app = await openHome({ mistakeCount });
+      app.element("mode").value = mode;
+      app.element("scope").value = "mistakes";
+      app.element("scope").onchange();
+      assert.match(app.element("pool-count").textContent, new RegExp(`${mistakeCount} 条`));
+      assert.equal(Number(app.element("session-size").textContent), mistakeCount);
+      app.confirm(true);
+      app.element("start").onclick();
+      const session = app.saved().session;
+      assert.equal(session.questions.length, mistakeCount);
+      assert.equal(new Set(session.questions.map(question => question.id)).size, mistakeCount);
+      assert.ok(session.questions.every(question => app.saved().mistakes[question.id]));
+      assert.match(app.element("app").innerHTML, new RegExp(`<small>/ ${mistakeCount}</small>`));
+    });
+  }
 }
 
 test("unchanged selection resumes the saved session", async () => {
@@ -88,6 +110,20 @@ test("unchanged selection resumes the saved session", async () => {
   app.element("start").onclick();
   assert.equal(app.confirmations(), 0);
   assert.equal(app.saved().session.questions[0].id, "id0");
+});
+
+test("an older unfinished 100-question mistake session remains resumable", async () => {
+  const original = await openHome();
+  const saved = original.saved();
+  saved.settings.scope = "mistakes";
+  saved.session.scope = "mistakes";
+  saved.session.questions = Array.from({ length: 100 }, () => saved.session.questions[0]);
+  const app = await openHome({ initialSaved: saved });
+  assert.equal(Number(app.element("session-size").textContent), 100);
+  assert.match(app.element("start").innerHTML, /继续上次练习/);
+  app.confirm(true);
+  app.element("restart").onclick();
+  assert.equal(app.saved().session.questions.length, 1);
 });
 
 test("legacy vocabulary sessions preserve their score when resumed", async () => {
@@ -229,6 +265,44 @@ test("verb practice preserves a partial answer, scores each part and records mis
   reopened.element("remove-mistake").onclick();
   assert.equal(reopened.saved().mistakes["verb:awake"], undefined);
   assert.ok(reopened.saved().mistakes.id8);
+});
+
+test("mixed mistake results use actual count and preserve half-point scoring", async () => {
+  const original = await openHome();
+  const initial = original.saved();
+  const first = { ...initial.session.questions[0] };
+  const second = { ...first, id: "id1", word: "Apple1", meaning: "意思1" };
+  const can = require("../verb.json").verbs.find(verb => verb.base === "can");
+  const verb = { ...can, id: "verb:can", word: "can", kind: "verb" };
+  initial.mistakes = { id0: { question: first }, id1: { question: second }, "verb:can": { question: verb } };
+  const app = await openHome({ initialSaved: initial });
+  app.element("mode").value = "sequence";
+  app.element("scope").value = "mistakes";
+  app.element("scope").onchange();
+  app.confirm(true);
+  app.element("start").onclick();
+  let question = app.saved().session.questions[0];
+  app.element("app").choices[question.options.indexOf(question.meaning)].onclick();
+  assert.match(app.element("app").innerHTML, /width:33\.333/);
+  app.element("next").onclick();
+  question = app.saved().session.questions[1];
+  app.element("app").choices[question.options.findIndex(option => option !== question.meaning)].onclick();
+  app.element("next").onclick();
+  question = app.saved().session.questions[2];
+  assert.equal(question.id, "verb:can");
+  app.element("app").choices[question.pastOptions.indexOf("could")].onclick();
+  assert.match(app.element("app").innerHTML, /选择过去分词/);
+  app.element("next").onclick();
+  app.element("app").choices[question.participleOptions.findIndex(option => option !== "原表未列出")].onclick();
+  assert.match(app.element("app").innerHTML, /查看成绩/);
+  app.element("next").onclick();
+  const saved = app.saved();
+  assert.equal(saved.session.index, 3);
+  assert.equal(saved.session.score, 1.5);
+  assert.match(app.element("app").innerHTML, /50<span> \/ 100 分/);
+  assert.match(app.element("app").innerHTML, /得 1\.5 \/ 3 题目分/);
+  const reopened = await openHome({ initialSaved: saved });
+  assert.match(reopened.element("app").innerHTML, /得 1\.5 \/ 3 题目分/);
 });
 
 test("unlisted participles are answerable and a fully correct verb earns one point", async () => {
