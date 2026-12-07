@@ -5,10 +5,10 @@ const path = require("node:path");
 const vm = require("node:vm");
 const Quiz = require("../quiz.js");
 
-async function openHome({ emptyMistakes = false, mistakeCount = null, initialSaved = null, verbCursor = 0, verbUnavailable = false, phraseUnavailable = false } = {}) {
+async function openHome({ emptyMistakes = false, mistakeCount = null, initialSaved = null, verbCursor = 0, verbUnavailable = false, phraseUnavailable = false, extraWords = [] } = {}) {
   const words = Array.from({ length: 101 }, (_, i) => ({
     id: `id${i}`, word: `${i % 2 ? "Apple" : "banana"}${i}`, meaning: `意思${i}`, unit: "unit1"
-  }));
+  })).concat(extraWords);
   const session = {
     mode: "random", scope: "all", questions: [{ ...words[0], options: ["意思0", "意思1"] }],
     index: 0, correct: 0, selected: null, wrong: []
@@ -62,7 +62,7 @@ for (const mode of ["random", "sequence"]) {
     app.element("scope").value = "mistakes";
     app.element("scope").onchange();
     assert.match(app.element("start").innerHTML, /开始新练习/);
-    assert.equal(app.element("restart").hidden, true);
+    assert.equal(app.element("restart").hidden, mode === "random");
 
     app.element("start").onclick();
     assert.equal(app.confirmations(), 1);
@@ -99,8 +99,11 @@ for (const mode of ["random", "sequence"]) {
   }
 }
 
-test("unchanged selection resumes the saved session", async () => {
-  const app = await openHome();
+test("unchanged sequence selection resumes the saved session", async () => {
+  const saved = (await openHome()).saved();
+  saved.settings.mode = "sequence";
+  saved.session.mode = "sequence";
+  const app = await openHome({ initialSaved: saved });
   app.element("scope").value = "mistakes";
   app.element("scope").onchange();
   app.element("scope").value = "all";
@@ -115,6 +118,8 @@ test("unchanged selection resumes the saved session", async () => {
 test("an older unfinished 100-question mistake session remains resumable", async () => {
   const original = await openHome();
   const saved = original.saved();
+  saved.settings.mode = "sequence";
+  saved.session.mode = "sequence";
   saved.settings.scope = "mistakes";
   saved.session.scope = "mistakes";
   saved.session.questions = Array.from({ length: 100 }, () => saved.session.questions[0]);
@@ -130,11 +135,210 @@ test("legacy vocabulary sessions preserve their score when resumed", async () =>
   const original = await openHome();
   const legacy = original.saved();
   legacy.session.correct = 7;
+  legacy.session.mode = "sequence";
+  legacy.session.sequenceStart = 0;
+  legacy.session.poolSize = 101;
+  legacy.settings.mode = "sequence";
   const app = await openHome({ initialSaved: legacy });
   app.element("start").onclick();
   app.element("app").choices[0].onclick();
   assert.equal(app.saved().session.correct, 8);
   assert.equal(app.saved().session.score, 8);
+});
+
+test("random practice always starts a new group after confirmation", async () => {
+  const app = await openHome();
+  assert.match(app.element("start").innerHTML, /开始新练习/);
+  assert.equal(app.element("restart").hidden, true);
+  app.element("start").onclick();
+  assert.equal(app.confirmations(), 1);
+  assert.equal(app.saved().session.questions.length, 1);
+  app.confirm(true);
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions.length, 100);
+  const first = app.saved().session.questions[0];
+  app.element("app").choices[first.options.indexOf(first.meaning)].onclick();
+  app.element("home").onclick();
+  assert.match(app.element("start").innerHTML, /开始新练习/);
+  app.element("start").onclick();
+  assert.equal(app.saved().session.index, 0);
+  assert.equal(app.saved().session.correct, 0);
+  assert.equal(app.saved().session.selected, null);
+});
+
+test("restarting resets only the selected sequence combination and persists the new position", async () => {
+  const initial = (await openHome()).saved();
+  initial.cursors["unit1:letter:A"] = 4;
+  initial.cursors["unit1:letter:B"] = 7;
+  const app = await openHome({ initialSaved: initial });
+  app.element("mode").value = "sequence";
+  app.element("scope").value = "unit1";
+  app.element("scope").onchange();
+  app.element("letter").value = "A";
+  app.element("letter").onchange();
+  assert.equal(app.element("restart").hidden, false);
+  app.element("restart").onclick();
+  assert.equal(app.saved().cursors["unit1:letter:A"], 4);
+  assert.equal(app.saved().session.scope, "all");
+  app.confirm(true);
+  app.element("restart").onclick();
+  let saved = app.saved();
+  assert.equal(saved.session.questions[0].id, "id1");
+  assert.equal(saved.cursors["unit1:letter:A"], 0);
+  assert.equal(saved.cursors["unit1:letter:B"], 7);
+  assert.equal(saved.cursors.all, 17);
+  assert.equal(saved.progress.previous.streak, 2);
+  app.element("app").choices[0].onclick();
+  saved = app.saved();
+  assert.equal(saved.cursors["unit1:letter:A"], 1);
+  const reopened = await openHome({ initialSaved: saved });
+  reopened.confirm(true);
+  reopened.element("scope").value = "unit1";
+  reopened.element("letter").value = "B";
+  reopened.element("letter").onchange();
+  reopened.element("start").onclick();
+  assert.equal(reopened.saved().session.questions[0].id, "id14");
+  reopened.element("home").onclick();
+  reopened.element("letter").value = "A";
+  reopened.element("letter").onchange();
+  reopened.element("start").onclick();
+  assert.equal(reopened.saved().session.questions[0].id, "id3");
+});
+
+test("restarting sequence mistakes with no current session resets to the first saved mistake", async () => {
+  const initial = (await openHome({ mistakeCount: 3 })).saved();
+  initial.session = null;
+  initial.settings = { mode: "sequence", scope: "mistakes", letter: "" };
+  initial.cursors.mistakes = "id2";
+  const app = await openHome({ initialSaved: initial });
+  assert.equal(app.element("restart").hidden, false);
+  app.confirm(true);
+  app.element("restart").onclick();
+  assert.equal(app.saved().session.questions[0].id, "id0");
+  assert.equal(app.saved().cursors.mistakes, "id0");
+  assert.equal(app.saved().cursors.all, 17);
+});
+
+test("an empty selection cannot reset a saved cursor or discard the current session", async () => {
+  const initial = (await openHome()).saved();
+  initial.cursors["unit1:letter:Z"] = 4;
+  const app = await openHome({ initialSaved: initial });
+  app.element("mode").value = "sequence";
+  app.element("scope").value = "unit1";
+  app.element("scope").onchange();
+  app.element("letter").value = "Z";
+  app.element("letter").onchange();
+  app.confirm(true);
+  app.element("restart").onclick();
+  assert.equal(app.saved().cursors["unit1:letter:Z"], 4);
+  assert.equal(app.saved().session.scope, "all");
+  assert.match(app.element("app").innerHTML, /没有词条/);
+});
+
+test("starting the next group after completion does not reset sequence progress", async () => {
+  const initial = (await openHome()).saved();
+  initial.session.mode = "sequence";
+  initial.session.scope = "unit1";
+  initial.session.index = 1;
+  initial.session.correct = 1;
+  initial.cursors.unit1 = 5;
+  initial.settings = { mode: "sequence", scope: "unit1", letter: "" };
+  const app = await openHome({ initialSaved: initial });
+  app.element("again").onclick({ type: "click" });
+  assert.equal(app.saved().session.questions[0].id, "id5");
+  assert.equal(app.saved().cursors.unit1, 5);
+});
+
+test("sequence positions survive other filters, grades, random groups, and reload", async () => {
+  const extraWords = ["6a", "6b"].flatMap(grade =>
+    Array.from({ length: 2 }, (_, index) => ({ id: `${grade}-${index}`, word: `${grade}word${index}`, meaning: `${grade}意思${index}`, unit: "unit4", grade })));
+  const app = await openHome({ extraWords });
+  app.confirm(true);
+  app.element("mode").value = "sequence";
+  app.element("scope").value = "unit1";
+  app.element("scope").onchange();
+  app.element("letter").value = "A";
+  app.element("letter").onchange();
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions[0].id, "id1");
+  app.element("app").choices[0].onclick();
+  app.element("home").onclick();
+  app.element("letter").value = "B";
+  app.element("letter").onchange();
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions[0].id, "id0");
+  app.element("app").choices[0].onclick();
+  app.element("home").onclick();
+  app.element("scope").value = "unit4";
+  app.element("scope").onchange();
+  app.element("grade").value = "6a";
+  app.element("grade").onchange();
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions[0].id, "6a-0");
+  app.element("app").choices[0].onclick();
+  app.element("home").onclick();
+  app.element("grade").value = "6b";
+  app.element("grade").onchange();
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions[0].id, "6b-0");
+  app.element("app").choices[0].onclick();
+  app.element("home").onclick();
+  app.element("mode").value = "random";
+  app.element("scope").value = "all";
+  app.element("scope").onchange();
+  app.element("start").onclick();
+  app.element("app").choices[0].onclick();
+  app.element("home").onclick();
+  app.element("start").onclick();
+  app.element("app").choices[0].onclick();
+  const reopened = await openHome({ initialSaved: app.saved(), extraWords });
+  reopened.confirm(true);
+  reopened.element("mode").value = "sequence";
+  reopened.element("scope").value = "unit1";
+  reopened.element("scope").onchange();
+  reopened.element("letter").value = "A";
+  reopened.element("letter").onchange();
+  reopened.element("start").onclick();
+  assert.equal(reopened.saved().session.questions[0].id, "id3");
+  reopened.element("home").onclick();
+  reopened.element("letter").value = "B";
+  reopened.element("letter").onchange();
+  reopened.element("start").onclick();
+  assert.equal(reopened.saved().session.questions[0].id, "id2");
+  reopened.element("home").onclick();
+  reopened.element("scope").value = "unit4";
+  reopened.element("scope").onchange();
+  reopened.element("grade").value = "6a";
+  reopened.element("grade").onchange();
+  reopened.element("start").onclick();
+  assert.equal(reopened.saved().session.questions[0].id, "6a-1");
+  reopened.element("home").onclick();
+  reopened.element("grade").value = "6b";
+  reopened.element("grade").onchange();
+  reopened.element("start").onclick();
+  assert.equal(reopened.saved().session.questions[0].id, "6b-1");
+});
+
+test("removing the next sequential mistake in random mode preserves the successor", async () => {
+  const initial = (await openHome({ mistakeCount: 3 })).saved();
+  initial.cursors.mistakes = "id1";
+  const app = await openHome({ initialSaved: initial });
+  app.confirm(true);
+  app.element("scope").value = "mistakes";
+  app.element("scope").onchange();
+  app.element("start").onclick();
+  while (app.saved().session.questions[app.saved().session.index].id !== "id1") {
+    const question = app.saved().session.questions[app.saved().session.index];
+    app.element("app").choices[question.options.indexOf(question.meaning)].onclick();
+    app.element("next").onclick();
+  }
+  app.element("remove-mistake").onclick();
+  assert.equal(app.saved().cursors.mistakes, "id2");
+  app.element("home").onclick();
+  app.element("mode").value = "sequence";
+  app.element("mode").onchange();
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions[0].id, "id2");
 });
 
 test("an empty mistake pool does not discard an unfinished session", async () => {
