@@ -30,15 +30,17 @@
     if (!words.length) throw new Error("所选词库没有词条。");
     return Array.from({ length: count }, (_, index) => words[(start + index) % words.length]);
   }
-  function filter(words, scope, mistakes = {}) {
-    if (scope === "all") return words;
+  function filter(words, scope, mistakes = {}, letter = "") {
     if (scope === "mistakes") {
       const order = new Map(words.map((word, index) => [word.id, index]));
       return Object.values(mistakes).map(item => item.question).sort((a, b) =>
         (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
     }
     const [unit, grade] = scope.split(":");
-    return words.filter(word => word.unit === unit && (!grade || word.grade === grade));
+    const pool = scope === "all" ? words : words.filter(word => word.unit === unit && (!grade || word.grade === grade));
+    return letter && ["all", "unit1", "unit2", "unit3"].includes(scope)
+      ? pool.filter(word => word.word.trim().charAt(0).toUpperCase() === letter)
+      : pool;
   }
   function options(answer, words, random = Math.random) {
     const usable = shuffle(words.filter(item => item.word.toLowerCase() !== answer.word.toLowerCase() && item.meaning !== answer.meaning), random);

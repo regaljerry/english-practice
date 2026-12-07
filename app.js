@@ -6,9 +6,17 @@
   let words = [];
   let wordsById = new Map();
   let wordsByName = new Map();
-  let state = { progress: {}, mistakes: {}, session: null, cursors: {}, settings: { mode: "random", scope: "all" } };
+  let state = { progress: {}, mistakes: {}, session: null, cursors: {}, settings: { mode: "random", scope: "all", letter: "" } };
   let storageAvailable = true;
   const grades = { "6a": "六年级上", "6b": "六年级下", "7a": "七年级上", "7b": "七年级下", "8a": "八年级上", "8b": "八年级下" };
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  function supportsLetters(scope) {
+    return ["all", "unit1", "unit2", "unit3"].includes(scope);
+  }
+  function cursorKey(scope, letter) {
+    return letter ? `${scope}:letter:${letter}` : scope;
+  }
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -35,6 +43,7 @@
           <label>练习方式<select id="mode"><option value="random">随机模式</option><option value="sequence">顺序模式</option></select></label>
           <label>选择词库<select id="scope"><option value="all">全部词库</option><option value="unit1">第一单元 · 统一考试词库</option><option value="unit2">第二单元 · 标准三级词汇</option><option value="unit3">第三单元 · 基本要求词库</option><option value="unit4">第四单元 · 教材词库</option><option value="mistakes">错题集（${Object.keys(state.mistakes).length}）</option></select></label>
           <label id="grade-label" ${unit === "unit4" ? "" : "hidden"}>教材分册<select id="grade"><option value="">全部学期</option>${Object.entries(grades).map(([key, name]) => `<option value="${key}">${name}</option>`).join("")}</select></label>
+          <label id="letter-label" ${supportsLetters(unit) ? "" : "hidden"}>首字母筛选<select id="letter"><option value="">全部</option>${[...letters].map(letter => `<option value="${letter}">字母 ${letter} 开头</option>`).join("")}</select></label>
           <div class="settings-note" id="pool-count"></div>
         </div>
         ${state.session ? '<div class="settings-note" id="session-note"></div>' : ""}
@@ -51,15 +60,18 @@
     const modeSelect = document.getElementById("mode");
     const scopeSelect = document.getElementById("scope");
     const gradeSelect = document.getElementById("grade");
+    const letterSelect = document.getElementById("letter");
     const startButton = document.getElementById("start");
     const restart = document.getElementById("restart");
     const sessionNote = document.getElementById("session-note");
     modeSelect.value = state.settings.mode;
     scopeSelect.value = unit;
     gradeSelect.value = grade || "";
+    letterSelect.value = supportsLetters(unit) ? (state.settings.letter || "") : "";
     function matchesSession() {
       return state.session && state.settings.mode === (state.session.mode || "random")
-        && state.settings.scope === (state.session.scope || "all");
+        && state.settings.scope === (state.session.scope || "all")
+        && (state.settings.letter || "") === (state.session.letter || "");
     }
     function updateSessionControls() {
       const resume = matchesSession();
@@ -71,21 +83,24 @@
     }
     function updateSettings() {
       document.getElementById("grade-label").hidden = scopeSelect.value !== "unit4";
+      document.getElementById("letter-label").hidden = !supportsLetters(scopeSelect.value);
+      if (!supportsLetters(scopeSelect.value)) letterSelect.value = "";
       const selectedGrade = scopeSelect.value === "unit4" ? gradeSelect.value : "";
-      state.settings = { mode: modeSelect.value, scope: scopeSelect.value + (selectedGrade ? ":" + selectedGrade : "") };
+      state.settings = { mode: modeSelect.value, scope: scopeSelect.value + (selectedGrade ? ":" + selectedGrade : ""), letter: letterSelect.value };
       updatePoolCount();
       updateSessionControls();
       save();
     }
     function updatePoolCount() {
-      const count = Quiz.filter(words, state.settings.scope, state.mistakes).length;
-      document.getElementById("pool-count").textContent = state.settings.scope === "mistakes" && count === 0
-        ? "错题集为空，答错后会自动加入。"
+      const count = Quiz.filter(words, state.settings.scope, state.mistakes, state.settings.letter).length;
+      document.getElementById("pool-count").textContent = count === 0
+        ? (state.settings.scope === "mistakes" ? "错题集为空，答错后会自动加入。" : "所选条件没有词条，请选择其他首字母或词库。")
         : `所选词库 ${count} 条${count < 100 ? "，每组将循环出题至 100 题" : ""}。`;
     }
     modeSelect.onchange = updateSettings;
     scopeSelect.onchange = updateSettings;
     gradeSelect.onchange = updateSettings;
+    letterSelect.onchange = updateSettings;
     updatePoolCount();
     updateSessionControls();
     if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
@@ -101,13 +116,14 @@
   function start() {
     try {
       const { mode, scope } = state.settings;
-      const pool = Quiz.filter(words, scope, state.mistakes);
+      const letter = supportsLetters(scope) ? (state.settings.letter || "") : "";
+      const pool = Quiz.filter(words, scope, state.mistakes, letter);
       if (!pool.length) throw new Error(scope === "mistakes" ? "错题集为空，请先练习其他词库。" : "所选词库没有词条。");
       const mistakeCursor = scope === "mistakes" ? pool.findIndex(item => item.id === state.cursors[scope]) : -1;
-      const cursor = scope === "mistakes" ? Math.max(0, mistakeCursor) : (state.cursors[scope] || 0) % pool.length;
+      const cursor = scope === "mistakes" ? Math.max(0, mistakeCursor) : (state.cursors[cursorKey(scope, letter)] || 0) % pool.length;
       const selected = mode === "sequence" ? Quiz.sequence(pool, cursor, 100) : Quiz.select(pool, state.progress, 100);
       state.session = {
-        mode, scope, sequenceStart: cursor, poolSize: pool.length,
+        mode, scope, letter, sequenceStart: cursor, poolSize: pool.length,
         mistakeOrder: mode === "sequence" && scope === "mistakes" ? pool.map(item => item.id) : null,
         questions: selected.map(item => ({ ...item, options: Quiz.options(item, words) })),
         index: 0, correct: 0, selected: null, wrong: []
@@ -176,7 +192,7 @@
       }
       if (session.mode === "sequence") {
         if (session.scope === "mistakes") updateMistakeCursor();
-        else state.cursors[session.scope] = (session.sequenceStart + session.index + 1) % session.poolSize;
+        else state.cursors[cursorKey(session.scope, session.letter || "")] = (session.sequenceStart + session.index + 1) % session.poolSize;
       }
       save();
       renderQuestion();

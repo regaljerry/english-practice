@@ -7,7 +7,7 @@ const Quiz = require("../quiz.js");
 
 async function openHome({ emptyMistakes = false } = {}) {
   const words = Array.from({ length: 101 }, (_, i) => ({
-    id: `id${i}`, word: `word${i}`, meaning: `意思${i}`, unit: "unit1"
+    id: `id${i}`, word: `${i % 2 ? "Apple" : "banana"}${i}`, meaning: `意思${i}`, unit: "unit1"
   }));
   const session = {
     mode: "random", scope: "all", questions: [{ ...words[0], options: ["意思0", "意思1"] }],
@@ -15,7 +15,7 @@ async function openHome({ emptyMistakes = false } = {}) {
   };
   let saved = JSON.stringify({
     progress: { previous: { streak: 2 } }, mistakes: emptyMistakes ? {} : { id8: { question: words[8] } },
-    session, cursors: {}, settings: { mode: "random", scope: "all" }
+    session, cursors: { all: 17 }, settings: { mode: "random", scope: "all" }
   });
   let confirmResult = false;
   let confirmations = 0;
@@ -24,7 +24,11 @@ async function openHome({ emptyMistakes = false } = {}) {
     if (!elements.has(id)) elements.set(id, {
       value: "", innerHTML: "", textContent: "", hidden: false,
       classList: { add() {}, remove() {} },
-      insertAdjacentHTML(position, html) { this.innerHTML += html; }, querySelectorAll() { return []; }
+      insertAdjacentHTML(position, html) { this.innerHTML += html; },
+      querySelectorAll() {
+        if (!this.choices) this.choices = Array.from({ length: 4 }, (_, i) => ({ dataset: { index: String(i) } }));
+        return this.choices;
+      }
     });
     return elements.get(id);
   }
@@ -90,4 +94,70 @@ test("an empty mistake pool does not discard an unfinished session", async () =>
   app.element("start").onclick();
   assert.equal(app.saved().session.scope, "all");
   assert.match(app.element("app").innerHTML, /错题集为空/);
+});
+
+for (const mode of ["random", "sequence"]) {
+  test(`${mode} practice selects only the chosen initial`, async () => {
+    const app = await openHome();
+    app.element("mode").value = mode;
+    app.element("scope").value = "unit1";
+    app.element("scope").onchange();
+    app.element("letter").value = "A";
+    app.element("letter").onchange();
+    assert.match(app.element("pool-count").textContent, /50 条/);
+    assert.match(app.element("start").innerHTML, /开始新练习/);
+    app.confirm(true);
+    app.element("start").onclick();
+    const saved = app.saved();
+    assert.equal(saved.session.letter, "A");
+    assert.equal(saved.session.questions.length, 100);
+    assert.ok(saved.session.questions.every(question => question.word.toUpperCase().startsWith("A")));
+    assert.equal(saved.cursors.all, 17);
+  });
+}
+
+test("sequence cursors are independent per initial and old all-word cursor is preserved", async () => {
+  const app = await openHome();
+  app.confirm(true);
+  app.element("mode").value = "sequence";
+  app.element("scope").value = "unit1";
+  app.element("scope").onchange();
+  app.element("letter").value = "A";
+  app.element("letter").onchange();
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions[0].id, "id1");
+  app.element("app").choices[0].onclick();
+  assert.equal(app.saved().cursors["unit1:letter:A"], 1);
+  app.element("home").onclick();
+  app.element("letter").value = "B";
+  app.element("letter").onchange();
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions[0].id, "id0");
+  app.element("app").choices[0].onclick();
+  assert.equal(app.saved().cursors["unit1:letter:B"], 1);
+  app.element("home").onclick();
+  app.element("letter").value = "A";
+  app.element("letter").onchange();
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions[0].id, "id3");
+  assert.equal(app.saved().cursors.all, 17);
+});
+
+test("empty initials are reported and the filter is cleared for other scopes", async () => {
+  const app = await openHome();
+  app.element("letter").value = "Z";
+  app.element("letter").onchange();
+  assert.match(app.element("pool-count").textContent, /没有词条/);
+  app.confirm(true);
+  app.element("start").onclick();
+  assert.equal(app.saved().session.scope, "all");
+  assert.match(app.element("app").innerHTML, /没有词条/);
+  app.element("scope").value = "unit4";
+  app.element("scope").onchange();
+  assert.equal(app.element("letter-label").hidden, true);
+  assert.equal(app.saved().settings.letter, "");
+  app.element("scope").value = "mistakes";
+  app.element("scope").onchange();
+  assert.equal(app.element("letter-label").hidden, true);
+  assert.match(app.element("pool-count").textContent, /1 条/);
 });

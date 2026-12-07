@@ -29,6 +29,23 @@ test("scope filtering and sequential practice wrap around in source order", () =
   assert.throws(() => quiz.sequence([], 0, 100), /没有词条/);
 });
 
+test("letter filtering respects the selected scope and ignores case", () => {
+  const words = [
+    { word: "apple", unit: "unit1" },
+    { word: "  Apple pie", unit: "unit2" },
+    { word: "ant", unit: "unit3" },
+    { word: "away", unit: "unit4", grade: "6a" },
+    { word: "boy", unit: "unit1" }
+  ];
+  assert.deepEqual(quiz.filter(words, "all", {}, "A").map(w => w.word), ["apple", "  Apple pie", "ant", "away"]);
+  assert.deepEqual(quiz.filter(words, "unit1", {}, "A").map(w => w.word), ["apple"]);
+  assert.deepEqual(quiz.filter(words, "unit2", {}, "A").map(w => w.word), ["  Apple pie"]);
+  assert.deepEqual(quiz.filter(words, "unit3", {}, "A").map(w => w.word), ["ant"]);
+  assert.equal(quiz.filter(words, "unit1", {}, "Z").length, 0);
+  assert.deepEqual(quiz.filter(words, "unit4:6a", {}, "B").map(w => w.word), ["away"]);
+  assert.deepEqual(quiz.filter(words, "unit1", {}).map(w => w.word), ["apple", "boy"]);
+});
+
 test("unfamiliar words are favored and mastered words are downweighted", () => {
   assert.equal(quiz.weight(0), 3);
   assert.equal(quiz.weight(3), 0.1);
