@@ -19,19 +19,14 @@
   }
   function select(words, progress, count, random = Math.random) {
     if (!words.length) throw new Error("所选词库没有词条。");
-    const selected = [];
-    while (selected.length < count) {
-      const batch = words.map(word => ({
-        word,
-        rank: -Math.log(Math.max(Number.MIN_VALUE, random())) / weight(progress[progressKey(word)]?.streak || 0)
-      })).sort((a, b) => a.rank - b.rank).map(item => item.word);
-      selected.push(...batch.slice(0, count - selected.length));
-    }
-    return selected;
+    return words.map(word => ({
+      word,
+      rank: -Math.log(Math.max(Number.MIN_VALUE, random())) / weight(progress[progressKey(word)]?.streak || 0)
+    })).sort((a, b) => a.rank - b.rank).slice(0, count).map(item => item.word);
   }
   function sequence(words, start, count) {
     if (!words.length) throw new Error("所选词库没有词条。");
-    return Array.from({ length: count }, (_, index) => words[(start + index) % words.length]);
+    return words.slice(start, start + count);
   }
   function filter(words, scope, mistakes = {}, letter = "") {
     if (scope === "mistakes") {
@@ -81,8 +76,11 @@
     const previous = progress[key] || { streak: 0 };
     progress[key] = { streak: correct ? previous.streak + 1 : 0 };
   }
+  function mistakeId(question) {
+    return question.id || `legacy:${JSON.stringify([question.word, question.meaning, question.source || ""])}`;
+  }
   function recordMistake(mistakes, question) {
-    const id = question.id || `legacy:${JSON.stringify([question.word, question.meaning, question.source || ""])}`;
+    const id = mistakeId(question);
     const saved = { ...question, id };
     delete saved.options;
     delete saved.pastOptions;
@@ -92,13 +90,13 @@
   function nextMistakeId(order, currentId, mistakes) {
     const current = order.indexOf(currentId);
     if (current < 0) throw new Error("错题顺序记录无效。");
-    for (let step = 1; step <= order.length; step++) {
-      const id = order[(current + step) % order.length];
+    for (let index = current + 1; index < order.length; index++) {
+      const id = order[index];
       if (mistakes[id]) return id;
     }
     return null;
   }
-  const api = { shuffle, weight, progressKey, select, sequence, filter, options, verbForm, verbOptions, record, recordMistake, nextMistakeId };
+  const api = { shuffle, weight, progressKey, select, sequence, filter, options, verbForm, verbOptions, record, mistakeId, recordMistake, nextMistakeId };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Quiz = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

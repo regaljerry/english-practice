@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const quiz = require("../quiz.js");
 
-test("100 questions are unique and reproducible", () => {
+test("random questions are unique and stop when the pool is exhausted", () => {
   const words = Array.from({ length: 150 }, (_, i) => ({ word: `word${i}`, meaning: `意思${i}` }));
   let seed = 12;
   const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -10,12 +10,12 @@ test("100 questions are unique and reproducible", () => {
   assert.equal(selected.length, 100);
   assert.equal(new Set(selected.map(item => item.word)).size, 100);
   const repeated = quiz.select(words.slice(0, 3), {}, 7, random);
-  assert.equal(repeated.length, 7);
+  assert.equal(repeated.length, 3);
   assert.equal(new Set(repeated.slice(0, 3).map(item => item.word)).size, 3);
   assert.throws(() => quiz.select([], {}, 100), /没有词条/);
 });
 
-test("scope filtering and sequential practice wrap around in source order", () => {
+test("scope filtering and sequential practice stop at the end in source order", () => {
   const words = [
     { word: "one", unit: "unit1", grade: null },
     { word: "two", unit: "unit4", grade: "6a" },
@@ -25,7 +25,8 @@ test("scope filtering and sequential practice wrap around in source order", () =
   assert.equal(quiz.filter(words, "all").length, 4);
   assert.equal(quiz.filter(words, "unit4").length, 3);
   const pool = quiz.filter(words, "unit4:6a");
-  assert.deepEqual(quiz.sequence(pool, 1, 5).map(x => x.word), ["four", "two", "four", "two", "four"]);
+  assert.deepEqual(quiz.sequence(pool, 1, 5).map(x => x.word), ["four"]);
+  assert.deepEqual(quiz.sequence(pool, 2, 5), []);
   assert.throws(() => quiz.sequence([], 0, 100), /没有词条/);
 });
 
@@ -85,7 +86,7 @@ test("mistake selection follows source order and skips removed entries", () => {
   assert.deepEqual(quiz.filter(words, "mistakes", mistakes).map(item => item.id), ["a", "c"]);
   delete mistakes.a;
   assert.equal(quiz.nextMistakeId(["a", "b", "c"], "a", mistakes), "c");
-  assert.equal(quiz.nextMistakeId(["a", "b", "c"], "c", mistakes), "c");
+  assert.equal(quiz.nextMistakeId(["a", "b", "c"], "c", mistakes), null);
   delete mistakes.c;
   assert.equal(quiz.nextMistakeId(["a", "b", "c"], "c", mistakes), null);
 });

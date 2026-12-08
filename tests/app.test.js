@@ -10,6 +10,7 @@ async function openHome({ emptyMistakes = false, mistakeCount = null, initialSav
     id: `id${i}`, word: `${i % 2 ? "Apple" : "banana"}${i}`, meaning: `意思${i}`, unit: "unit1"
   })).concat(extraWords);
   const session = {
+    version: 2,
     mode: "random", scope: "all", questions: [{ ...words[0], options: ["意思0", "意思1"] }],
     index: 0, correct: 0, selected: null, wrong: []
   };
@@ -225,7 +226,7 @@ test("a partially answered sequence verb resumes after another mode and reload",
   assert.equal(resumed.questions[0].id, verb.id);
 });
 
-test("an older unfinished 100-question mistake session remains resumable", async () => {
+test("an older unfinished mistake session is ended without losing mistakes", async () => {
   const original = await openHome();
   const saved = original.saved();
   saved.settings.mode = "sequence";
@@ -233,15 +234,17 @@ test("an older unfinished 100-question mistake session remains resumable", async
   saved.settings.scope = "mistakes";
   saved.session.scope = "mistakes";
   saved.session.questions = Array.from({ length: 100 }, () => saved.session.questions[0]);
+  delete saved.session.version;
   const app = await openHome({ initialSaved: saved });
-  assert.equal(Number(app.element("session-size").textContent), 100);
-  assert.match(app.element("start").innerHTML, /继续上次练习/);
+  assert.equal(app.saved().session, null);
+  assert.equal(Number(app.element("session-size").textContent), 1);
+  assert.match(app.element("app").innerHTML, /旧题组已结束/);
   app.confirm(true);
   app.element("restart").onclick();
   assert.equal(app.saved().session.questions.length, 1);
 });
 
-test("legacy vocabulary sessions preserve their score when resumed", async () => {
+test("current vocabulary sessions preserve their score when resumed", async () => {
   const original = await openHome();
   const legacy = original.saved();
   legacy.session.correct = 7;
@@ -256,6 +259,159 @@ test("legacy vocabulary sessions preserve their score when resumed", async () =>
   assert.equal(app.saved().session.score, 8);
 });
 
+for (const scope of ["unit1", "phrases", "verbs"]) {
+  test(`manual additions in ${scope} persist without changing answers, progress or score`, async () => {
+    const app = await openHome({ emptyMistakes: true });
+    app.confirm(true);
+    app.element("mode").value = "sequence";
+    app.element("scope").value = scope;
+    app.element("scope").onchange();
+    app.element("start").onclick();
+    const before = app.saved();
+    const question = before.session.questions[0];
+    app.element("add-mistake").onclick();
+    let saved = app.saved();
+    assert.deepEqual(saved.progress, before.progress);
+    assert.deepEqual(saved.cursors, before.cursors);
+    assert.deepEqual(saved.session, before.session);
+    assert.ok(saved.mistakes[question.id]);
+    assert.equal(saved.mistakes[question.id].question.options, undefined);
+    assert.equal(saved.mistakes[question.id].question.pastOptions, undefined);
+    assert.match(app.element("app").innerHTML, /id="add-mistake" disabled>已加入错题集/);
+    const correct = scope === "verbs" ? question.pastOptions.indexOf(Quiz.verbForm(question.past)) : question.options.indexOf(question.meaning);
+    app.element("app").choices[correct].onclick();
+    saved = app.saved();
+    assert.equal(saved.session.score, scope === "verbs" ? 0.5 : 1);
+    const reopened = await openHome({ initialSaved: saved });
+    reopened.element("start").onclick();
+    assert.ok(reopened.saved().mistakes[question.id]);
+    assert.match(reopened.element("app").innerHTML, /id="add-mistake" disabled/);
+    if (scope === "verbs") {
+      reopened.element("next").onclick();
+      assert.match(reopened.element("app").innerHTML, /id="add-mistake" disabled/);
+    }
+  });
+}
+
+for (const mode of ["random", "sequence"]) {
+  test(`${mode} small pools end at actual length without repeating`, async () => {
+    const extraWords = Array.from({ length: 3 }, (_, i) => ({
+      id: `small-${i}`, word: `tiny${i}`, meaning: `小词${i}`, unit: "unit4", grade: "6a"
+    }));
+    const app = await openHome({ extraWords });
+    app.confirm(true);
+    app.element("mode").value = mode;
+    app.element("scope").value = "unit4";
+    app.element("scope").onchange();
+    app.element("grade").value = "6a";
+    app.element("grade").onchange();
+    assert.equal(Number(app.element("session-size").textContent), 3);
+    app.element("start").onclick();
+    assert.equal(app.saved().session.questions.length, 3);
+    assert.equal(new Set(app.saved().session.questions.map(q => q.id)).size, 3);
+    for (let i = 0; i < 3; i++) {
+      const question = app.saved().session.questions[i];
+      app.element("app").choices[question.options.indexOf(question.meaning)].onclick();
+      app.element("next").onclick();
+    }
+    assert.match(app.element("app").innerHTML, /得 3 \/ 3 题目分/);
+    if (mode === "sequence") {
+      assert.equal(app.saved().cursors["unit4:6a"], 3);
+      assert.match(app.element("app").innerHTML, /该组合已全部练习完成/);
+      app.element("done").onclick();
+      const reopened = await openHome({ initialSaved: app.saved(), extraWords });
+      assert.equal(reopened.element("start").disabled, true);
+      assert.equal(Number(reopened.element("session-size").textContent), 0);
+      reopened.confirm(true);
+      reopened.element("restart").onclick();
+      assert.equal(reopened.saved().session.questions[0].id, "small-0");
+      assert.equal(reopened.saved().cursors["unit4:6a"], 0);
+    }
+  });
+}
+
+test("manual addition after a correct random answer preserves feedback and score", async () => {
+  const app = await openHome({ emptyMistakes: true });
+  app.confirm(true);
+  app.element("start").onclick();
+  const question = app.saved().session.questions[0];
+  app.element("app").choices[question.options.indexOf(question.meaning)].onclick();
+  const before = app.saved();
+  app.element("add-mistake").onclick();
+  assert.deepEqual(app.saved().session, before.session);
+  assert.deepEqual(app.saved().progress, before.progress);
+  assert.ok(app.saved().mistakes[question.id]);
+  assert.match(app.element("app").innerHTML, /回答正确/);
+});
+
+test("sequential 50-question groups finish with only the remaining tail", async () => {
+  const initial = (await openHome()).saved();
+  initial.session = null;
+  initial.settings = { mode: "sequence", scope: "unit1", letter: "" };
+  const app = await openHome({ initialSaved: initial });
+  app.element("start").onclick();
+  const ids = [];
+  for (const size of [50, 50, 1]) {
+    assert.equal(app.saved().session.questions.length, size);
+    for (let i = 0; i < size; i++) {
+      const question = app.saved().session.questions[i];
+      ids.push(question.id);
+      app.element("app").choices[question.options.indexOf(question.meaning)].onclick();
+      app.element("next").onclick();
+    }
+    if (size === 50) app.element("again").onclick();
+  }
+  assert.equal(new Set(ids).size, 101);
+  assert.equal(ids[100], "id100");
+  assert.equal(app.saved().cursors.unit1, 101);
+  assert.match(app.element("app").innerHTML, /id="again" disabled/);
+  app.element("done").onclick();
+  assert.equal(app.element("start").disabled, true);
+});
+
+test("upgrade ends old groups and preserves answered positions across combinations", async () => {
+  const initial = (await openHome()).saved();
+  const old = { ...initial.session, mode: "sequence", scope: "unit1", letter: "A", sequenceStart: 3, poolSize: 50, index: 1, selected: "意思0" };
+  delete old.version;
+  old.questions = Array.from({ length: 100 }, () => initial.session.questions[0]);
+  const other = { ...old, letter: "B", sequenceStart: 50, poolSize: 51, index: 1, selected: null };
+  initial.session = old;
+  initial.sequenceSessions = { "unit1:letter:A": old, "unit1:letter:B": other };
+  initial.settings = { mode: "sequence", scope: "unit1", letter: "A" };
+  const app = await openHome({ initialSaved: initial });
+  const saved = app.saved();
+  assert.equal(saved.session, null);
+  assert.deepEqual(saved.sequenceSessions, {});
+  assert.equal(saved.cursors["unit1:letter:A"], 5);
+  assert.equal(saved.cursors["unit1:letter:B"], 51);
+  assert.deepEqual(saved.progress, initial.progress);
+  assert.deepEqual(saved.mistakes, initial.mistakes);
+  assert.match(app.element("app").innerHTML, /旧题组已结束/);
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions[0].id, "id11");
+  assert.equal(app.saved().session.questions.length, 45);
+  app.element("home").onclick();
+  app.element("letter").value = "B";
+  app.element("letter").onchange();
+  assert.equal(app.element("start").disabled, true);
+});
+
+test("upgrade does not skip a verb with only its past tense answered", async () => {
+  const initial = (await openHome()).saved();
+  const verb = require("../verb.json").verbs[0];
+  initial.session = {
+    mode: "sequence", scope: "verbs", sequenceStart: 0, poolSize: 114,
+    questions: [{ ...verb, kind: "verb", word: verb.base }], index: 0,
+    selected: Quiz.verbForm(verb.past), verbStage: "past", correct: 0, score: 0.5, wrong: []
+  };
+  initial.settings = { mode: "sequence", scope: "verbs", letter: "" };
+  const app = await openHome({ initialSaved: initial });
+  assert.equal(app.saved().session, null);
+  assert.equal(app.saved().cursors.verbs, 0);
+  app.element("start").onclick();
+  assert.equal(app.saved().session.questions[0].word, "awake");
+});
+
 test("random practice always starts a new group after confirmation", async () => {
   const app = await openHome();
   assert.match(app.element("start").innerHTML, /开始新练习/);
@@ -265,7 +421,7 @@ test("random practice always starts a new group after confirmation", async () =>
   assert.equal(app.saved().session.questions.length, 1);
   app.confirm(true);
   app.element("start").onclick();
-  assert.equal(app.saved().session.questions.length, 100);
+  assert.equal(app.saved().session.questions.length, 50);
   const first = app.saved().session.questions[0];
   app.element("app").choices[first.options.indexOf(first.meaning)].onclick();
   app.element("home").onclick();
@@ -480,7 +636,7 @@ for (const mode of ["random", "sequence"]) {
     app.element("start").onclick();
     const saved = app.saved();
     assert.equal(saved.session.letter, "A");
-    assert.equal(saved.session.questions.length, 100);
+    assert.equal(saved.session.questions.length, 50);
     assert.ok(saved.session.questions.every(question => question.word.toUpperCase().startsWith("A")));
     assert.equal(saved.cursors.all, 17);
   });
@@ -545,7 +701,7 @@ test("verb practice preserves a partial answer, scores each part and records mis
   let saved = app.saved();
   let question = saved.session.questions[0];
   assert.equal(question.word, "awake");
-  assert.equal(saved.session.questions.length, 100);
+  assert.equal(saved.session.questions.length, 50);
   app.element("app").choices[question.pastOptions.indexOf(Quiz.verbForm(question.past))].onclick();
   saved = app.saved();
   assert.equal(saved.session.score, 0.5);
@@ -646,14 +802,14 @@ test("unlisted participles are answerable and a fully correct verb earns one poi
   assert.equal(saved.progress["verb:can"].streak, 1);
 });
 
-test("a complete 100-verb practice reports the correct half-point total", async () => {
+test("a complete 50-verb practice reports a percentage and half-point total", async () => {
   const app = await openHome();
   app.element("mode").value = "sequence";
   app.element("scope").value = "verbs";
   app.element("scope").onchange();
   app.confirm(true);
   app.element("start").onclick();
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 50; i++) {
     const question = app.saved().session.questions[i];
     const past = Quiz.verbForm(question.past);
     const pastIndex = i === 0 ? question.pastOptions.findIndex(option => option !== past) : question.pastOptions.indexOf(past);
@@ -664,10 +820,11 @@ test("a complete 100-verb practice reports the correct half-point total", async 
     app.element("next").onclick();
   }
   const saved = app.saved();
-  assert.equal(saved.session.score, 99.5);
-  assert.equal(saved.session.correct, 99);
+  assert.equal(saved.session.score, 49.5);
+  assert.equal(saved.session.correct, 49);
   assert.equal(saved.session.wrong.length, 1);
-  assert.match(app.element("app").innerHTML, /99\.5/);
+  assert.match(app.element("app").innerHTML, /99<span> \/ 100 分/);
+  assert.match(app.element("app").innerHTML, /得 49\.5 \/ 50 题目分/);
 });
 
 test("unavailable verb data is reported without disabling vocabulary practice", async () => {
@@ -697,8 +854,8 @@ for (const mode of ["random", "sequence"]) {
     app.confirm(true);
     app.element("start").onclick();
     const questions = app.saved().session.questions;
-    assert.equal(questions.length, 100);
-    assert.equal(new Set(questions.map(question => question.id)).size, 100);
+    assert.equal(questions.length, 50);
+    assert.equal(new Set(questions.map(question => question.id)).size, 50);
     assert.ok(questions.every(question => question.kind === "phrase" && question.options.length === 4 && question.options.includes(question.meaning)));
     if (mode === "sequence") assert.equal(questions[0].id, "phrase-1");
     const first = questions[0];

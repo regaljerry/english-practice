@@ -23,6 +23,7 @@ p{line-height:1.8;color:#7d8c82}
 .primary{background:#315c49;color:#fff;border:0;border-radius:13px;padding:17px 20px;min-width:190px;text-align:left;font-weight:700;box-shadow:0 7px 16px #315c4920}
 .primary span{float:right;padding-left:28px}
 .primary:hover{background:#234c3a}
+.primary:disabled{background:#82968a;cursor:default}
 .text-button,.back{border:0;background:transparent;color:#73867a;padding:15px;font-weight:600}
 .stats{background:#fff;border:1px solid #e9eee6;border-radius:18px;display:grid;grid-template-columns:repeat(3,1fr);padding:24px 10px}
 .stats div{text-align:center;border-right:1px solid #edf0eb}
@@ -38,7 +39,7 @@ p{line-height:1.8;color:#7d8c82}
 .tips>span{font-size:20px}
 .tips b{font-size:14px}.tips p{font-size:12px;margin:6px 0}
 footer{text-align:center;border-top:1px solid #e1e6dc;padding:25px 0;color:#a5b1a7;font-size:11px}
-.quiz-head{display:flex;align-items:center;justify-content:space-between;padding:27px 0 18px;font-size:13px;color:#8b9b90}
+.quiz-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:27px 0 18px;font-size:13px;color:#8b9b90}
 .quiz-head b{color:#315c49}.quiz-head small{color:#a7b3aa}
 .back{padding:8px 0}
 .remove-mistake{border:1px solid #dfe8df;border-radius:8px;background:#fff;color:#577d62;padding:8px;font-size:12px;min-height:44px}

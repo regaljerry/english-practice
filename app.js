@@ -3,6 +3,9 @@
   const app = document.getElementById("app");
   const shell = document.querySelector(".shell");
   const KEY = "english-practice-v1";
+  const SESSION_VERSION = 2;
+  const BATCH_SIZE = 50;
+  let migratedSessions = false;
   let words = [];
   let verbs = [];
   let phrases = [];
@@ -32,6 +35,28 @@
     if (session.index < session.questions.length) state.sequenceSessions[key] = session;
     else delete state.sequenceSessions[key];
   }
+  function migrateSessions() {
+    const sessions = { ...state.sequenceSessions };
+    if (state.session?.mode === "sequence") sessions[cursorKey(state.session.scope || "all", state.session.letter || "")] = state.session;
+    for (const [key, session] of Object.entries(sessions)) {
+      if (session.version === SESSION_VERSION) continue;
+      const question = session.questions[session.index];
+      const answered = question && session.selected !== null
+        && (question.kind !== "verb" || session.verbStage === "pastParticiple");
+      if (session.scope === "mistakes" && session.mistakeOrder) {
+        const position = session.sequenceStart + session.index + (answered ? 1 : 0);
+        state.cursors.mistakes = session.mistakeOrder.slice(position).find(id => state.mistakes[id]) || null;
+      } else if (Number.isInteger(session.sequenceStart) && Number.isInteger(session.poolSize)) {
+        state.cursors[key] = Math.min(session.poolSize, session.sequenceStart + session.index + (answered ? 1 : 0));
+      }
+      delete state.sequenceSessions[key];
+      migratedSessions = true;
+    }
+    if (state.session && state.session.version !== SESSION_VERSION) {
+      state.session = null;
+      migratedSessions = true;
+    }
+  }
   function save() {
     rememberSession();
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
@@ -50,7 +75,7 @@
       <section class="hero">
         <div class="eyebrow"><span class="dot"></span> 每天练习 · 慢慢积累</div>
         <h1>把单词，<br><em>变成你的底气。</em></h1>
-        <p>普通词库每组 100 题，错题集按实际数量出题。</p>
+        <p>普通词库每组最多 50 题，不循环；错题集按实际数量出题。</p>
         <div class="settings">
           <label>练习方式<select id="mode"><option value="random">随机模式</option><option value="sequence">顺序模式</option></select></label>
           <label>选择词库<select id="scope"><option value="all">全部词库</option><option value="unit1">第一单元 · 统一考试词库</option><option value="unit2">第二单元 · 标准三级词汇</option><option value="unit3">第三单元 · 基本要求词库</option><option value="unit4">第四单元 · 教材词库</option><option value="verbs">不规则动词表</option><option value="phrases">词组</option><option value="mistakes">错题集（${Object.keys(state.mistakes).length}）</option></select></label>
@@ -64,7 +89,7 @@
       </section>
       <section class="stats">
         <div><strong>${words.length}</strong><span>当前词条</span></div>
-        <div><strong id="session-size">100</strong><span>本组题数</span></div>
+        <div><strong id="session-size">50</strong><span>本组题数</span></div>
         <div><strong>${mastered}</strong><span>已连续答对 3 次</span></div>
       </section>
       <div class="notice">美式音标来自 CMU 发音词典；多读音需结合词义选择，未匹配的词条不显示音标。词条、词性和释义来自 PDF 自动识别，可能有误。扫描版新增词表及其他附录未纳入。</div>
@@ -90,9 +115,14 @@
     }
     function updateSessionControls() {
       const resume = selectedSession();
-      startButton.innerHTML = `${resume || hasSequencePosition() ? "继续上次练习" : state.session ? "开始新练习" : "开始练习"} <span>→</span>`;
+      const pool = questionPool(state.settings.scope, state.settings.letter);
+      const exhausted = state.settings.mode === "sequence" && !resume && pool.length
+        && sequencePosition(state.settings.scope, state.settings.letter || "", pool) >= pool.length;
+      startButton.disabled = Boolean(exhausted);
+      startButton.innerHTML = `${exhausted ? "该组合已完成" : resume || hasSequencePosition() ? "继续上次练习" : state.session ? "开始新练习" : "开始练习"} <span>→</span>`;
       if (sessionNote) sessionNote.textContent = resume
         ? "继续练习会恢复该组合的题组；重新开始会从第一个词条出题。"
+        : exhausted ? "该组合已全部练习完成，请点击“重新开始练习”从头练习。"
         : hasSequencePosition() ? "将从已保存的顺序位置开始新题组。"
         : state.session && state.session.mode !== "sequence"
           ? "开始新练习会放弃上一组随机题目；顺序题组和学习记录会保留。"
@@ -116,13 +146,16 @@
         document.getElementById("session-size").textContent = selectedSession() ? selectedSession().questions.length : "—";
         return;
       }
-      const count = questionPool(state.settings.scope, state.settings.letter).length;
+      const pool = questionPool(state.settings.scope, state.settings.letter);
+      const count = pool.length;
+      const remaining = state.settings.mode === "sequence"
+        ? count - sequencePosition(state.settings.scope, state.settings.letter || "", pool)
+        : count;
       document.getElementById("session-size").textContent = selectedSession() ? selectedSession().questions.length
-        : count === 0 ? 0 : state.settings.scope === "mistakes" ? count : 100;
+        : state.settings.scope === "mistakes" ? remaining : Math.min(BATCH_SIZE, remaining);
       document.getElementById("pool-count").textContent = count === 0
         ? (state.settings.scope === "mistakes" ? "错题集为空，答错后会自动加入。" : "所选条件没有词条，请选择其他首字母或词库。")
-        : state.settings.scope === "mistakes" ? `错题集 ${count} 条，新练习每条出题一次。`
-        : `所选词库 ${count} 条${count < 100 ? "，每组将循环出题至 100 题" : ""}。`;
+        : `所选${state.settings.scope === "mistakes" ? "错题集" : "词库"} ${count} 条${state.settings.mode === "sequence" ? `，剩余 ${remaining} 条` : ""}，不循环出题。`;
     }
     modeSelect.onchange = updateSettings;
     scopeSelect.onchange = updateSettings;
@@ -132,6 +165,7 @@
     updateSessionControls();
     if (verbLoadError) app.insertAdjacentHTML("afterbegin", `<div class="notice error">${escapeHtml(verbLoadError)}</div>`);
     if (phraseLoadError) app.insertAdjacentHTML("afterbegin", `<div class="notice error">${escapeHtml(phraseLoadError)}</div>`);
+    if (migratedSessions) app.insertAdjacentHTML("afterbegin", '<div class="notice">旧题组已结束，已答位置、熟悉度和错题已保留；新题组采用 50 题且不循环的规则（错题集按实际数量）。</div>');
     if (!storageAvailable) app.insertAdjacentHTML("afterbegin", '<div id="storage-warning" class="notice error">无法保存进度：请检查浏览器存储空间或隐私设置。</div>');
     startButton.onclick = () => {
       const resume = selectedSession();
@@ -153,12 +187,21 @@
     if (scope === "phrases") return phrases;
     return Quiz.filter(scope === "mistakes" ? [...words, ...verbs, ...phrases] : words, scope, state.mistakes, letter);
   }
+  function sequencePosition(scope, letter, pool) {
+    const key = cursorKey(scope, letter);
+    if (scope !== "mistakes") return Math.min(pool.length, state.cursors[key] || 0);
+    if (!Object.prototype.hasOwnProperty.call(state.cursors, key)) return 0;
+    if (state.cursors[key] === null) return pool.length;
+    const position = pool.findIndex(item => item.id === state.cursors[key]);
+    if (position < 0) throw new Error("错题顺序位置无效，请重新开始错题练习。");
+    return position;
+  }
   function updateCursor(session, question) {
     if (session.mode !== "sequence") return;
     if (session.scope === "mistakes") {
       state.cursors.mistakes = Quiz.nextMistakeId(session.mistakeOrder, question.id, state.mistakes);
     } else {
-      state.cursors[cursorKey(session.scope, session.letter || "")] = (session.sequenceStart + session.index + 1) % session.poolSize;
+      state.cursors[cursorKey(session.scope, session.letter || "")] = Math.min(session.poolSize, session.sequenceStart + session.index + 1);
     }
   }
   function removeFromMistakes(session, question) {
@@ -182,11 +225,12 @@
       }
       const pool = questionPool(scope, letter);
       if (!pool.length) throw new Error(scope === "mistakes" ? "错题集为空，请先练习其他词库。" : "所选词库没有词条。");
-      const mistakeCursor = scope === "mistakes" ? pool.findIndex(item => item.id === state.cursors[scope]) : -1;
-      const cursor = reset ? 0 : scope === "mistakes" ? Math.max(0, mistakeCursor) : (state.cursors[cursorKey(scope, letter)] || 0) % pool.length;
-      const count = scope === "mistakes" ? pool.length : 100;
+      const cursor = reset || mode !== "sequence" ? 0 : sequencePosition(scope, letter, pool);
+      if (cursor >= pool.length) throw new Error("该组合已全部练习完成，请点击“重新开始练习”从头练习。");
+      const count = scope === "mistakes" ? pool.length : BATCH_SIZE;
       const selected = mode === "sequence" ? Quiz.sequence(pool, cursor, count) : Quiz.select(pool, state.progress, count);
       state.session = {
+        version: SESSION_VERSION,
         mode, scope, letter, sequenceStart: cursor, poolSize: pool.length,
         mistakeOrder: mode === "sequence" && scope === "mistakes" ? pool.map(item => item.id) : null,
         questions: selected.map(item => item.kind === "verb"
@@ -201,6 +245,26 @@
       app.insertAdjacentHTML("afterbegin", `<div class="notice error">${escapeHtml(error.message)}</div>`);
     }
   }
+  function mistakeQuestion(question) {
+    if (question.id) return question;
+    const candidates = words.filter(word => word.word === question.word && word.meaning === question.meaning);
+    const sourceMatches = candidates.filter(word => word.source === question.source);
+    const matching = sourceMatches.length === 1 ? sourceMatches[0] : candidates.length === 1 ? candidates[0] : null;
+    return matching ? { ...question, id: matching.id } : question;
+  }
+  function mistakeButton(session, question) {
+    if (session.scope === "mistakes") return `<button class="remove-mistake" id="remove-mistake" ${state.mistakes[question.id] ? "" : "disabled"}>${state.mistakes[question.id] ? "移出错题集" : "已移出"}</button>`;
+    const added = Boolean(state.mistakes[Quiz.mistakeId(mistakeQuestion(question))]);
+    return `<button class="remove-mistake" id="add-mistake" ${added ? "disabled" : ""}>${added ? "已加入错题集" : "加入错题集"}</button>`;
+  }
+  function bindMistakeButton(session, question) {
+    if (session.scope === "mistakes") document.getElementById("remove-mistake").onclick = () => removeFromMistakes(session, question);
+    else document.getElementById("add-mistake").onclick = () => {
+    Quiz.recordMistake(state.mistakes, mistakeQuestion(question));
+    save();
+    renderQuestion();
+    };
+  }
   function renderQuestion() {
     const session = state.session;
     if (session.index >= session.questions.length) return result();
@@ -212,7 +276,7 @@
     const answered = session.selected !== null;
     const correct = session.selected === question.meaning;
     app.innerHTML = `
-      <div class="quiz-head"><button class="back" id="home">← 返回</button><span>${session.mode === "sequence" ? "顺序练习" : "随机练习"}</span>${session.scope === "mistakes" ? `<button class="remove-mistake" id="remove-mistake" ${state.mistakes[question.id] ? "" : "disabled"}>${state.mistakes[question.id] ? "移出错题集" : "已移出"}</button>` : ""}<b>${session.index + 1} <small>/ ${session.questions.length}</small></b></div>
+      <div class="quiz-head"><button class="back" id="home">← 返回</button><span>${session.mode === "sequence" ? "顺序练习" : "随机练习"}</span>${mistakeButton(session, question)}<b>${session.index + 1} <small>/ ${session.questions.length}</small></b></div>
       <div class="progress"><div style="width:${(session.index + (answered ? 1 : 0)) * 100 / session.questions.length}%"></div></div>
       <section class="question">
         <div class="eyebrow">CHOOSE THE MEANING</div>
@@ -229,8 +293,7 @@
         ${answered ? `<div class="feedback ${correct ? "good" : "bad"}"><b>${correct ? "回答正确！" : "再记一次"}</b><span>${correct ? "做得好，继续保持。" : "正确答案：" + escapeHtml(question.meaning)}</span></div><button class="primary next" id="next">${session.index === session.questions.length - 1 ? "查看成绩" : "下一题"} <span>→</span></button>` : ""}
       </section>`;
     document.getElementById("home").onclick = home;
-    const removeMistake = document.getElementById("remove-mistake");
-    if (removeMistake) removeMistake.onclick = () => removeFromMistakes(session, question);
+    bindMistakeButton(session, question);
     app.querySelectorAll(".choice:not(:disabled)").forEach(button => button.onclick = () => {
       if (session.selected !== null) return;
       session.selected = question.options[Number(button.dataset.index)];
@@ -240,14 +303,7 @@
       else session.wrong.push({ word: question.word, meaning: question.meaning });
       Quiz.record(state.progress, Quiz.progressKey(question), isCorrect);
       if (!isCorrect) {
-        let recordedQuestion = question;
-        if (!question.id) {
-          const candidates = words.filter(word => word.word === question.word && word.meaning === question.meaning);
-          const sourceMatches = candidates.filter(word => word.source === question.source);
-          const matching = sourceMatches.length === 1 ? sourceMatches[0] : candidates.length === 1 ? candidates[0] : null;
-          if (matching) recordedQuestion = { ...question, id: matching.id };
-        }
-        Quiz.recordMistake(state.mistakes, recordedQuestion);
+        Quiz.recordMistake(state.mistakes, mistakeQuestion(question));
       }
       updateCursor(session, question);
       save();
@@ -268,7 +324,7 @@
     const pronunciation = question.pronunciations?.[question.word] || "";
     const progress = (session.index + (isPast ? 0 : 0.5) + (answered ? 0.5 : 0)) * 100 / session.questions.length;
     app.innerHTML = `
-      <div class="quiz-head"><button class="back" id="home">← 返回</button><span>${session.mode === "sequence" ? "顺序练习" : "随机练习"}</span>${session.scope === "mistakes" ? `<button class="remove-mistake" id="remove-mistake" ${state.mistakes[question.id] ? "" : "disabled"}>${state.mistakes[question.id] ? "移出错题集" : "已移出"}</button>` : ""}<b>${session.index + 1} <small>/ ${session.questions.length}</small></b></div>
+      <div class="quiz-head"><button class="back" id="home">← 返回</button><span>${session.mode === "sequence" ? "顺序练习" : "随机练习"}</span>${mistakeButton(session, question)}<b>${session.index + 1} <small>/ ${session.questions.length}</small></b></div>
       <div class="progress"><div style="width:${progress}%"></div></div>
       <section class="question">
         <div class="eyebrow">IRREGULAR VERBS · ${isPast ? "1 / 2" : "2 / 2"}</div>
@@ -285,8 +341,7 @@
         ${answered ? `<div class="feedback ${correct ? "good" : "bad"}"><b>${correct ? "回答正确！" : "再记一次"}</b><span>${correct ? "得 0.5 分。" : "正确答案：" + escapeHtml(answer)}</span></div><button class="primary next" id="next">${isPast ? "选择过去分词" : session.index === session.questions.length - 1 ? "查看成绩" : "下一题"} <span>→</span></button>` : ""}
       </section>`;
     document.getElementById("home").onclick = home;
-    const removeMistake = document.getElementById("remove-mistake");
-    if (removeMistake) removeMistake.onclick = () => removeFromMistakes(session, question);
+    bindMistakeButton(session, question);
     app.querySelectorAll(".choice:not(:disabled)").forEach(button => button.onclick = () => {
       if (session.selected !== null) return;
       session.selected = options[Number(button.dataset.index)];
@@ -331,7 +386,9 @@
     const total = session.questions.length;
     const percentage = Math.round(earned * 1000 / total) / 10;
     const rawScore = total === 100 ? "" : `<p>得 ${earned} / ${total} 题目分</p>`;
-    app.innerHTML = `<section class="result"><div class="eyebrow">PRACTICE COMPLETE</div><h1>这一组，完成了！</h1><p>每一次练习，都算数。</p><div class="score">${percentage}<span> / 100 分</span></div>${rawScore}<p>${summary}</p><button class="primary" id="again">再练一组 <span>→</span></button><button class="text-button" id="done">返回首页</button></section>
+    const pool = questionPool(session.scope, session.letter || "");
+    const exhausted = session.mode === "sequence" && sequencePosition(session.scope, session.letter || "", pool) >= pool.length;
+    app.innerHTML = `<section class="result"><div class="eyebrow">PRACTICE COMPLETE</div><h1>这一组，完成了！</h1><p>${exhausted ? "该组合已全部练习完成，返回首页可重新开始。" : "每一次练习，都算数。"}</p><div class="score">${percentage}<span> / 100 分</span></div>${rawScore}<p>${summary}</p><button class="primary" id="again" ${exhausted ? "disabled" : ""}>${exhausted ? "该组合已完成" : "再练一组"} <span>→</span></button><button class="text-button" id="done">返回首页</button></section>
       ${session.wrong.length ? `<section class="review"><h2>再看看这些词 <small>${session.wrong.length}</small></h2>${session.wrong.map(item => `<div><b>${escapeHtml(item.word)}</b><span>${escapeHtml(item.meaning)}</span></div>`).join("")}</section>` : ""}`;
     document.getElementById("again").onclick = () => start();
     document.getElementById("done").onclick = () => { state.session = null; save(); home(); };
@@ -352,7 +409,9 @@
           cursors: parsed.cursors || {},
           settings: parsed.settings || { mode: "random", scope: "all" }
         };
+        migrateSessions();
         rememberSession();
+        if (migratedSessions) save();
       }
     } catch (error) {
       storageAvailable = false;

@@ -1,4 +1,4 @@
-const CACHE = "english-practice-v16";
+const CACHE = "english-practice-v17";
 const FILES = ["./", "./index.html", "./style.css", "./quiz.js", "./app.js", "./words.json", "./verb.json", "./phrase.json", "./manifest.webmanifest", "./icon-180.png?v=2", "./icon-192.png?v=2", "./icon-512.png?v=2"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE)
